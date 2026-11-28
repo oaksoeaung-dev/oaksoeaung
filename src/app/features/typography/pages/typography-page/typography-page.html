@@ -18,15 +18,16 @@
                 routerLink="."
                 [fragment]="section.id"
                 scroll="manual"
-                class="text-body-md focus-visible:outline-primary block truncate border-s py-1.5 ps-4 pe-2 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
+                class="text-body-md border-outline-variant focus-visible:outline-primary relative block border-s py-1.5 ps-4 pe-2 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
                 [class]="
                   activeSection() === section.id
-                    ? 'border-primary text-primary font-medium'
-                    : 'border-outline-variant text-on-surface-variant hover:text-on-surface'
+                    ? 'text-primary before:bg-primary font-medium before:absolute before:inset-y-0 before:-start-0.5 before:w-0.5'
+                    : 'text-on-surface-variant hover:text-on-surface'
                 "
                 (click)="scrollToSection(section.id)"
-                >{{ section.label }}</a
               >
+                <span class="block truncate">{{ section.label }}</span>
+              </a>
             </li>
           }
         </ul>
