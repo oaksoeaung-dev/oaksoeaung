@@ -1,0 +1,27 @@
+<div class="grid gap-6 medium:grid-cols-2 large:grid-cols-3">
+  <app-color-example
+    title="New feature badge"
+    reason="Points out something new. Nothing is wrong and nothing has to happen."
+  >
+    <div class="flex items-center gap-4">
+      <hugeicons-icon [icon]="moonIcon" class="shrink-0 text-on-surface-variant" />
+      <span class="flex grow flex-wrap items-center gap-2 text-body-lg">
+        Dark theme
+        <span class="rounded-full bg-tertiary px-2 text-label-sm text-on-tertiary">New</span>
+      </span>
+      <mat-slide-toggle>
+        <span class="sr-only">Dark theme</span>
+      </mat-slide-toggle>
+    </div>
+  </app-color-example>
+
+  <app-color-example
+    title="Best value label"
+    reason="A small accent that guides the choice without the urgency of an alert."
+  >
+    <p class="flex flex-wrap items-center justify-between gap-2 text-body-lg">
+      <span>Yearly plan, <span class="tabular-nums">$90</span></span>
+      <span class="rounded-full bg-tertiary px-2 text-label-sm text-on-tertiary">Best value</span>
+    </p>
+  </app-color-example>
+</div>

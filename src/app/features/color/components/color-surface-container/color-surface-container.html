@@ -1,0 +1,67 @@
+<div class="grid gap-6 medium:grid-cols-2 large:grid-cols-3">
+  <app-color-example
+    title="Navigation area: surface-container"
+    reason="The default container. It frames the app without being part of the content."
+  >
+    <ul class="grid gap-1 rounded-lg bg-surface-container p-2">
+      @for (item of navItems; track item.label) {
+        <li class="flex min-h-12 items-center gap-3 px-4 text-label-lg text-on-surface-variant">
+          <hugeicons-icon [icon]="item.icon" />
+          {{ item.label }}
+        </li>
+      }
+    </ul>
+  </app-color-example>
+
+  <app-color-example
+    title="Cards: surface-container-low and -highest"
+    reason="The tone sets the order. The filled card reads as more important than the elevated one."
+  >
+    <div class="grid grid-cols-2 gap-3">
+      <mat-card appearance="raised">
+        <mat-card-header><mat-card-title>Trip</mat-card-title></mat-card-header>
+        <mat-card-content><p class="text-body-md">2 nights in Bagan</p></mat-card-content>
+      </mat-card>
+      <mat-card appearance="filled">
+        <mat-card-header><mat-card-title>Storage</mat-card-title></mat-card-header>
+        <mat-card-content><p class="text-body-md tabular-nums">12.4 of 15 GB</p></mat-card-content>
+      </mat-card>
+    </div>
+  </app-color-example>
+
+  <app-color-example
+    title="Menu and select list"
+    reason="Short-lived layers that open above the page. Open one to see it."
+  >
+    <div class="flex flex-wrap items-start gap-4">
+      <button matButton="outlined" type="button" [matMenuTriggerFor]="fileMenu">
+        File actions
+      </button>
+      <mat-menu #fileMenu="matMenu">
+        @for (item of menuItems; track item.label) {
+          <button mat-menu-item type="button">
+            <hugeicons-icon [icon]="item.icon" />
+            <span>{{ item.label }}</span>
+          </button>
+        }
+      </mat-menu>
+      <mat-form-field appearance="outline" class="w-48">
+        <mat-label>Country</mat-label>
+        <mat-select value="Myanmar">
+          @for (country of countries; track country) {
+            <mat-option [value]="country">{{ country }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </app-color-example>
+
+  <app-color-example
+    title="Dialog"
+    reason="A modal layer that blocks the page until the user answers. Open it to see it."
+  >
+    <div>
+      <button matButton="outlined" type="button" (click)="openDialog()">Discard draft</button>
+    </div>
+  </app-color-example>
+</div>

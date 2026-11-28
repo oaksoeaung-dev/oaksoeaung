@@ -1,0 +1,41 @@
+<div class="grid gap-6 medium:grid-cols-2 large:grid-cols-3">
+  <app-color-example
+    title="Text field: outline"
+    reason="An important boundary. It shows exactly where to type."
+  >
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Full name</mat-label>
+      <input matInput autocomplete="name" />
+      <mat-hint>As it appears on your passport.</mat-hint>
+    </mat-form-field>
+  </app-color-example>
+
+  <app-color-example
+    title="Outlined button and switch: outline"
+    reason="The edge is the only thing that shows these are controls, so it must be clear."
+  >
+    <div class="flex flex-wrap items-center gap-6">
+      <button matButton="outlined" type="button">View details</button>
+      <mat-slide-toggle>Airplane mode</mat-slide-toggle>
+    </div>
+  </app-color-example>
+
+  <app-color-example
+    title="Dividers: outline-variant"
+    reason="Decorative. The rows are readable without them, so the line stays faint."
+  >
+    <ul>
+      @for (setting of settings; track setting.label; let last = $last) {
+        <li>
+          <p class="flex flex-wrap justify-between gap-x-4 py-3">
+            <span class="text-body-lg">{{ setting.label }}</span>
+            <span class="text-body-md text-on-surface-variant">{{ setting.value }}</span>
+          </p>
+          @if (!last) {
+            <mat-divider />
+          }
+        </li>
+      }
+    </ul>
+  </app-color-example>
+</div>

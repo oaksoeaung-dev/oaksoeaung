@@ -1,0 +1,139 @@
+<div class="grid gap-12">
+  <div>
+    <h3 class="text-title-md">Actions, from most to least important</h3>
+    <div class="mt-4 grid gap-6 expanded:grid-cols-3">
+      <app-color-example
+        title="High emphasis: primary, primary-container"
+        reason="The one action the screen exists for. Use one per screen or region."
+      >
+        <div class="flex flex-wrap items-center gap-4">
+          <button matFab extended type="button">
+            <span matButtonIcon class="flex -ms-2 me-3"
+              ><hugeicons-icon [icon]="editIcon" [size]="24"
+            /></span>
+            Compose
+          </button>
+          <button matButton="filled" type="button">Place order</button>
+        </div>
+      </app-color-example>
+
+      <app-color-example
+        title="Medium emphasis: secondary-container, outline"
+        reason="Important, but not the main goal. Supports the high-emphasis action."
+      >
+        <div class="flex flex-wrap items-center gap-3">
+          <button matButton="tonal" type="button">
+            <span matButtonIcon class="flex -ms-2 me-2"
+              ><hugeicons-icon [icon]="cartIcon" [size]="18"
+            /></span>
+            Add to cart
+          </button>
+          <button matButton="elevated" type="button">Share</button>
+          <button matButton="outlined" type="button">Edit address</button>
+        </div>
+      </app-color-example>
+
+      <app-color-example
+        title="Low emphasis: primary text only"
+        reason="Optional, or it dismisses something. Nothing breaks if the user ignores it."
+      >
+        <div class="flex flex-wrap items-center gap-3">
+          <button matButton type="button">Cancel</button>
+          <button matButton type="button">Learn more</button>
+        </div>
+      </app-color-example>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-title-md">On a real screen</h3>
+    <div class="mt-4 grid gap-6 expanded:grid-cols-2 expanded:items-start">
+      <mat-card appearance="outlined">
+        <mat-card-header><mat-card-title>Order summary</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <ul class="grid gap-2 pt-2">
+            @for (line of orderLines; track line.item) {
+              <li class="flex justify-between gap-4 text-body-md">
+                <span>{{ line.item }}</span>
+                <span class="tabular-nums">{{ line.price }}</span>
+              </li>
+            }
+            <li class="flex justify-between gap-4 pt-2 text-title-md">
+              <span>Total</span>
+              <span class="text-primary tabular-nums">$112.99</span>
+            </li>
+          </ul>
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button matButton type="button">Cancel</button>
+          <button matButton="outlined" type="button">Edit cart</button>
+          <button matButton="filled" type="button">Place order</button>
+        </mat-card-actions>
+      </mat-card>
+
+      <div
+        tabindex="0"
+        class="overflow-x-auto rounded-md outline-primary focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        <table class="w-full min-w-[28rem]">
+          <caption class="pb-3 text-start text-body-md text-on-surface-variant">
+            Why each action on the order summary gets its color
+          </caption>
+          <thead>
+            <tr class="border-b border-outline-variant">
+              <th scope="col" class="py-3 pe-4 text-start text-title-sm">Action</th>
+              <th scope="col" class="py-3 pe-4 text-start text-title-sm">Emphasis</th>
+              <th scope="col" class="py-3 text-start text-title-sm">Component and color</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (rank of screenRanks; track rank.action) {
+              <tr class="border-b border-outline-variant">
+                <th scope="row" class="py-3 pe-4 text-start text-body-md font-medium">
+                  {{ rank.action }}
+                </th>
+                <td class="py-3 pe-4 text-body-md">{{ rank.level }}</td>
+                <td class="py-3 text-body-md text-on-surface-variant">{{ rank.role }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-title-md">Status, from most to least urgent</h3>
+    <div class="mt-4 grid gap-6 expanded:grid-cols-3">
+      <app-color-example
+        title="Must act now: error"
+        reason="Something failed or is wrong, and the user cannot continue until it is fixed."
+      >
+        <p class="flex items-center gap-2 text-body-md text-error">
+          <hugeicons-icon [icon]="alertIcon" class="shrink-0" />
+          Upload failed. Try again.
+        </p>
+      </app-color-example>
+
+      <app-color-example
+        title="Worth noticing: tertiary"
+        reason="New or special, but nothing is wrong and nothing has to happen."
+      >
+        <p class="flex items-center gap-2 text-body-lg">
+          Smart replies
+          <span class="rounded-full bg-tertiary px-2 text-label-sm text-on-tertiary">New</span>
+        </p>
+      </app-color-example>
+
+      <app-color-example
+        title="Background information: secondary"
+        reason="Useful to know at a glance, and safe to ignore."
+      >
+        <p class="flex items-center gap-2 text-body-lg">
+          Quarterly report
+          <span class="rounded-full bg-secondary px-2 text-label-sm text-on-secondary">Draft</span>
+        </p>
+      </app-color-example>
+    </div>
+  </div>
+</div>

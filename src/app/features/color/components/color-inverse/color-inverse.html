@@ -1,0 +1,22 @@
+<div class="grid gap-6 medium:grid-cols-2 large:grid-cols-3">
+  <app-color-example
+    title="Snackbar"
+    reason="A short message that must stand out from whatever is on screen. The Undo action uses inverse-primary."
+  >
+    <div>
+      <button matButton="outlined" type="button" (click)="archive()">Archive conversation</button>
+    </div>
+  </app-color-example>
+
+  <app-color-example
+    title="Tooltip"
+    reason="A small label that has to be readable on top of any content. Hover or focus the button."
+  >
+    <div>
+      <button matIconButton type="button" matTooltip="Share">
+        <hugeicons-icon [icon]="shareIcon" />
+        <span class="sr-only">Share</span>
+      </button>
+    </div>
+  </app-color-example>
+</div>

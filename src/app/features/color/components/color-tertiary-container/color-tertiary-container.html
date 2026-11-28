@@ -1,0 +1,31 @@
+<div class="grid gap-6 medium:grid-cols-2 large:grid-cols-3">
+  <app-color-example
+    title="The one field to use first"
+    reason="On a recipe home page, search is where most people start, so it stands out."
+  >
+    <label
+      class="flex min-h-14 items-center gap-3 rounded-full bg-tertiary-container px-4 text-on-tertiary-container outline-tertiary focus-within:outline-2 focus-within:outline-offset-2"
+    >
+      <hugeicons-icon [icon]="searchIcon" class="shrink-0" />
+      <span class="sr-only">Search recipes</span>
+      <input
+        type="search"
+        placeholder="Search recipes"
+        class="min-w-0 grow bg-transparent text-body-lg outline-none placeholder:text-on-tertiary-container"
+      />
+    </label>
+  </app-color-example>
+
+  <app-color-example
+    title="A tip worth reading"
+    reason="Draws the eye to one helpful hint without looking like a warning."
+  >
+    <div class="flex gap-4 rounded-md bg-tertiary-container p-4 text-on-tertiary-container">
+      <hugeicons-icon [icon]="bulbIcon" class="shrink-0" />
+      <div>
+        <p class="text-title-md">Search faster</p>
+        <p class="mt-1 text-body-md">Press the slash key anywhere to jump to search.</p>
+      </div>
+    </div>
+  </app-color-example>
+</div>

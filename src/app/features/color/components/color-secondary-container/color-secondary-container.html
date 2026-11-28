@@ -1,0 +1,48 @@
+<div class="grid gap-6 medium:grid-cols-2 large:grid-cols-3">
+  <app-color-example
+    title="Tonal button next to the main action"
+    reason="Add to cart is useful, but Buy now comes first. Tonal sits one step below filled."
+  >
+    <div class="flex flex-wrap gap-3">
+      <button matButton="tonal" type="button">
+        <span matButtonIcon class="flex -ms-2 me-2"
+          ><hugeicons-icon [icon]="cartIcon" [size]="18"
+        /></span>
+        Add to cart
+      </button>
+      <button matButton="filled" type="button">Buy now</button>
+    </div>
+  </app-color-example>
+
+  <app-color-example
+    title="Selected option: segmented button"
+    reason="Marks which view is chosen. It is a selection, not a call to action."
+  >
+    <mat-button-toggle-group value="week" hideSingleSelectionIndicator>
+      <mat-button-toggle value="day">Day</mat-button-toggle>
+      <mat-button-toggle value="week">Week</mat-button-toggle>
+      <mat-button-toggle value="month">Month</mat-button-toggle>
+    </mat-button-toggle-group>
+  </app-color-example>
+
+  <app-color-example
+    title="Selected navigation item"
+    reason="Shows where you are without competing with the page content. Try selecting another item."
+  >
+    <div class="rounded-lg bg-surface-container p-2">
+      <mat-action-list>
+        @for (item of navItems; track item.label) {
+          <button
+            mat-list-item
+            type="button"
+            [activated]="selectedNav() === item.label"
+            (click)="selectedNav.set(item.label)"
+          >
+            <hugeicons-icon matListItemIcon [icon]="item.icon" />
+            {{ item.label }}
+          </button>
+        }
+      </mat-action-list>
+    </div>
+  </app-color-example>
+</div>

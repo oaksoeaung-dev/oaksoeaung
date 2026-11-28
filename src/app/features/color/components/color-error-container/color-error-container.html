@@ -1,0 +1,14 @@
+<div class="grid gap-6 medium:grid-cols-2 large:grid-cols-3">
+  <app-color-example
+    title="Error banner above a form"
+    reason="The whole payment failed, not one field, so the message gets a box of its own."
+  >
+    <div class="flex gap-4 rounded-md bg-error-container p-4 text-on-error-container">
+      <hugeicons-icon [icon]="alertIcon" class="shrink-0" />
+      <div>
+        <p class="text-title-md">Payment failed</p>
+        <p class="mt-1 text-body-md">Your card was declined. Check the details and try again.</p>
+      </div>
+    </div>
+  </app-color-example>
+</div>
