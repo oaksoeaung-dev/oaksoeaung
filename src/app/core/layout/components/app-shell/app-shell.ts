@@ -8,12 +8,20 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { map } from 'rxjs';
 import { NavGroup } from '../../models/layout.model';
+import { ThemeSwitcher } from '../../../theme/components/theme-switcher/theme-switcher';
 import { Sidebar } from '../sidebar/sidebar';
 
 const WIDE_QUERY = '(min-width: 52.5rem)';
 
 @Component({
-  imports: [HugeiconsIconComponent, MatButtonModule, MatSidenavModule, MatTooltipModule, Sidebar],
+  imports: [
+    HugeiconsIconComponent,
+    MatButtonModule,
+    MatSidenavModule,
+    MatTooltipModule,
+    Sidebar,
+    ThemeSwitcher,
+  ],
   selector: 'app-shell',
   templateUrl: './app-shell.html',
   styleUrl: './app-shell.scss',

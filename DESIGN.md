@@ -250,6 +250,7 @@ How the theme is built:
 - The theme is one file per concern in `src/theme/`: `colors.css`, `states.css`, `typography.css`, `shape.css`, `elevation.css`, `motion.css`, `breakpoints.css`, `scrollbar.css`, `selection.css`. `src/styles.css` only imports them. Do NOT put theme variables in `src/styles.css`.
 - Do NOT add a value to a file in `src/theme/` unless it is an M3 token or an M3 value, and ask before adding one.
 - Tokens switch between light and dark by themselves. Do NOT use `dark:` variants.
+- The scheme comes from CSS `color-scheme`, which the theme reads through `light-dark()`. `html` defaults to `light dark`, which follows the system. `ThemeStore` (`core/theme/store/theme-store.ts`) sets it to `light`, `dark`, or back to `light dark` from the user's choice and remembers that choice in `localStorage` under `theme-mode`. An inline script in `src/index.html` applies a saved `light` or `dark` before the app loads, so the page never flashes the wrong scheme. It must use the same key as `ThemeStore`. The `ThemeSwitcher` in the app shell header is a `mat-button-toggle-group` compacted to 32px with `corner-small`. Do NOT set `color-scheme` anywhere else.
 
 References:
 

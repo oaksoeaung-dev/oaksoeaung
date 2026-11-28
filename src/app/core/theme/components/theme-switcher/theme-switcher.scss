@@ -1,0 +1,10 @@
+@use '@angular/material' as mat;
+
+:host {
+  @include mat.button-toggle-overrides(
+    (
+      height: 32px,
+      shape: var(--mat-sys-corner-small),
+    )
+  );
+}

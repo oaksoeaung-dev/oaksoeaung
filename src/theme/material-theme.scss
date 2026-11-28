@@ -2,6 +2,7 @@
 @use './theme-colors' as theme-colors;
 
 html {
+  color-scheme: light dark;
   height: 100%;
   @include mat.theme(
     (
@@ -16,8 +17,6 @@ html {
 }
 
 body {
-  color-scheme: light;
-
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
