@@ -1,59 +1,87 @@
-# Oaksoeaung
+# Oak Soe Aung
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A living Angular project: my personal portfolio, and a playground for what I am learning about modern Angular. I use it to practice, test ideas, and keep notes on the patterns that work, with signals, Material 3, Tailwind CSS, and a documented design system.
 
-## Development server
+## What's inside
 
-To start a local development server, run:
+### Design system pages
 
-```bash
-ng serve
-```
+- **Color** (`/color`): every Material Design 3 color role in the theme, laid out as a palette. Select a role to read where it is used and when to use it.
+- **Typography** (`/typography`): the full M3 type scale with baseline and emphasized weights, plus every text element a real page uses, including headings, inline text, lists, quotes, code, and tables.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Both pages have a sticky "On this page" list that highlights the current section and scrolls smoothly.
 
-## Code scaffolding
+### App shell
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- A floating, collapsible sidebar with nested menus built on Angular Material's tree. On wide screens it collapses to an icon rail, and on small screens it becomes a modal drawer.
+- A floating top bar that stays at the top of the page.
+- A light, dark, and system theme switcher that remembers your choice and applies it before the first paint.
+- The keyboard shortcut <kbd>Ctrl</kbd> + <kbd>B</kbd> toggles the sidebar.
 
-```bash
-ng generate component component-name
-```
+### Portfolio (in progress)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The sidebar already lists the portfolio pages: Home, About, Projects, Experience, Skills, Blog, Resume, and Contact. Pages that are not built yet show a "Coming soon" page.
 
-```bash
-ng generate --help
-```
+## Tech stack
 
-## Building
+| Area | Tools |
+| --- | --- |
+| Framework | [Angular](https://angular.dev) 22, with standalone components, signals, zoneless change detection, and the new control flow |
+| Components | [Angular Material](https://material.angular.dev) and the CDK, themed with Material Design 3 |
+| Styling | [Tailwind CSS](https://tailwindcss.com) 4, with its theme mapped onto the M3 design tokens |
+| Icons | [Hugeicons](https://hugeicons.com) |
+| Language | TypeScript 6 |
+| Formatting | Prettier |
 
-To build the project run:
+## Getting started
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+You need [Node.js](https://nodejs.org) and npm.
 
 ```bash
-ng test
+npm install
+npm start
 ```
 
-## Running end-to-end tests
+Then open `http://localhost:4200/`. The app reloads when you change a source file.
 
-For end-to-end (e2e) testing, run:
+| Command | What it does |
+| --- | --- |
+| `npm start` | Runs the development server |
+| `npm run build` | Builds for production into `dist/` |
+| `npm run watch` | Rebuilds in development mode on every change |
 
-```bash
-ng e2e
+## Project structure
+
+```
+src/
+├── app/
+│   ├── core/        App-wide, non-business code
+│   │   ├── layout/        App shell, sidebar, and menu model
+│   │   ├── theme/         Theme store and switcher
+│   │   └── coming-soon/   Placeholder for pages not built yet
+│   ├── features/    Business features, one folder per domain
+│   │   ├── color/
+│   │   └── typography/
+│   └── shared/      Presentational components and types used across features
+└── theme/           M3 tokens mapped onto Tailwind, one file per concern
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Each feature has its own `<feature>.routes.ts` and is lazy-loaded from `app.routes.ts`.
 
-## Additional Resources
+## Conventions
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The project follows two documents in the repository root:
+
+- **[DESIGN.md](DESIGN.md)**: the design system, covering color roles, the type scale, spacing, shape, elevation, motion, and component rules. Every template and style follows it.
+- **[CLAUDE.md](CLAUDE.md)**: the coding conventions, covering file and class naming, folder structure, Angular and TypeScript practices, and accessibility.
+
+A few highlights:
+
+- Components, services, and other Angular files are created with the Angular CLI (`ng generate`).
+- Classes drop the `Component` and `Service` suffixes: `AppShell` lives in `app-shell.ts`.
+- Colors, type, spacing, and radii come only from the design tokens. There are no hard-coded values.
+- Accessibility comes first. Pages use native HTML semantics and meet WCAG AA contrast in both light and dark themes.
+
+## License
+
+This is a personal project. Feel free to look around and learn from it.
