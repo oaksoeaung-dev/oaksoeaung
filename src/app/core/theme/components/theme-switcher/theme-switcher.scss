@@ -3,8 +3,9 @@
 :host {
   @include mat.button-toggle-overrides(
     (
-      height: 32px,
+      height: 24px,
       shape: var(--mat-sys-corner-small),
+      divider-color: var(--mat-sys-surface-container-highest),
     )
   );
 }
