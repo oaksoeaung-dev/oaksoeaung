@@ -1,0 +1,26 @@
+<div class="grid max-w-[60ch] grid-cols-[minmax(0,1fr)] gap-10">
+  <p>
+    Inline code such as
+    <code class="rounded-xs bg-surface-container-high px-1">computed()</code>
+    sits in the flow of a sentence and keeps the size of the text around it.
+  </p>
+
+  <figure>
+    <figcaption class="text-label-md text-on-surface-variant">
+      <code>counter.ts</code>
+    </figcaption>
+    <pre
+      tabindex="0"
+      class="mt-2 overflow-x-auto rounded-md bg-surface-container-high p-4 text-body-sm outline-primary focus-visible:outline-2 focus-visible:outline-offset-2"
+    ><code>{{ source }}</code></pre>
+  </figure>
+
+  <figure>
+    <figcaption class="text-label-md text-on-surface-variant">Terminal</figcaption>
+    <pre
+      tabindex="0"
+      class="mt-2 overflow-x-auto rounded-md bg-inverse-surface p-4 text-body-sm text-inverse-on-surface outline-primary focus-visible:outline-2 focus-visible:outline-offset-2"
+    ><code>{{ command }}</code>
+<samp>{{ output }}</samp></pre>
+  </figure>
+</div>
