@@ -1,0 +1,55 @@
+@let current = role();
+<section class="flex flex-col gap-4">
+  <div class="flex flex-col gap-1">
+    <h3 class="text-title-lg font-brand text-on-surface">{{ current.name }}</h3>
+    <p class="text-body-md text-on-surface-variant">{{ current.description }}</p>
+  </div>
+
+  <div class="bg-surface-container flex flex-col rounded-md">
+    @for (style of current.styles; track style.className) {
+      <div class="border-outline-variant flex flex-col gap-3 p-4" [class.border-t]="!$first">
+        <div class="flex flex-col gap-2">
+          <p class="text-on-surface" [class]="style.className" [class.font-brand]="style.brand">
+            {{ style.name }}
+          </p>
+          <p
+            class="text-on-surface"
+            [class]="style.className + ' ' + style.emphasizedClass"
+            [class.font-brand]="style.brand"
+          >
+            {{ style.name }} emphasized
+          </p>
+        </div>
+
+        <dl class="text-body-sm text-on-surface-variant flex flex-wrap gap-x-4 gap-y-1">
+          <div class="flex gap-1">
+            <dt>Classes</dt>
+            <dd>
+              <code class="text-on-surface"
+                >{{ style.className }}{{ style.brand ? ' font-brand' : '' }}</code
+              >
+            </dd>
+          </div>
+          <div class="flex gap-1">
+            <dt>Emphasized</dt>
+            <dd>
+              <code class="text-on-surface">+ {{ style.emphasizedClass }}</code>
+            </dd>
+          </div>
+          <div class="flex gap-1">
+            <dt>Size</dt>
+            <dd class="tabular-nums">{{ style.size }}/{{ style.lineHeight }}px</dd>
+          </div>
+          <div class="flex gap-1">
+            <dt>Weight</dt>
+            <dd class="tabular-nums">{{ style.weight }} → {{ style.emphasizedWeight }}</dd>
+          </div>
+          <div class="flex gap-1">
+            <dt>Tracking</dt>
+            <dd class="tabular-nums">{{ style.tracking }}px</dd>
+          </div>
+        </dl>
+      </div>
+    }
+  </div>
+</section>

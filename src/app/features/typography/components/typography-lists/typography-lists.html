@@ -1,0 +1,97 @@
+<div class="text-body-md text-on-surface flex max-w-112 flex-col gap-10">
+  <div class="flex flex-col gap-3">
+    <h3 class="text-title-md">Unordered list</h3>
+    <ul class="flex list-disc flex-col gap-2 ps-6">
+      <li>Signals for local state</li>
+      <li>Computed values for derived state</li>
+      <li>Effects for side effects only</li>
+    </ul>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <h3 class="text-title-md">Ordered list</h3>
+    <ol class="flex list-decimal flex-col gap-2 ps-6">
+      <li>Install the package.</li>
+      <li>Add the provider to the app config.</li>
+      <li>Import the component where you need it.</li>
+    </ol>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <h3 class="text-title-md">Nested list</h3>
+    <ol class="flex list-decimal flex-col gap-2 ps-6">
+      <li>
+        <div class="flex flex-col gap-2">
+          <span>Plan the release.</span>
+          <ol class="flex list-[lower-alpha] flex-col gap-2 ps-6">
+            <li>Freeze the branch.</li>
+            <li>
+              <div class="flex flex-col gap-2">
+                <span>Run the checks.</span>
+                <ol class="flex list-[lower-roman] flex-col gap-2 ps-6">
+                  <li>Unit tests</li>
+                  <li>Accessibility audit</li>
+                </ol>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </li>
+      <li>
+        <div class="flex flex-col gap-2">
+          <span>Ship it.</span>
+          <ul class="flex list-[circle] flex-col gap-2 ps-6">
+            <li>Tag the commit.</li>
+            <li>Publish the notes.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <h3 class="text-title-md">Ordered list with <code>start</code> and <code>reversed</code></h3>
+    <ol start="3" reversed class="flex list-decimal flex-col gap-2 ps-6">
+      <li>Bronze</li>
+      <li>Silver</li>
+      <li>Gold</li>
+    </ol>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <h3 class="text-title-md">Description list</h3>
+    <dl class="flex flex-col gap-3">
+      <div class="flex flex-col gap-0.5">
+        <dt class="font-medium">Signal</dt>
+        <dd class="text-on-surface-variant">A value that notifies readers when it changes.</dd>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <dt class="font-medium">Computed</dt>
+        <dd class="text-on-surface-variant">A signal derived from other signals.</dd>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <dt class="font-medium">Effect</dt>
+        <dd class="text-on-surface-variant">Code that runs when the signals it reads change.</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <h3 class="text-title-md">Unstyled list with dividers</h3>
+    <ul class="divide-outline-variant flex flex-col divide-y">
+      <li class="py-3">Inbox</li>
+      <li class="py-3">Drafts</li>
+      <li class="py-3">Archive</li>
+    </ul>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <h3 class="text-title-md">Inline list</h3>
+    <ul class="text-on-surface-variant flex flex-wrap gap-x-4 gap-y-1">
+      <li>Angular</li>
+      <li>Material</li>
+      <li>Tailwind</li>
+      <li>Hugeicons</li>
+    </ul>
+  </div>
+</div>

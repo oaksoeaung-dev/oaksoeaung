@@ -1,0 +1,43 @@
+<div class="text-body-md text-on-surface flex flex-col gap-10">
+  <p class="max-w-112">
+    Inline code such as
+    <code class="bg-surface-container-high rounded-xs px-1">computed()</code>
+    sits in the flow of a sentence and keeps the size of the text around it.
+  </p>
+
+  <figure class="flex min-w-0 flex-col gap-2">
+    <figcaption class="text-label-md text-on-surface-variant"><code>counter.ts</code></figcaption>
+    <pre
+      tabindex="0"
+      class="bg-surface-container-high text-body-sm focus-visible:outline-primary overflow-x-auto rounded-md p-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+    ><code>{{ source }}</code></pre>
+  </figure>
+
+  <figure class="flex min-w-0 flex-col gap-2">
+    <figcaption class="text-label-md text-on-surface-variant">Terminal</figcaption>
+    <pre
+      tabindex="0"
+      class="bg-inverse-surface text-inverse-on-surface text-body-sm focus-visible:outline-primary overflow-x-auto rounded-md p-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+    ><code>{{ command }}</code>
+<samp>{{ output }}</samp></pre>
+  </figure>
+
+  <div class="flex max-w-112 flex-col gap-3">
+    <h3 class="text-title-md">Keyboard shortcuts</h3>
+    <dl class="flex flex-col gap-2">
+      @for (shortcut of shortcuts; track shortcut.action) {
+        <div class="flex items-center justify-between gap-4">
+          <dt>{{ shortcut.action }}</dt>
+          <dd class="flex gap-1">
+            @for (key of shortcut.keys; track key) {
+              <kbd
+                class="bg-surface-container-high border-outline-variant text-label-md rounded-xs border px-1.5"
+                >{{ key }}</kbd
+              >
+            }
+          </dd>
+        </div>
+      }
+    </dl>
+  </div>
+</div>

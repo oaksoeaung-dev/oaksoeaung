@@ -334,6 +334,29 @@ The type scale has five roles, each in three sizes. Sizes below are font size / 
 - Text color defaults to `text-on-surface`, with `text-on-surface-variant` as the lower-emphasis alternative.
 - Numbers in tables and values that change often, such as clocks and counters, use tabular figures (`tabular-nums`).
 
+### Text elements
+
+Tailwind's base styles strip most element styling, so each element takes these classes. The typography page (`/typography`) shows every one of them.
+
+| Element | Classes |
+| --- | --- |
+| Link `a` | `text-primary underline rounded-xs`, with `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary` |
+| Inline `code`, `samp` | `bg-surface-container-high rounded-xs px-1` |
+| `kbd` | `bg-surface-container-high border border-outline-variant rounded-xs px-1.5 text-label-md` |
+| `mark` | `bg-tertiary-container text-on-tertiary-container rounded-xs px-0.5` |
+| Spelling `u` | `underline decoration-wavy decoration-error` |
+| `s`, `del` | `text-on-surface-variant` |
+| Code block `pre` | `bg-surface-container-high rounded-md p-4 text-body-sm overflow-x-auto`, with `tabindex="0"` and the focus ring above |
+| Terminal `pre` | `bg-inverse-surface text-inverse-on-surface`, otherwise like a code block |
+| `ul`, `ol` | `list-disc` or `list-decimal`, then `list-[lower-alpha]`, `list-[lower-roman]`, or `list-[circle]` when nested, with `ps-6` and `flex flex-col gap-2` |
+| `blockquote` | inside a `figure` with a `figcaption`; a plain quote takes `border-s-4 border-outline-variant ps-4` |
+| `table` | inside an `overflow-x-auto` wrapper with `tabindex="0"`; `text-title-sm` header cells, `border-b border-outline-variant` rows, `tabular-nums` numbers, `text-end` numeric columns |
+| `hr` | `border-outline-variant` |
+
+- Keep `li` as a list item. A `flex` or `grid` class on an `li` removes its marker, so put a `div` inside the `li` to lay out its content.
+- Prose blocks take `max-w-112` to keep lines near 60 characters.
+- Angular removes whitespace that sits alone between two elements, as in `</s> <span>`. Write `&ngsp;` where that space must stay.
+
 ## Layout
 
 ### Breakpoints
@@ -353,6 +376,9 @@ The responsive variants are the M3 breakpoints:
 - A larger window reveals, divides, or repositions content. It does not just scale the same layout up.
 - Keep text at 40–60 characters per line at every breakpoint.
 - Swap a component for another across breakpoints only when the two do the same job.
+- A long page lists its sections under a `text-title-sm` "On this page" label. From `expanded:` the list sits in a `w-48` right column that is `sticky` at `top-6`, so it starts beside the first section and pins as the page scrolls. Below `expanded:` it sits under the page title and wraps.
+- Each link is `block truncate border-s py-1.5 ps-4 text-body-md`, so the borders join into one guide line. A link is `border-outline-variant text-on-surface-variant`, and the active section is `border-primary text-primary font-medium`. The active section is the last one whose top has passed 120px from the top of the window, or the last section once the page is scrolled to the bottom.
+- Links use `scroll="manual"` and scroll on click with `ViewportScroller.scrollToAnchor`. A text `matButton` labelled "Back to the top", shown only in the right column, scrolls with `scrollToPosition([0, 0])`. Both scroll smoothly unless the user prefers reduced motion.
 
 ### Spacing
 
@@ -468,7 +494,7 @@ The `components` block in the front matter gives the roles a custom element take
 ### Navigation sidebar
 
 - The sidebar is the navigation area: `bg-surface-container`. From 840px it floats: it sits `p-2` in from the viewport edges as a `rounded-sm` card with no shadow, the same corner as its rows. Tone alone separates it from the page. The page header beside it is `mt-2 h-12` and the sidebar brand row is `h-12`, so the logo and the toggle share a center line.
-- It is `w-64` when open and collapses to a `w-12` rail of icons. On screens under 840px it is a modal `mat-sidenav` instead.
+- It is `w-64` when open and collapses to a `w-12` rail of icons. On screens under 840px it is a modal `mat-sidenav` instead. The app shell renders Material's `mat-sidenav-container` only under 840px; from 840px the page sits in a plain flex row, so `sticky` works in pages.
 - The floating frame and the page content change width together with `ease-standard duration-300`, and stay still under `motion-reduce`. The frame is the card width plus the inset: `w-68` open and `w-16` in the rail.
 - Each group sits inside `p-2`, with a `h-8` heading padded `px-2`. Rows are 32px (`h-8`) with no gap between them, so a rail item is a 32px square centered in the rail.
 - Group headings are `text-label-md text-on-surface-variant`, lined up with the row icons. In the rail they become `sr-only` and a divider separates the groups.
@@ -500,7 +526,7 @@ The `components` block in the front matter gives the roles a custom element take
 ### Scrollbar
 
 - Every scrollbar in the app is styled globally by `src/theme/scrollbar.css`. Do NOT style scrollbars in components or templates.
-- The thumb is `secondary` on a transparent track, since a scrollbar is a less prominent component that needs no immediate attention. It is `on-surface` when the user prefers more contrast. Both keep at least 3:1 contrast against the surface.
+- The thumb is `surface-container-highest` on a transparent track, so the scrollbar stays quiet next to the content. It is `on-surface` when the user prefers more contrast, which keeps at least 3:1 against the surface.
 - Chromium and Safari use `::-webkit-scrollbar`: a 12px slot with a pill thumb that is 4px wide at rest and 8px on hover or drag, with no arrow buttons. The thumb grows by shrinking its transparent border, so the slot width never changes and layout does not shift.
 - Firefox uses `scrollbar-width: thin` and `scrollbar-color`, applied only where `::-webkit-scrollbar` is unsupported. Setting either property disables `::-webkit-scrollbar` in Chromium, so do NOT set them outside that `@supports` block.
 - Do NOT transition or animate scrollbar colors or sizes.

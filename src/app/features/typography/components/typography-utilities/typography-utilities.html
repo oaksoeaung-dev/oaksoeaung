@@ -1,0 +1,54 @@
+<div class="text-body-md text-on-surface flex max-w-112 flex-col gap-8">
+  <div class="flex flex-col gap-1">
+    <p class="text-label-md text-on-surface-variant">
+      <code>truncate</code> · one line with an ellipsis
+    </p>
+    <p class="truncate">
+      A very long file name like quarterly-report-final-version-2-reviewed-approved.pdf
+    </p>
+  </div>
+  <div class="flex flex-col gap-1">
+    <p class="text-label-md text-on-surface-variant">
+      <code>line-clamp-2</code> · two lines, then an ellipsis
+    </p>
+    <p class="line-clamp-2">
+      A preview of a long message cuts off after two lines, so every card in a list keeps the same
+      height. The reader opens the card to see the rest of the text, which can run on for several
+      more sentences.
+    </p>
+  </div>
+  <div class="flex flex-col gap-1">
+    <p class="text-label-md text-on-surface-variant">
+      <code>text-balance</code> · even heading lines
+    </p>
+    <p class="text-title-lg font-brand text-balance">
+      Balanced wrapping keeps a two-line heading from ending on a single word
+    </p>
+  </div>
+  <div class="flex flex-col gap-1">
+    <p class="text-label-md text-on-surface-variant">
+      <code>text-pretty</code> · no orphaned last word
+    </p>
+    <p class="text-pretty">
+      Pretty wrapping moves a word down when the last line of a paragraph would hold only one short
+      word.
+    </p>
+  </div>
+  <div class="flex flex-col gap-1">
+    <p class="text-label-md text-on-surface-variant">
+      <code>tabular-nums</code> · figures that line up
+    </p>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex flex-col items-end">
+        <span class="text-label-md text-on-surface-variant">Proportional</span>
+        <span>1,111.11</span>
+        <span>8,888.88</span>
+      </div>
+      <div class="flex flex-col items-end tabular-nums">
+        <span class="text-label-md text-on-surface-variant">Tabular</span>
+        <span>1,111.11</span>
+        <span>8,888.88</span>
+      </div>
+    </div>
+  </div>
+</div>

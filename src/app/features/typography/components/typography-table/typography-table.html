@@ -1,0 +1,36 @@
+<div
+  tabindex="0"
+  class="focus-visible:outline-primary overflow-x-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-2"
+>
+  <table class="text-body-md text-on-surface w-full min-w-128">
+    <caption class="text-body-sm text-on-surface-variant pb-3 text-start">
+      Monthly usage by plan, November 2026
+    </caption>
+    <thead>
+      <tr class="border-outline-variant border-b">
+        <th scope="col" class="text-title-sm py-3 pe-4 text-start">Plan</th>
+        <th scope="col" class="text-title-sm py-3 pe-4 text-end">Seats</th>
+        <th scope="col" class="text-title-sm py-3 pe-4 text-end">Storage (GB)</th>
+        <th scope="col" class="text-title-sm py-3 text-end">Price (USD)</th>
+      </tr>
+    </thead>
+    <tbody class="tabular-nums">
+      @for (row of rows; track row.plan) {
+        <tr class="border-outline-variant border-b">
+          <th scope="row" class="py-3 pe-4 text-start font-medium">{{ row.plan }}</th>
+          <td class="py-3 pe-4 text-end">{{ row.seats }}</td>
+          <td class="py-3 pe-4 text-end">{{ row.storage }}</td>
+          <td class="py-3 text-end">{{ row.price }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot class="tabular-nums">
+      <tr>
+        <th scope="row" class="text-title-sm py-3 pe-4 text-start">Total</th>
+        <td class="text-title-sm py-3 pe-4 text-end">168</td>
+        <td class="text-title-sm py-3 pe-4 text-end">2610</td>
+        <td class="text-title-sm py-3 text-end">4,312.00</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

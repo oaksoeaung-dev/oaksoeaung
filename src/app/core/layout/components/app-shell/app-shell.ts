@@ -1,4 +1,5 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
@@ -19,6 +20,7 @@ const WIDE_QUERY = '(min-width: 52.5rem)';
     MatButtonModule,
     MatSidenavModule,
     MatTooltipModule,
+    NgTemplateOutlet,
     Sidebar,
     ThemeSwitcher,
   ],

@@ -1,0 +1,103 @@
+<div class="flex flex-col gap-12">
+  <div class="flex flex-col gap-2">
+    <h1 class="text-headline-md font-brand text-on-surface">Typography</h1>
+    <p class="text-body-lg text-on-surface-variant max-w-112">
+      The Material Design 3 type scale, and every text element a real page uses, styled with the
+      design system's classes.
+    </p>
+  </div>
+
+  <div class="expanded:flex-row expanded:items-start expanded:gap-8 flex flex-col gap-12">
+    <div class="expanded:order-last expanded:sticky expanded:top-6 expanded:w-48 expanded:shrink-0">
+      <div class="flex flex-col gap-3">
+        <p class="text-title-sm text-on-surface">On this page</p>
+        <ul class="expanded:flex-col flex flex-wrap">
+          @for (section of sections; track section.id) {
+            <li class="min-w-0">
+              <a
+                routerLink="."
+                [fragment]="section.id"
+                scroll="manual"
+                class="text-body-md focus-visible:outline-primary block truncate border-s py-1.5 ps-4 pe-2 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
+                [class]="
+                  activeSection() === section.id
+                    ? 'border-primary text-primary font-medium'
+                    : 'border-outline-variant text-on-surface-variant hover:text-on-surface'
+                "
+                (click)="scrollToSection(section.id)"
+                >{{ section.label }}</a
+              >
+            </li>
+          }
+        </ul>
+        <div class="expanded:flex hidden">
+          <button matButton (click)="scrollToTop()">
+            <span class="flex items-center gap-2">
+              <hugeicons-icon class="size-4" [icon]="upIcon" />
+              Back to the top
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex min-w-0 flex-1 flex-col gap-12">
+      <section id="scale" class="flex flex-col gap-8">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-headline-sm font-brand text-on-surface">Type scale</h2>
+          <p class="text-body-md text-on-surface-variant max-w-112">
+            Five roles in three sizes, each with a baseline and an emphasized weight.
+          </p>
+        </div>
+        @for (role of roles; track role.name) {
+          <app-typography-role [role]="role" />
+        }
+      </section>
+
+      <section id="headings" class="flex flex-col gap-6">
+        <h2 class="text-headline-sm font-brand text-on-surface">Headings</h2>
+        <app-typography-headings />
+      </section>
+
+      <section id="paragraphs" class="flex flex-col gap-6">
+        <h2 class="text-headline-sm font-brand text-on-surface">Paragraphs</h2>
+        <app-typography-paragraphs />
+      </section>
+
+      <section id="inline" class="flex flex-col gap-6">
+        <h2 class="text-headline-sm font-brand text-on-surface">Inline text</h2>
+        <app-typography-inline />
+      </section>
+
+      <section id="lists" class="flex flex-col gap-6">
+        <h2 class="text-headline-sm font-brand text-on-surface">Lists</h2>
+        <app-typography-lists />
+      </section>
+
+      <section id="quotes" class="flex flex-col gap-6">
+        <h2 class="text-headline-sm font-brand text-on-surface">Quotes</h2>
+        <app-typography-quotes />
+      </section>
+
+      <section id="code" class="flex flex-col gap-6">
+        <h2 class="text-headline-sm font-brand text-on-surface">Code</h2>
+        <app-typography-code />
+      </section>
+
+      <section id="tables" class="flex flex-col gap-6">
+        <h2 class="text-headline-sm font-brand text-on-surface">Tables</h2>
+        <app-typography-table />
+      </section>
+
+      <section id="blocks" class="flex flex-col gap-6">
+        <h2 class="text-headline-sm font-brand text-on-surface">Other blocks</h2>
+        <app-typography-blocks />
+      </section>
+
+      <section id="utilities" class="flex flex-col gap-6">
+        <h2 class="text-headline-sm font-brand text-on-surface">Text utilities</h2>
+        <app-typography-utilities />
+      </section>
+    </div>
+  </div>
+</div>

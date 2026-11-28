@@ -1,6 +1,6 @@
 @layer base {
   :root {
-    --scrollbar-thumb: var(--mat-sys-secondary);
+    --scrollbar-thumb: var(--mat-sys-surface-container-highest);
     --scrollbar-track: transparent;
   }
 
