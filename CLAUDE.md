@@ -163,7 +163,7 @@ References:
 - Tailwind's default theme is replaced in `src/theme/` by the M3 tokens (`--mat-sys-*`) that the Angular Material theme defines. Tailwind's own palette, type scale, radii, shadows, easings, and breakpoints do not exist in this project. Classes such as `bg-blue-500`, `text-white`, `text-lg`, `font-semibold`, `rounded-2xl`, `shadow-md`, and `md:flex` produce nothing.
 - Style in templates with Tailwind utilities. Color, type, radius, shadow, easing, and breakpoint utilities take only the M3 names listed below.
 - Do NOT use arbitrary values for color, typography, corner radius, or shadow, such as a hex color or a pixel font size in square brackets. Do NOT hard-code them in component styles either.
-- The theme is one file per concern in `src/theme/`: `colors.css`, `states.css`, `typography.css`, `shape.css`, `elevation.css`, `motion.css`, `breakpoints.css`. `src/styles.css` only imports them. Do NOT put theme variables in `src/styles.css`.
+- The theme is one file per concern in `src/theme/`: `colors.css`, `states.css`, `typography.css`, `shape.css`, `elevation.css`, `motion.css`, `breakpoints.css`, `scrollbar.css`. `src/styles.css` only imports them. Do NOT put theme variables in `src/styles.css`.
 - Do NOT add a value to a file in `src/theme/` unless it is an M3 token or an M3 value.
 - Tokens switch between light and dark by themselves. Do NOT use `dark:` variants.
 - Spacing and sizing use Tailwind's default scale, which steps in 4px.
@@ -280,6 +280,15 @@ The responsive variants are the M3 breakpoints:
 - Similar elements get the same spacing and size.
 - Related elements sit closer together than unrelated ones, and an action sits next to the content it affects.
 - Give the most important content the most space.
+
+### Scrollbar
+
+- Every scrollbar in the app is styled globally by `src/theme/scrollbar.css`. Do NOT style scrollbars in components or templates.
+- The thumb is `outline` on a transparent track, and `on-surface` when the user prefers more contrast. Both keep at least 3:1 contrast against the surface.
+- Chromium and Safari use `::-webkit-scrollbar`: a 12px slot with a pill thumb that is 4px wide at rest and 8px on hover or drag, with no arrow buttons. The thumb grows by shrinking its transparent border, so the slot width never changes and layout does not shift.
+- Firefox uses `scrollbar-width: thin` and `scrollbar-color`, applied only where `::-webkit-scrollbar` is unsupported. Setting either property disables `::-webkit-scrollbar` in Chromium, so do NOT set them outside that `@supports` block.
+- Do NOT transition or animate scrollbar colors or sizes.
+- Do NOT hide a scrollbar with `scrollbar-width: none` or `display: none` on a region that scrolls. A scrollable region that holds no focusable element takes `tabindex="0"` so keyboard users can scroll it.
 
 ### Icons
 
