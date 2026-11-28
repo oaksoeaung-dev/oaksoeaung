@@ -6,6 +6,15 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Prefer type inference when the type is obvious
 - Avoid the `any` type; use `unknown` when type is uncertain
 
+## Comments
+
+- Do NOT add comments to code. This covers TypeScript, HTML templates, and CSS.
+
+## Git Commits
+
+- A commit message is a single subject line. Do NOT add a description or body.
+- Do NOT mention Claude or any AI agent in a commit message. No `Co-Authored-By` line and no "Generated with" line.
+
 ## Angular Best Practices
 
 - Always use standalone components over NgModules
@@ -17,10 +26,276 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use `NgOptimizedImage` for all static images.
   - `NgOptimizedImage` does not work for inline base64 images.
 
+## File and Class Naming
+
+- Do NOT use the `Component`, `Directive`, or `Service` suffixes in class names or file names. Write `UserList` in `user-list.ts`, not `UserListComponent` in `user-list.component.ts`.
+- Name a file after what it does, not after its Angular artifact type. Dropping the suffix makes lazy names collide (`UserComponent`, `UserService`, and the `User` type would all become `User`), so the name must carry the role.
+- File names are the kebab-case form of the class name, and a component's template and style files share that base name: `UserPage` lives in `user-page.ts`, `user-page.html`, `user-page.css`.
+- Generate into the feature folder: `ng generate component user/user-list`, `ng generate service user/user-api`.
+
+### Types and interfaces
+
+- The plain domain name belongs to the type: `User`, `Product`, `Order`.
+- Do NOT prefix with `I` (`IUser`) or suffix with `Model` or `Data` (`UserModel`, `UserData`).
+- `Dto` is allowed only for types that mirror a backend request or response payload.
+
+### Components
+
+- Name a component by what it shows: `UserList`, `UserTable`.
+- Sub-components extend the parent's base name: `UserListFilters`, `UserListPagination`, `UserTableFilters`.
+- A component that composes several of these gets its own descriptive name, such as `UserExplorer` wrapping `UserList` and `UserListFilters`.
+- Forms: `UserCreateForm` for creation, `UserEditForm` for editing, `UserForm` when one form does both.
+- Routed, full-screen components take the `Page` suffix: `UserListPage`, `UserDetailsPage`, `UserProfilePage`, `DashboardPage`.
+- Routed components that fill only part of the screen (a nested `router-outlet`) take a specific name such as `ProductFormEditor`, or the `Panel` suffix when several of them share a purpose.
+
+### Services
+
+- HTTP / backend access takes the `Api` suffix: `UserApi` in `user-api.ts`. Do NOT write `UserApiService`, and do not mix in `Client` or `Gateway` for the same role.
+- State takes the `Store` suffix, with its scope in the name: `UserStore` for global state, `UserPageStore` for state owned by one page.
+
+### Directives
+
+- No suffix: `Highlight` in `highlight.ts`, not `HighlightDirective`.
+
+### Pipes, guards, resolvers, interceptors
+
+- These KEEP their type suffix, joined with a hyphen, not a dot: `date-pipe.ts`, `auth-guard.ts`, `api-interceptor.ts`. Do NOT write `auth.guard.ts`.
+
+### Other files
+
+- Types for a feature live in `<name>.model.ts` (`auth.model.ts`). The `.model` part is only the file name; the types inside still follow the rules above (`User`, not `UserModel`).
+- Routes live in `<name>.routes.ts` (`checkout.routes.ts`); helper functions in `<name>.utils.ts` (`array.utils.ts`).
+
+## Folder Structure
+
+`src/app` holds the root files (`app.ts`, `app.html`, `app.css`, `app.config.ts`, `app.routes.ts`) and exactly three folders: `core`, `features`, `shared`.
+
+```
+src/app
+├── core
+│   ├── layout
+│   ├── auth
+│   │   ├── auth-store.ts
+│   │   ├── auth-guard.ts
+│   │   ├── auth.model.ts
+│   │   ├── auth.routes.ts
+│   │   └── pages
+│   │       ├── login
+│   │       │   ├── login-page.ts
+│   │       │   ├── login-page.html
+│   │       │   └── login-page.css
+│   │       ├── register
+│   │       └── password-recovery
+│   ├── services
+│   │   └── notification-api.ts
+│   └── interceptors
+│       └── api-interceptor.ts
+├── features
+│   ├── product
+│   ├── cart
+│   └── checkout
+│       ├── checkout-api.ts
+│       ├── checkout-guard.ts
+│       ├── checkout.model.ts
+│       ├── checkout.routes.ts
+│       └── pages
+│           ├── address
+│           └── payment
+└── shared
+    ├── components
+    │   ├── notification.ts
+    │   ├── notification.html
+    │   └── notification.css
+    ├── pipes
+    │   └── date-pipe.ts
+    └── utils
+        └── array.utils.ts
+```
+
+### `core`
+
+- Holds non-business features the whole app needs, one folder each: `layout`, `auth`, global notifications.
+- A stand-alone piece that belongs to no such feature (a single app-wide service or interceptor) goes in a folder named for its kind at the `core` root: `core/services`, `core/interceptors`.
+- Do NOT put business code in `core`.
+
+### `features`
+
+- Holds business code, grouped by domain: `features/product`, `features/cart`, `features/checkout`.
+- Do NOT list every business feature flat under `features` (`post-creation`, `post-list`, `group-card`, `group-form`, ...). Group them under their domain: `features/posts/post-creation`, `features/posts/post-list`, `features/groups/group-form`.
+- Code shared by several features of one domain sits at that domain's root: `features/posts/post.model.ts`.
+- Do NOT put loose files at the `features` root. Every file belongs to a domain.
+
+### `shared`
+
+- Holds dumb code only, with no business logic: presentational components, pipes, utils, in `shared/components`, `shared/pipes`, `shared/utils`.
+- Inputs of a shared component are generic (`title`, `message`), never business-named (`productTitle`, `productMessage`).
+- Smart code used by more than one feature (`ProductCard`, `ProductApi`, `product.model.ts`) does NOT go in `shared`. It stays in its owning domain folder under `features`.
+
+### Inside a feature
+
+- Routed components go in the feature's `pages` folder, one folder per page.
+- A page folder holds the page component plus, only when needed, `components`, `services`, `models`, `directives`, and `pipes` sub-folders for code used by that page alone.
+- Code used by several pages of the feature (store, API, guard, model) sits at the feature root.
+- Start flat at the feature root. Create per-kind folders (`models`, `guards`, `services`) as soon as more than one file of that kind is expected. Do not add them for a single file.
+- A feature with more than one route declares them in `<feature>.routes.ts`. A feature with exactly one route declares it in `src/app/app.routes.ts` and gets no routes file of its own.
+- A spec file, when one is written, sits next to the file it tests.
+
+## Design System
+
+The UI follows Material Design 3 (M3). Angular Material supplies the components and the M3 tokens. Tailwind supplies the utility classes, and its theme is mapped onto those tokens.
+
+References:
+
+- M3: https://m3.material.io/
+- Color roles: https://m3.material.io/styles/color/roles
+- Typography: https://m3.material.io/styles/typography/applying-type
+- Shape: https://m3.material.io/styles/shape/corner-radius-scale
+- Elevation: https://m3.material.io/styles/elevation/applying-elevation
+- States: https://m3.material.io/foundations/interaction/states/state-layers
+- Motion: https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration
+- Breakpoints: https://m3.material.io/foundations/layout/breakpoints/overview
+- Spacing: https://m3.material.io/foundations/layout/grids-spacing/spacing
+- Angular Material theming: https://material.angular.dev/guide/theming
+- Tailwind theme: https://tailwindcss.com/docs/theme
+
+### Tailwind theme
+
+- Tailwind's default theme is replaced in `src/styles.css` by the M3 tokens (`--mat-sys-*`) that the Angular Material theme defines. Tailwind's own palette, type scale, radii, shadows, easings, and breakpoints do not exist in this project. Classes such as `bg-blue-500`, `text-white`, `text-lg`, `font-semibold`, `rounded-2xl`, `shadow-md`, and `md:flex` produce nothing.
+- Style in templates with Tailwind utilities. Color, type, radius, shadow, easing, and breakpoint utilities take only the M3 names listed below.
+- Do NOT use arbitrary values for color, typography, corner radius, or shadow, such as a hex color or a pixel font size in square brackets. Do NOT hard-code them in component styles either.
+- Do NOT add a value to the `@theme` blocks in `src/styles.css` unless it is an M3 token or an M3 value.
+- Tokens switch between light and dark by themselves. Do NOT use `dark:` variants.
+- Spacing and sizing use Tailwind's default scale, which steps in 4px.
+
+### Color roles
+
+Apply colors only in the pairs below. A fill and the content on it are a matched pair, and mixing pairs breaks contrast.
+
+| Fill | Text and icons on it | Use for |
+| --- | --- | --- |
+| `bg-primary` | `text-on-primary` | The most prominent components: high-emphasis buttons and active states |
+| `bg-primary-container` | `text-on-primary-container` | A standout fill against the surface for key components, such as a floating action button |
+| `bg-secondary` | `text-on-secondary` | Less prominent components that need no immediate attention |
+| `bg-secondary-container` | `text-on-secondary-container` | Recessive components: tonal buttons, filter chips, the selected state of a navigation item |
+| `bg-tertiary` | `text-on-tertiary` | Small accents that need special emphasis without urgency, such as a badge |
+| `bg-tertiary-container` | `text-on-tertiary-container` | A contrasting container that draws attention to one element, such as an input field |
+| `bg-error` | `text-on-error` | Error states that must grab attention |
+| `bg-error-container` | `text-on-error-container` | An error fill against the surface, such as a box holding error text |
+| `bg-surface` | `text-on-surface` | The default background |
+| `bg-surface-container-lowest`, `-low`, `bg-surface-container`, `-high`, `-highest` | `text-on-surface` | Containers such as cards, sheets, dialogs, and navigation areas. `bg-surface-container` is the default. The other four add hierarchy and nesting |
+| `bg-inverse-surface` | `text-inverse-on-surface` | Elements that must contrast with the surrounding UI, such as a snackbar |
+
+- Do NOT put an `on-` color on any fill other than its own. `text-on-primary` goes only on `bg-primary`.
+- `container` roles are fills. Do NOT use a container color for text or icons.
+- Primary is for the most important actions. Secondary is for elements that need less emphasis. Tertiary is for small accents that need special emphasis without urgency, such as a badge.
+- Every role works with every color utility: `bg-`, `text-`, `border-`, `fill-`, `stroke-`, `outline-`, `ring-`, `decoration-`.
+- On `surface` and every surface container, main text and icons are `text-on-surface`. Lower-emphasis text and icons are `text-on-surface-variant`.
+- The usual page uses `surface` for the body area and `surface-container` for the navigation area. A region keeps the same color roles at every breakpoint.
+- Overlapping areas and components use different surface roles so they read as separate.
+- `text-primary` is for high-emphasis text and icons on a surface. `text-error` is for error text and icons.
+- A link on a surface uses the primary color and is underlined.
+- On `inverse-surface`, actionable text such as a text button uses `text-inverse-primary`.
+- `border-outline` is for important boundaries, such as the outline of a text field. Do NOT use it for dividers or for a component that holds several elements, such as a card.
+- `border-outline-variant` is for dividers, decorative lines, and card borders. Do NOT use it as the only boundary of an interactive target unless the text or icon inside the target has 4.5:1 contrast.
+- Do NOT use the add-on roles (`primary-fixed`, `primary-fixed-dim`, `surface-dim`, `surface-bright`, and the like) unless asked.
+- `background`, `on-background`, `surface-variant`, `surface-tint`, `neutral10`, and `neutral-variant20` are in the theme only because Angular Material uses them internally. Do NOT use them in app code. Use the surface roles instead.
+
+### Interaction states
+
+- Hover, focus, pressed, and dragged states are a state layer: an overlay in the element's content color at the token opacity. Write it as an opacity modifier on the content color: `/hover`, `/focus`, `/pressed`, `/dragged`. For example, an element with no fill and `text-on-surface` content takes `hover:bg-on-surface/hover`.
+- An element shows one state layer at a time.
+- Disabled content uses `bg-on-surface/12` for the fill and `text-on-surface/38` for text and icons. Do NOT use any other opacity for it.
+- A disabled element cannot be focused, pressed, or dragged, and shows no hover state.
+- An element reached by keyboard shows a visible focus ring.
+- An interactive target is at least 48 by 48 px.
+
+### Typography
+
+The type scale has five roles, each in three sizes. Sizes below are font size / line height in px, for large, medium, small.
+
+| Role | Classes | Sizes | Use for |
+| --- | --- | --- | --- |
+| Display | `text-display-lg`, `-md`, `-sm` | 57/64, 45/52, 36/44 | Short, important text or numerals. The largest text on screen, best on large screens |
+| Headline | `text-headline-lg`, `-md`, `-sm` | 32/40, 28/36, 24/32 | Short, high-emphasis text that marks a primary passage or an important region, such as a dialog headline |
+| Title | `text-title-lg`, `-md`, `-sm` | 22/28, 16/24, 14/20 | Medium-emphasis text that stays short and divides secondary passages or regions, such as an app bar title or a category header |
+| Body | `text-body-lg`, `-md`, `-sm` | 16/24, 14/20, 12/16 | Longer passages of text. `text-body-md` is the default and is already set on `body` |
+| Label | `text-label-lg`, `-md`, `-sm` | 14/20, 12/16, 11/16 | Text inside components and very small text such as captions. Buttons use `text-label-lg` |
+
+- Text takes exactly one type role class. The class sets size, line height, letter spacing, and weight together. Do NOT change any of them separately.
+- The only weight changes allowed are `font-medium` and `font-bold` for emphasis inside a passage, and `font-label-lg-prominent` and `font-label-md-prominent` for a selected or active label.
+- Display, headline, and `text-title-lg` text also takes `font-brand`. Every other role uses `font-plain`, which is the page default. Each role also has its own family class, such as `font-title-lg`, for the case where one role's font is overridden in the theme.
+- Pick the heading element (`h1` to `h6`) for document structure and the type role class for appearance. The two are independent.
+- A screen does not need all fifteen styles. Use the few that give clear hierarchy, and avoid neighbouring sizes that barely differ.
+- Text color defaults to `text-on-surface`, with `text-on-surface-variant` as the lower-emphasis alternative.
+- Numbers in tables and values that change often, such as clocks and counters, use tabular figures (`tabular-nums`).
+
+### Shape
+
+- Corner radius comes from `rounded-xs` (4px), `rounded-sm` (8px), `rounded-md` (12px), `rounded-lg` (16px), `rounded-xl` (28px), `rounded-full`.
+- One-sided shapes come from `rounded-xs-top`, `rounded-lg-top`, `rounded-lg-start`, `rounded-lg-end`, and `rounded-xl-top`.
+- M3 also defines 20px, 32px, and 48px steps. Angular Material does not ship them, so do not use them.
+- Match the Angular Material component the element most resembles: `xs` for snackbar-like and tooltip-like elements, `md` for cards, `lg` for floating-action-button-like elements, `xl` for dialogs, `full` for buttons, avatars, and pills.
+- Do NOT put `lg`, `xl`, or `full` corners on an information-dense container, since large corners clip its content.
+- A rounded element nested inside another does not reuse the outer radius. Its radius is the outer radius minus the padding between them, written with `calc()` from the outer token, such as `var(--mat-sys-corner-large)` minus 8px. This is the one allowed arbitrary radius.
+
+### Elevation
+
+- Separate surfaces by tone first: give overlapping areas different surface roles. That is the M3 default.
+- Add a shadow only when the background is busy or patterned, when an element floats above the content, or when an element lifts on interaction. Use as few elevation levels as possible.
+- Shadows come from `shadow-1` to `shadow-5`. An element at rest uses no shadow or `shadow-1` to `shadow-3`.
+- `shadow-4` and `shadow-5` are reserved for interaction states such as hover and drag.
+- A scrim under a modal element uses `bg-scrim/32`.
+
+### Motion
+
+| Transition | Small or utility | Large or expressive |
+| --- | --- | --- |
+| Begins and ends on screen | `ease-standard duration-300` | `ease-standard duration-500` |
+| Enters the screen | `ease-standard-decelerate duration-250` | `ease-emphasized-decelerate duration-400` |
+| Exits the screen | `ease-standard-accelerate duration-200` | `ease-emphasized-accelerate duration-200` |
+
+- A bare `transition` class already uses the standard easing at 200ms.
+- Scale the duration with the area the transition covers: up to 200ms for small changes, 250–400ms for medium ones, 450–600ms for large ones.
+- An exit is shorter than the matching enter.
+- Do NOT use a transition without easing.
+
+### Layout and spacing
+
+The responsive variants are the M3 breakpoints:
+
+| M3 breakpoint | Width | Tailwind variant |
+| --- | --- | --- |
+| Compact | under 600px | none (the base styles) |
+| Medium | 600–839px | `medium:` |
+| Expanded | 840–1199px | `expanded:` |
+| Large | 1200–1599px | `large:` |
+| Extra-large | 1600px and up | `extra-large:` |
+
+- Tailwind's default `sm:`, `md:`, `lg:`, `xl:`, and `2xl:` variants do not exist in this project.
+- Use one pane below 840px, two panes from 840px, and up to three from 1600px. Two panes between 600px and 839px are allowed only for low-density content.
+- A larger window reveals, divides, or repositions content. It does not just scale the same layout up.
+- Keep text at 40–60 characters per line at every breakpoint.
+- Swap a component for another across breakpoints only when the two do the same job.
+- Similar elements get the same spacing and size.
+- Related elements sit closer together than unrelated ones, and an action sits next to the content it affects.
+- Give the most important content the most space.
+
+### Angular Material components
+
+- Use an Angular Material component whenever one exists for the job. Build a custom element only when none fits, and style it with the tokens above.
+- The theme lives in `src/material-theme.scss` and is defined with `mat.theme`.
+- Change a system token with `mat.theme-overrides`. Change one component's tokens with its own mixin, `mat.<component>-overrides` (for example `mat.card-overrides`). Both go in `src/material-theme.scss`.
+- Do NOT style Angular Material's internal DOM or classes (`.mat-mdc-*`, `.mdc-*`), do NOT use `::ng-deep`, and do NOT set `--mat-*` component variables by hand.
+- On an Angular Material component, Tailwind classes may only place and size the host: margin, width, and flex or grid placement.
+- Use the M3 APIs only. Do NOT use the M2 ones (`mat.m2-*`, `mat.define-theme`, `mat.define-light-theme`, `mat.define-dark-theme`).
+- Keep `density: 0`. Ask before lowering it, since smaller controls can fail accessibility.
+
 ## Accessibility Requirements
 
 - It MUST pass all AXE checks.
-- It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
+- It MUST follow all WCAG AA minimums, including focus management and color contrast.
+- Do NOT add ARIA attributes (`aria-*`, `role`). Get semantics and accessible names from native HTML instead: the right element (`button`, `nav`, `label`), `alt` text, and visible or visually hidden text.
+- If an AXE check cannot pass without an ARIA attribute, ask before adding one.
 
 ## Components
 
