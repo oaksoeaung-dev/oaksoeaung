@@ -1,6 +1,20 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { PaintBoardIcon, TextFontIcon } from '@hugeicons/core-free-icons';
+import {
+  BookOpen01Icon,
+  Briefcase01Icon,
+  CodeIcon,
+  File01Icon,
+  Folder01Icon,
+  GithubIcon,
+  Globe02Icon,
+  Home01Icon,
+  Mail01Icon,
+  PaintBoardIcon,
+  SmartPhone01Icon,
+  TextFontIcon,
+  UserIcon,
+} from '@hugeicons/core-free-icons';
 import { AppShell } from './core/layout/components/app-shell/app-shell';
 import { NavGroup } from './core/layout/models/layout.model';
 
@@ -14,7 +28,33 @@ import { NavGroup } from './core/layout/models/layout.model';
 export class App {
   protected readonly navGroups: NavGroup[] = [
     {
-      label: 'Foundations',
+      label: 'Portfolio',
+      items: [
+        { label: 'Home', path: '/home', icon: Home01Icon },
+        { label: 'About', path: '/about', icon: UserIcon },
+        {
+          label: 'Projects',
+          icon: Folder01Icon,
+          children: [
+            { label: 'Web apps', path: '/projects/web', icon: Globe02Icon },
+            { label: 'Mobile apps', path: '/projects/mobile', icon: SmartPhone01Icon },
+            { label: 'Open source', path: '/projects/open-source', icon: GithubIcon },
+          ],
+        },
+        { label: 'Experience', path: '/experience', icon: Briefcase01Icon },
+        { label: 'Skills', path: '/skills', icon: CodeIcon },
+      ],
+    },
+    {
+      label: 'More',
+      items: [
+        { label: 'Blog', path: '/blog', icon: BookOpen01Icon },
+        { label: 'Resume', path: '/resume', icon: File01Icon },
+        { label: 'Contact', path: '/contact', icon: Mail01Icon },
+      ],
+    },
+    {
+      label: 'Design system',
       items: [
         { label: 'Color', path: '/color', icon: PaintBoardIcon },
         { label: 'Typography', path: '/typography', icon: TextFontIcon },
