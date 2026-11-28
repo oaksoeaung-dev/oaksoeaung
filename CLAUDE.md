@@ -31,7 +31,9 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Do NOT use the `Component`, `Directive`, or `Service` suffixes in class names or file names. Write `UserList` in `user-list.ts`, not `UserListComponent` in `user-list.component.ts`.
 - Name a file after what it does, not after its Angular artifact type. Dropping the suffix makes lazy names collide (`UserComponent`, `UserService`, and the `User` type would all become `User`), so the name must carry the role.
 - File names are the kebab-case form of the class name, and a component's template and style files share that base name: `UserPage` lives in `user-page.ts`, `user-page.html`, `user-page.css`.
-- Generate into the feature folder: `ng generate component user/user-list`, `ng generate service user/user-api`.
+- Always create components, services, directives, pipes, guards, resolvers, and interceptors with the Angular CLI (`ng generate`). Do NOT hand-write these files. Fill in the generated files afterwards.
+- Generate into the feature folder: `ng generate component features/user/components/user-list-filters`, `ng generate service features/user/user-api`.
+- Every component, page components included, gets its own folder named exactly like its files, which is what the CLI creates by default. `ng generate component features/auth/pages/login-page` creates `pages/login-page/login-page.ts`, and `.../components/user-list-filters` creates `components/user-list-filters/user-list-filters.ts`. Do NOT use `--flat` for components, and do NOT put several components flat in one folder.
 
 ### Types and interfaces
 
@@ -63,7 +65,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ### Other files
 
-- Types for a feature live in `<name>.model.ts` (`auth.model.ts`). The `.model` part is only the file name; the types inside still follow the rules above (`User`, not `UserModel`).
+- Types for a feature live in `<name>.model.ts` inside a `models` folder (`auth/models/auth.model.ts`), even when there is only one model file. The `.model` part is only the file name; the types inside still follow the rules above (`User`, not `UserModel`).
 - Routes live in `<name>.routes.ts` (`checkout.routes.ts`); helper functions in `<name>.utils.ts` (`array.utils.ts`).
 
 ## Folder Structure
@@ -72,20 +74,29 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ```
 src/app
+├── app.ts
+├── app.html
+├── app.config.ts
+├── app.routes.ts
 ├── core
 │   ├── layout
+│   │   └── components
+│   │       └── app-shell
+│   │           ├── app-shell.ts
+│   │           └── app-shell.html
 │   ├── auth
 │   │   ├── auth-store.ts
 │   │   ├── auth-guard.ts
-│   │   ├── auth.model.ts
 │   │   ├── auth.routes.ts
+│   │   ├── models
+│   │   │   └── auth.model.ts
 │   │   └── pages
-│   │       ├── login
+│   │       ├── login-page
 │   │       │   ├── login-page.ts
 │   │       │   ├── login-page.html
 │   │       │   └── login-page.css
-│   │       ├── register
-│   │       └── password-recovery
+│   │       ├── register-page
+│   │       └── password-recovery-page
 │   ├── services
 │   │   └── notification-api.ts
 │   └── interceptors
@@ -93,24 +104,56 @@ src/app
 ├── features
 │   ├── product
 │   ├── cart
+│   ├── posts
+│   │   ├── models
+│   │   │   └── post.model.ts
+│   │   ├── post-list
+│   │   └── post-creation
 │   └── checkout
 │       ├── checkout-api.ts
 │       ├── checkout-guard.ts
-│       ├── checkout.model.ts
 │       ├── checkout.routes.ts
+│       ├── components
+│       │   ├── address-form
+│       │   │   ├── address-form.ts
+│       │   │   └── address-form.html
+│       │   └── address-summary
+│       │       ├── address-summary.ts
+│       │       └── address-summary.html
+│       ├── models
+│       │   └── checkout.model.ts
 │       └── pages
-│           ├── address
-│           └── payment
+│           ├── address-page
+│           │   ├── address-page.ts
+│           │   └── address-page.html
+│           └── payment-page
+│               ├── payment-page.ts
+│               └── payment-page.html
 └── shared
     ├── components
-    │   ├── notification.ts
-    │   ├── notification.html
-    │   └── notification.css
+    │   └── notification
+    │       ├── notification.ts
+    │       └── notification.html
     ├── pipes
     │   └── date-pipe.ts
     └── utils
         └── array.utils.ts
 ```
+
+How each file gets there:
+
+| File | Created with | Lands in |
+| --- | --- | --- |
+| Page component | `ng g c features/checkout/pages/address-page` | `pages/address-page/address-page.ts`, `.html` |
+| Feature component | `ng g c features/checkout/components/address-form` | `checkout/components/address-form/address-form.ts`, `.html` |
+| Shared component | `ng g c shared/components/notification` | `shared/components/notification/notification.ts`, `.html` |
+| Feature service | `ng g s features/checkout/checkout-api` | `checkout/checkout-api.ts` |
+| Guard | `ng g g features/checkout/checkout --implements=CanActivate` | `checkout/checkout-guard.ts` |
+| Pipe | `ng g p shared/pipes/date` | `shared/pipes/date-pipe.ts` |
+| Model | written by hand | `checkout/models/checkout.model.ts` |
+| Routes | written by hand | `checkout/checkout.routes.ts` |
+
+- The CLI writes no spec and no stylesheet by default (`angular.json` schematics). A `.css` file exists only when a component has styles, as `login-page.css` does above.
 
 ### `core`
 
@@ -122,22 +165,24 @@ src/app
 
 - Holds business code, grouped by domain: `features/product`, `features/cart`, `features/checkout`.
 - Do NOT list every business feature flat under `features` (`post-creation`, `post-list`, `group-card`, `group-form`, ...). Group them under their domain: `features/posts/post-creation`, `features/posts/post-list`, `features/groups/group-form`.
-- Code shared by several features of one domain sits at that domain's root: `features/posts/post.model.ts`.
+- Code shared by several features of one domain sits at that domain's root: `features/posts/models/post.model.ts`.
 - Do NOT put loose files at the `features` root. Every file belongs to a domain.
 
 ### `shared`
 
-- Holds dumb code only, with no business logic: presentational components, pipes, utils, in `shared/components`, `shared/pipes`, `shared/utils`.
+- Holds dumb code only, with no business logic: presentational components, pipes, utils, in `shared/components`, `shared/pipes`, `shared/utils`. Each shared component has its own folder: `shared/components/notification/notification.ts`.
 - Inputs of a shared component are generic (`title`, `message`), never business-named (`productTitle`, `productMessage`).
 - Smart code used by more than one feature (`ProductCard`, `ProductApi`, `product.model.ts`) does NOT go in `shared`. It stays in its owning domain folder under `features`.
 
 ### Inside a feature
 
-- Routed components go in the feature's `pages` folder, one folder per page.
-- A page folder holds the page component plus, only when needed, `components`, `services`, `models`, `directives`, and `pipes` sub-folders for code used by that page alone.
-- Code used by several pages of the feature (store, API, guard, model) sits at the feature root.
-- Start flat at the feature root. Create per-kind folders (`models`, `guards`, `services`) as soon as more than one file of that kind is expected. Do not add them for a single file.
-- A feature with more than one route declares them in `<feature>.routes.ts`. A feature with exactly one route declares it in `src/app/app.routes.ts` and gets no routes file of its own.
+- Routed components go in the feature's `pages` folder, one folder per page. The folder is named exactly like the page files, `-page` included: `pages/address-page/address-page.ts`.
+- A page folder holds only the page component's own files. Do NOT add `components` or any other sub-folder under a page.
+- Non-routed components go in the feature's `components` folder, each in its own folder, even when only one page uses them: `features/checkout/components/address-form/address-form.ts`.
+- All other feature code (store, API, guard, directive, pipe) sits at the feature level, whether one page or several use it. Model files sit in the feature's `models` folder.
+- Model files always go in a `models` folder, even a single one. For other kinds, start flat at the feature root and create per-kind folders (`guards`, `services`) as soon as more than one file of that kind is expected. Do not add those for a single file.
+- Every feature declares its routes in its own `<feature>.routes.ts` at the feature root, even when it has only one route. The file exports `<feature>Routes` (`typographyRoutes` in `typography.routes.ts`), and each route lazy-loads its page with `loadComponent`.
+- `src/app/app.routes.ts` holds no page routes. It mounts each feature with `loadChildren` pointing at that feature's routes file, plus app-level redirects.
 - A spec file, when one is written, sits next to the file it tests.
 
 ## Design System
@@ -322,13 +367,13 @@ The responsive variants are the M3 breakpoints:
 - Use `model()` for two-way bound properties with `[(prop)]` syntax instead of pairing `input()` with `output()`
 - Use `computed()` for derived state
 - Use `linkedSignal()` for state derived from multiple reactive sources that must stay synchronized
-- Prefer inline templates for small components
+- Never mix a template or styles into the `.ts` file, however small the component. Do NOT use `template` or `styles` in the decorator. The template goes in `<name>.html` with `templateUrl`, and styles, when the component has any, go in `<name>.css` with `styleUrl`
 - Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation
 - When not using Signal Forms, prefer Reactive forms instead of Template-driven ones
 - Do NOT use `ngClass`, use `class` bindings instead
 - Do NOT use `ngStyle`, use `style` bindings instead
 - Do NOT import `CommonModule`, import only the directives and pipes the template uses, such as `AsyncPipe` or `DatePipe`
-- When using external templates/styles, use paths relative to the component TS file.
+- Template and style paths are relative to the component TS file.
 
 ## State Management
 
