@@ -1,0 +1,57 @@
+<div class="flex flex-col gap-4">
+  <div class="medium:grid-cols-2 expanded:grid-cols-4 grid grid-cols-1 gap-2">
+    @for (accent of accents; track accent) {
+      <div class="flex flex-col">
+        <app-color-scheme-tile class="h-20" [role]="role(accent)" />
+        <app-color-scheme-tile class="h-14" [role]="role('on-' + accent)" />
+        <app-color-scheme-tile class="h-20" [role]="role(accent + '-container')" />
+        <app-color-scheme-tile class="h-14" [role]="role('on-' + accent + '-container')" />
+      </div>
+    }
+  </div>
+
+  <div class="medium:grid-cols-2 expanded:grid-cols-4 grid grid-cols-1 gap-2">
+    @for (accent of fixedAccents; track accent) {
+      <div class="flex flex-col">
+        <div class="grid grid-cols-2">
+          <app-color-scheme-tile class="h-20" [role]="role(accent + '-fixed')" />
+          <app-color-scheme-tile class="h-20" [role]="role(accent + '-fixed-dim')" />
+        </div>
+        <app-color-scheme-tile class="h-12" [role]="role('on-' + accent + '-fixed')" />
+        <app-color-scheme-tile class="h-12" [role]="role('on-' + accent + '-fixed-variant')" />
+      </div>
+    }
+  </div>
+
+  <div class="expanded:grid-cols-4 grid grid-cols-1 gap-2">
+    <div class="border-outline-variant expanded:col-span-3 flex flex-col border">
+      <div class="grid grid-cols-3">
+        @for (id of surfaces; track id) {
+          <app-color-scheme-tile class="h-24" [role]="role(id)" />
+        }
+      </div>
+      <div class="medium:grid-cols-5 grid grid-cols-2">
+        @for (id of containers; track id) {
+          <app-color-scheme-tile class="h-24" [role]="role(id)" />
+        }
+      </div>
+      <div class="medium:grid-cols-4 grid grid-cols-2">
+        @for (id of contents; track id) {
+          <app-color-scheme-tile class="h-14" [role]="role(id)" />
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <div class="border-outline-variant flex flex-col border">
+        @for (id of inverses; track id) {
+          <app-color-scheme-tile class="h-14" [role]="role(id)" />
+        }
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <app-color-scheme-tile class="h-14" [role]="role('scrim')" />
+        <app-color-scheme-tile class="h-14" [role]="role('shadow')" />
+      </div>
+    </div>
+  </div>
+</div>

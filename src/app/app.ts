@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TextFontIcon } from '@hugeicons/core-free-icons';
+import { PaintBoardIcon, TextFontIcon } from '@hugeicons/core-free-icons';
 import { AppShell } from './core/layout/components/app-shell/app-shell';
 import { NavGroup } from './core/layout/models/layout.model';
 
@@ -15,7 +15,10 @@ export class App {
   protected readonly navGroups: NavGroup[] = [
     {
       label: 'Foundations',
-      items: [{ label: 'Typography', path: '/typography', icon: TextFontIcon }],
+      items: [
+        { label: 'Color', path: '/color', icon: PaintBoardIcon },
+        { label: 'Typography', path: '/typography', icon: TextFontIcon },
+      ],
     },
   ];
   protected readonly footerNavGroups: NavGroup[] = [];

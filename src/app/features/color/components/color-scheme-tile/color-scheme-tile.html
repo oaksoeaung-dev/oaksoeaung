@@ -1,0 +1,9 @@
+<a
+  routerLink="."
+  [fragment]="role().id"
+  scroll="manual"
+  class="text-label-lg focus-visible:outline-on-surface flex h-full w-full p-3 hover:underline focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2"
+  [class]="role().tileClass"
+  (click)="scrollToRole()"
+  >{{ role().name }}</a
+>

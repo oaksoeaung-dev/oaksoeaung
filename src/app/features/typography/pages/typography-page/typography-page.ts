@@ -1,10 +1,6 @@
-import { BreakpointObserver } from '@angular/cdk/layout';
-import { ViewportScroller } from '@angular/common';
-import { afterNextRender, Component, DOCUMENT, inject, signal } from '@angular/core';
-import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { ArrowUp01Icon } from '@hugeicons/core-free-icons';
-import { MatButtonModule } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
+import { Component } from '@angular/core';
+import { OnThisPage } from '../../../../shared/components/on-this-page/on-this-page';
+import { PageSection } from '../../../../shared/models/page-section.model';
 import { TypographyBlocks } from '../../components/typography-blocks/typography-blocks';
 import { TypographyCode } from '../../components/typography-code/typography-code';
 import { TypographyHeadings } from '../../components/typography-headings/typography-headings';
@@ -17,13 +13,9 @@ import { TypographyTable } from '../../components/typography-table/typography-ta
 import { TypographyUtilities } from '../../components/typography-utilities/typography-utilities';
 import { TypeRole } from '../../models/typography.model';
 
-const ACTIVE_SECTION_OFFSET = 120;
-
 @Component({
   imports: [
-    HugeiconsIconComponent,
-    MatButtonModule,
-    RouterLink,
+    OnThisPage,
     TypographyBlocks,
     TypographyCode,
     TypographyHeadings,
@@ -37,55 +29,9 @@ const ACTIVE_SECTION_OFFSET = 120;
   ],
   selector: 'app-typography-page',
   templateUrl: './typography-page.html',
-  host: { '(window:scroll)': 'updateActiveSection()' },
 })
 export class TypographyPage {
-  private readonly viewportScroller = inject(ViewportScroller);
-  private readonly breakpointObserver = inject(BreakpointObserver);
-  private readonly document = inject(DOCUMENT);
-
-  protected readonly upIcon = ArrowUp01Icon;
-  protected readonly activeSection = signal('scale');
-
-  constructor() {
-    afterNextRender(() => this.updateActiveSection());
-  }
-
-  protected scrollToSection(id: string): void {
-    this.viewportScroller.scrollToAnchor(id, { behavior: this.scrollBehavior() });
-  }
-
-  protected scrollToTop(): void {
-    this.viewportScroller.scrollToPosition([0, 0], { behavior: this.scrollBehavior() });
-  }
-
-  protected updateActiveSection(): void {
-    const view = this.document.defaultView;
-    if (!view) {
-      return;
-    }
-    const root = this.document.documentElement;
-    if (view.scrollY + view.innerHeight >= root.scrollHeight - 2) {
-      this.activeSection.set(this.sections[this.sections.length - 1].id);
-      return;
-    }
-    let active = this.sections[0].id;
-    for (const section of this.sections) {
-      const top = this.document.getElementById(section.id)?.getBoundingClientRect().top;
-      if (top !== undefined && top <= ACTIVE_SECTION_OFFSET) {
-        active = section.id;
-      }
-    }
-    this.activeSection.set(active);
-  }
-
-  private scrollBehavior(): ScrollBehavior {
-    return this.breakpointObserver.isMatched('(prefers-reduced-motion: reduce)')
-      ? 'instant'
-      : 'smooth';
-  }
-
-  protected readonly sections = [
+  protected readonly sections: PageSection[] = [
     { id: 'scale', label: 'Type scale' },
     { id: 'headings', label: 'Headings' },
     { id: 'paragraphs', label: 'Paragraphs' },

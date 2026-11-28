@@ -11,37 +11,7 @@
     <div
       class="expanded:order-last expanded:sticky expanded:top-18 expanded:w-48 expanded:shrink-0"
     >
-      <div class="flex flex-col gap-3">
-        <p class="text-title-sm text-on-surface">On this page</p>
-        <ul class="expanded:flex-col flex flex-wrap">
-          @for (section of sections; track section.id) {
-            <li class="min-w-0">
-              <a
-                routerLink="."
-                [fragment]="section.id"
-                scroll="manual"
-                class="text-body-md border-outline-variant focus-visible:outline-primary relative block border-s py-1.5 ps-4 pe-2 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
-                [class]="
-                  activeSection() === section.id
-                    ? 'text-primary before:bg-primary font-medium before:absolute before:inset-y-0 before:-start-0.5 before:w-0.5'
-                    : 'text-on-surface-variant hover:text-on-surface'
-                "
-                (click)="scrollToSection(section.id)"
-              >
-                <span class="block truncate">{{ section.label }}</span>
-              </a>
-            </li>
-          }
-        </ul>
-        <div class="expanded:flex hidden">
-          <button matButton (click)="scrollToTop()">
-            <span class="flex items-center gap-2">
-              <hugeicons-icon class="size-4" [icon]="upIcon" />
-              Back to the top
-            </span>
-          </button>
-        </div>
-      </div>
+      <app-on-this-page [sections]="sections" />
     </div>
 
     <div class="flex min-w-0 flex-1 flex-col gap-12">

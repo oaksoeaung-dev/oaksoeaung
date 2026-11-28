@@ -1,0 +1,44 @@
+@let current = group();
+<section [id]="current.id" class="flex flex-col gap-4">
+  <div class="flex max-w-112 flex-col gap-1">
+    <h2 class="text-headline-sm font-brand text-on-surface">{{ current.name }}</h2>
+    <p class="text-body-md text-on-surface-variant">{{ current.summary }}</p>
+  </div>
+
+  <div class="divide-outline-variant flex flex-col divide-y">
+    @for (role of current.roles; track role.id) {
+      <article [id]="role.id" class="medium:flex-row flex flex-col gap-4 py-6">
+        <div
+          class="border-outline-variant text-label-lg medium:w-40 flex h-20 shrink-0 rounded-sm border p-3"
+          [class]="role.tileClass"
+        >
+          Aa
+        </div>
+        <div class="flex max-w-112 min-w-0 flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <h3 class="text-title-md text-on-surface">{{ role.name }}</h3>
+            <p class="text-body-sm text-on-surface-variant">
+              <code class="bg-surface-container-high text-on-surface rounded-xs px-1"
+                >bg-{{ role.id }}</code
+              >&ngsp;<code class="bg-surface-container-high text-on-surface rounded-xs px-1"
+                >text-{{ role.id }}</code
+              >&ngsp;<code class="bg-surface-container-high text-on-surface rounded-xs px-1"
+                >border-{{ role.id }}</code
+              >
+            </p>
+          </div>
+          <dl class="text-body-md text-on-surface flex flex-col gap-2">
+            <div class="flex flex-col gap-0.5">
+              <dt class="font-medium">Where it is used</dt>
+              <dd class="text-on-surface-variant">{{ role.where }}</dd>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <dt class="font-medium">When to use it</dt>
+              <dd class="text-on-surface-variant">{{ role.when }}</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+    }
+  </div>
+</section>
