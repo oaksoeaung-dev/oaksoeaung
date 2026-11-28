@@ -1,0 +1,27 @@
+@use '@angular/material' as mat;
+
+:host {
+  @include mat.list-overrides(
+    (
+      active-indicator-shape: var(--mat-sys-corner-small),
+      list-item-one-line-container-height: 32px,
+      list-item-leading-icon-size: 16px,
+      list-item-leading-icon-start-space: 8px,
+      list-item-leading-icon-end-space: 8px,
+      list-item-label-text-font: var(--mat-sys-body-medium-font),
+      list-item-label-text-line-height: var(--mat-sys-body-medium-line-height),
+      list-item-label-text-size: var(--mat-sys-body-medium-size),
+      list-item-label-text-tracking: var(--mat-sys-body-medium-tracking),
+      list-item-label-text-weight: var(--mat-sys-body-medium-weight),
+    )
+  );
+  @include mat.tree-overrides(
+    (
+      container-background-color: transparent,
+      node-min-height: 0,
+      node-text-font: var(--mat-sys-body-medium-font),
+      node-text-size: var(--mat-sys-body-medium-size),
+      node-text-weight: var(--mat-sys-body-medium-weight),
+    )
+  );
+}

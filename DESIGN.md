@@ -180,11 +180,17 @@ components:
     backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface-variant}"
     typography: "{typography.label-md}"
+  navigation-item:
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    height: 32px
   navigation-item-selected:
     backgroundColor: "{colors.secondary-container}"
     textColor: "{colors.on-secondary-container}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    height: 32px
   button-filled:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
@@ -396,7 +402,7 @@ Spacing follows the M3 8dp scale, where `space100` is 8px and every other token 
 - Corner radius comes from `rounded-none` (0), `rounded-xs` (4px), `rounded-sm` (8px), `rounded-md` (12px), `rounded-lg` (16px), `rounded-xl` (28px), `rounded-full`.
 - One-sided shapes come from `rounded-xs-top`, `rounded-lg-top`, `rounded-lg-start`, `rounded-lg-end`, and `rounded-xl-top`.
 - M3 also defines 20px (large increased), 32px (extra large increased), and 48px (extra extra large) steps. Angular Material does not ship them, so do not use them.
-- Match the Angular Material component the element most resembles: `xs` for snackbar-like and tooltip-like elements, `md` for cards, `lg` for floating-action-button-like elements, `xl` for dialogs, `full` for buttons, avatars, and pills.
+- Match the Angular Material component the element most resembles: `xs` for snackbar-like and tooltip-like elements, `md` for cards, `lg` for floating-action-button-like elements, `xl` for dialogs, `full` for buttons, avatars, and pills, `sm` for navigation items and other rows in a dense list.
 - Do NOT put `lg`, `xl`, or `full` corners on an information-dense container, since large corners clip its content.
 - A rounded element nested inside another does not reuse the outer radius. Its radius is the outer radius minus the padding between them, written with `calc()` from the outer token, such as `var(--mat-sys-corner-large)` minus 8px. This is the one allowed arbitrary radius.
 
@@ -431,11 +437,12 @@ Spacing follows the M3 8dp scale, where `space100` is 8px and every other token 
 
 - Use an Angular Material component whenever one exists for the job. Build a custom element only when none fits, and style it with the tokens above.
 - The theme lives in `src/theme/material-theme.scss` and is defined with `mat.theme`.
-- Change a system token with `mat.theme-overrides`. Change one component's tokens with its own mixin, `mat.<component>-overrides` (for example `mat.card-overrides`). Both go in `src/theme/material-theme.scss`.
+- Change a system token with `mat.theme-overrides` in `src/theme/material-theme.scss`. That file holds only app-wide theme settings.
 - Do NOT style Angular Material's internal DOM or classes (`.mat-mdc-*`, `.mdc-*`), do NOT use `::ng-deep`, and do NOT set `--mat-*` component variables by hand.
 - On an Angular Material component, Tailwind classes may only place and size the host: margin, width, and flex or grid placement.
 - Use the M3 APIs only. Do NOT use the M2 ones (`mat.m2-*`, `mat.define-theme`, `mat.define-light-theme`, `mat.define-dark-theme`).
-- Keep `density: -4`. Ask before changing it, since smaller controls can fail accessibility.
+- Keep `density: 0`. Ask before changing it, since smaller controls can fail accessibility.
+- To restyle Angular Material components inside one of our components, include the `mat.<component>-overrides` mixin (for example `mat.list-overrides`) under `:host` in that component's own `.scss` file. The variables then reach only that component's subtree. Do NOT put such overrides in `material-theme.scss`. The sidebar does this in `sidebar.scss`, for 32px list rows with 16px icons and 8px on each side, `body-medium` type, a `corner-small` active indicator, and a transparent tree.
 
 ### Custom elements
 
@@ -445,7 +452,9 @@ The `components` block in the front matter gives the roles a custom element take
 | --- | --- | --- | --- |
 | Page body | `bg-surface text-on-surface` | `text-body-md` | none |
 | Navigation area | `bg-surface-container text-on-surface-variant` | `text-label-md` | none |
-| Selected navigation item | `bg-secondary-container text-on-secondary-container` | `text-label-md font-label-md-prominent` | `rounded-full` |
+| Navigation group heading | no fill, `text-on-surface-variant` | `text-label-md` | none |
+| Navigation item | no fill, `text-on-surface`, icons `text-on-surface-variant` | `text-body-md` | `rounded-sm` |
+| Selected navigation item | `bg-secondary-container text-on-secondary-container` | `text-body-md font-medium` | `rounded-sm` |
 | High-emphasis button | `bg-primary text-on-primary` | `text-label-lg` | `rounded-full` |
 | Tonal button | `bg-secondary-container text-on-secondary-container` | `text-label-lg` | `rounded-full` |
 | Floating action button | `bg-primary-container text-on-primary-container` | none | `rounded-lg` |
@@ -455,6 +464,18 @@ The `components` block in the front matter gives the roles a custom element take
 | Snackbar | `bg-inverse-surface text-inverse-on-surface` | `text-body-md` | `rounded-xs` |
 | Error message | `bg-error-container text-on-error-container` | `text-body-md` | `rounded-xs` |
 
+### Navigation sidebar
+
+- The sidebar is the navigation area: `bg-surface-container`, with square corners when it sits beside the content.
+- It is `w-64` when open and collapses to a `w-12` rail of icons. On screens under 840px it is a modal `mat-sidenav` instead.
+- The panel and the page content change width together with `ease-standard duration-300`, and stay still under `motion-reduce`.
+- Each group sits inside `p-2`, with a `h-8` heading padded `px-2`. Rows are 32px (`h-8`) with no gap between them, so a rail item is a 32px square centered in the rail.
+- Group headings are `text-label-md text-on-surface-variant`, lined up with the row icons. In the rail they become `sr-only` and a divider separates the groups.
+- Each group in the open sidebar is a flat `mat-tree` with `childrenAccessor`, which gives arrow-key navigation and the tree semantics. Do NOT use the deprecated `treeControl`, `MatTreeFlattener`, or `MatTreeFlatDataSource`. A nested tree needs `role="group"` wrappers, so use the flat form.
+- Each nested level adds a `border-s border-outline-variant` guide at `ms-3.5 me-2.5` before the row, so the guides join into continuous lines.
+- Child rows enter with `ease-standard-decelerate duration-250`, growing from `h-0`, and exit with `ease-standard-accelerate duration-200` before the branch collapses.
+- In the rail, an expandable row opens the sidebar and expands that branch.
+
 ### Interaction states
 
 - Hover, focus, pressed, and dragged states are a state layer: an overlay in the element's content color at the token opacity. Write it as an opacity modifier on the content color: `/hover`, `/focus`, `/pressed`, `/dragged`. For example, an element with no fill and `text-on-surface` content takes `hover:bg-on-surface/hover`.
@@ -462,7 +483,7 @@ The `components` block in the front matter gives the roles a custom element take
 - Disabled content uses `bg-on-surface/12` for the fill and `text-on-surface/38` for text and icons. Do NOT use any other opacity for it.
 - A disabled element cannot be focused, pressed, or dragged, and shows no hover state.
 - An element reached by keyboard shows a visible focus ring.
-- An interactive target is at least 48 by 48 px.
+- An interactive target is at least 48 by 48 px. The exception is a row in a dense navigation list, which is 32px high (`h-8`). No target is ever smaller than 24 by 24 px, the WCAG 2.5.8 minimum.
 
 ### Icons
 
@@ -470,6 +491,9 @@ The `components` block in the front matter gives the roles a custom element take
 - Do NOT use `mat-icon`, Material Symbols, icon fonts, or inline SVG icons.
 - Import each icon by name. Do NOT use `import * as` on the icon package.
 - Leave `color` at its `currentColor` default so the icon takes the text color role of its container.
+- An icon is 24px by default. In a navigation item or another dense row, and for a disclosure chevron, it is 16px (`size-4`). Size an icon with a `size-` class, which `hugeicons-icon` passes to its `svg`. Do NOT use the `size` input, since that writes a pixel value in the template.
+- Inside a `mat-icon-button`, leave the icon unsized. Angular Material sizes any icon there to 24px and lines it up itself, and a `size-` class fights that and shifts the icon off center.
+- To make an icon button smaller, use `mat.icon-button-overrides` in the component's `.scss`, scoped to the element that holds the button. The app shell's sidebar toggle uses `state-layer-size: 32px` and `icon-size: 16px` on its `header`, matching the sidebar rail items. Keep the 48px touch target.
 - An icon-only button has visible or visually hidden (`sr-only`) text that names it.
 
 ### Scrollbar

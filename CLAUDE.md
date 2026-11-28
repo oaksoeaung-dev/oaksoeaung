@@ -162,7 +162,7 @@ How each file gets there:
 | Routes | written by hand | `checkout/checkout.routes.ts` |
 | Utils | written by hand | `checkout/utils/price.utils.ts` |
 
-- The CLI writes no spec and no stylesheet by default (`angular.json` schematics). A `.css` file exists only when a component has styles, as `login-page.css` does above.
+- The CLI writes no spec and no stylesheet by default (`angular.json` schematics). A `.css` file exists only when a component has styles, as `login-page.css` does above, or a `.scss` file when those styles need Sass.
 
 ### `core`
 
@@ -222,6 +222,7 @@ The design system is `DESIGN.md` at the repository root. It follows Material Des
 - Use `computed()` for derived state
 - Use `linkedSignal()` for state derived from multiple reactive sources that must stay synchronized
 - Never mix a template or styles into the `.ts` file, however small the component. Do NOT use `template` or `styles` in the decorator. The template goes in `<name>.html` with `templateUrl`, and styles, when the component has any, go in `<name>.css` with `styleUrl`
+- Use `<name>.scss` instead of `<name>.css` only when the component's styles need Sass, such as Angular Material's `mat.<component>-overrides` mixins under `:host`. A component has one stylesheet, never both. `sidebar.scss` is the example
 - Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation
 - When not using Signal Forms, prefer Reactive forms instead of Template-driven ones
 - Do NOT use `ngClass`, use `class` bindings instead

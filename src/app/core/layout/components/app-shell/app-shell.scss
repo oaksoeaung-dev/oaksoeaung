@@ -1,0 +1,10 @@
+@use '@angular/material' as mat;
+
+header {
+  @include mat.icon-button-overrides(
+    (
+      state-layer-size: 32px,
+      icon-size: 16px,
+    )
+  );
+}

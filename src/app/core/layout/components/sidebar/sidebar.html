@@ -1,0 +1,130 @@
+<div
+  class="bg-surface-container text-on-surface-variant flex h-full flex-col"
+  [class.w-12]="rail()"
+  [class.w-64]="!rail()"
+>
+  <div class="flex h-14 shrink-0 items-center gap-2 px-2">
+    <span
+      class="bg-primary text-on-primary flex size-8 shrink-0 items-center justify-center rounded-sm"
+    >
+      <hugeicons-icon class="size-4" [icon]="brandIcon" />
+    </span>
+    @if (!rail()) {
+      <span class="text-title-sm text-on-surface truncate font-bold">Oaksoeaung</span>
+    }
+  </div>
+
+  <mat-nav-list class="min-h-0 flex-1">
+    <div class="flex h-full flex-col">
+      @for (section of sections(); track $index) {
+        <div [class]="section.pinned ? 'shrink-0' : 'min-h-0 flex-1 overflow-y-auto'">
+          @for (group of section.groups; track $index) {
+            <div class="flex flex-col p-2">
+              @if (rail()) {
+                @if (!$first) {
+                  <mat-divider class="mx-1 mb-2" />
+                }
+                @if (group.label) {
+                  <h2 class="sr-only">{{ group.label }}</h2>
+                }
+                @for (item of group.items; track item.label) {
+                  @if (item.children) {
+                    <button
+                      mat-list-item
+                      [activated]="isActive(item)"
+                      [matTooltip]="item.label"
+                      matTooltipPosition="right"
+                      (click)="openBranch(item)"
+                    >
+                      <hugeicons-icon matListItemIcon class="size-4" [icon]="item.icon" />
+                      <span class="sr-only">{{ item.label }}</span>
+                    </button>
+                  } @else {
+                    <a
+                      mat-list-item
+                      [routerLink]="item.path"
+                      [activated]="isActive(item)"
+                      [matTooltip]="item.label"
+                      matTooltipPosition="right"
+                    >
+                      <hugeicons-icon matListItemIcon class="size-4" [icon]="item.icon" />
+                      <span class="sr-only">{{ item.label }}</span>
+                    </a>
+                  }
+                }
+              } @else {
+                @if (group.label) {
+                  <h2
+                    class="text-label-md text-on-surface-variant flex h-8 items-center truncate px-2"
+                  >
+                    {{ group.label }}
+                  </h2>
+                }
+                <mat-tree #tree [dataSource]="group.items" [childrenAccessor]="childrenAccessor">
+                  <mat-tree-node
+                    *matTreeNodeDef="let node; let level = level"
+                    [isExpandable]="!!node.children"
+                    (activation)="activate(tree, node)"
+                  >
+                    <div
+                      class="flex w-full overflow-hidden transition-[height,opacity] motion-reduce:transition-none"
+                      [class]="rowClass(node, level)"
+                      (transitionend)="finishCollapse(tree, node, $event)"
+                      (transitioncancel)="finishCollapse(tree, node, $event)"
+                    >
+                      @for (guide of guides(level); track guide) {
+                        <span class="border-outline-variant ms-3.5 me-2.5 shrink-0 border-s"></span>
+                      }
+                      @if (node.children) {
+                        <div
+                          class="text-body-md text-on-surface hover:bg-on-surface/hover in-focus-visible:bg-on-surface/focus flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-sm px-2"
+                          [class.font-medium]="isActive(node)"
+                          (click)="toggleBranch(tree, node)"
+                        >
+                          @if (node.icon) {
+                            <span class="text-on-surface-variant flex shrink-0">
+                              <hugeicons-icon class="size-4" [icon]="node.icon" />
+                            </span>
+                          }
+                          <span class="min-w-0 flex-1 truncate">{{ node.label }}</span>
+                          <span
+                            class="text-on-surface-variant ease-standard flex shrink-0 transition-transform duration-300 motion-reduce:transition-none"
+                            [class.rotate-180]="isOpen(tree, node)"
+                          >
+                            <hugeicons-icon class="size-4" [icon]="chevronIcon" />
+                          </span>
+                        </div>
+                      } @else {
+                        <a
+                          tabindex="-1"
+                          class="text-body-md in-focus-visible:bg-on-surface/focus flex min-w-0 flex-1 items-center gap-2 rounded-sm px-2"
+                          [class]="
+                            isActive(node)
+                              ? 'bg-secondary-container text-on-secondary-container font-medium'
+                              : 'text-on-surface hover:bg-on-surface/hover'
+                          "
+                          [routerLink]="node.path"
+                          (click)="itemSelected.emit()"
+                        >
+                          @if (node.icon) {
+                            <span
+                              class="flex shrink-0"
+                              [class.text-on-surface-variant]="!isActive(node)"
+                            >
+                              <hugeicons-icon class="size-4" [icon]="node.icon" />
+                            </span>
+                          }
+                          <span class="min-w-0 flex-1 truncate">{{ node.label }}</span>
+                        </a>
+                      }
+                    </div>
+                  </mat-tree-node>
+                </mat-tree>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </mat-nav-list>
+</div>
