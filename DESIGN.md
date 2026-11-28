@@ -472,7 +472,7 @@ The `components` block in the front matter gives the roles a custom element take
 - Each group sits inside `p-2`, with a `h-8` heading padded `px-2`. Rows are 32px (`h-8`) with no gap between them, so a rail item is a 32px square centered in the rail.
 - Group headings are `text-label-md text-on-surface-variant`, lined up with the row icons. In the rail they become `sr-only` and a divider separates the groups.
 - Each group in the open sidebar is a flat `mat-tree` with `childrenAccessor`, which gives arrow-key navigation and the tree semantics. Do NOT use the deprecated `treeControl`, `MatTreeFlattener`, or `MatTreeFlatDataSource`. A nested tree needs `role="group"` wrappers, so use the flat form.
-- Each nested level adds a `border-s border-outline-variant` guide at `ms-3.5 me-2.5` before the row, so the guides join into continuous lines.
+- Every navigation item has an icon at every depth. `icon` is required in `NavItem`. Each nested level adds a `border-s border-outline-variant` guide at `ms-3.5 me-2.5` before the row, so the guides join into continuous lines under the parent icon.
 - Child rows enter with `ease-standard-decelerate duration-250`, growing from `h-0`, and exit with `ease-standard-accelerate duration-200` before the branch collapses.
 - In the rail, an expandable row opens the sidebar and expands that branch.
 

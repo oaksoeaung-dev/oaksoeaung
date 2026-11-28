@@ -81,11 +81,9 @@
                           [class.font-medium]="isActive(node)"
                           (click)="toggleBranch(tree, node)"
                         >
-                          @if (node.icon) {
-                            <span class="text-on-surface-variant flex shrink-0">
-                              <hugeicons-icon class="size-4" [icon]="node.icon" />
-                            </span>
-                          }
+                          <span class="text-on-surface-variant flex shrink-0">
+                            <hugeicons-icon class="size-4" [icon]="node.icon" />
+                          </span>
                           <span class="min-w-0 flex-1 truncate">{{ node.label }}</span>
                           <span
                             class="text-on-surface-variant ease-standard flex shrink-0 transition-transform duration-300 motion-reduce:transition-none"
@@ -106,14 +104,12 @@
                           [routerLink]="node.path"
                           (click)="itemSelected.emit()"
                         >
-                          @if (node.icon) {
-                            <span
-                              class="flex shrink-0"
-                              [class.text-on-surface-variant]="!isActive(node)"
-                            >
-                              <hugeicons-icon class="size-4" [icon]="node.icon" />
-                            </span>
-                          }
+                          <span
+                            class="flex shrink-0"
+                            [class.text-on-surface-variant]="!isActive(node)"
+                          >
+                            <hugeicons-icon class="size-4" [icon]="node.icon" />
+                          </span>
                           <span class="min-w-0 flex-1 truncate">{{ node.label }}</span>
                         </a>
                       }
