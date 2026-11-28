@@ -281,6 +281,14 @@ The responsive variants are the M3 breakpoints:
 - Related elements sit closer together than unrelated ones, and an action sits next to the content it affects.
 - Give the most important content the most space.
 
+### Icons
+
+- Every icon is a Hugeicons icon: `<hugeicons-icon [icon]="..." />` from `@hugeicons/angular`, with the icon imported by name from `@hugeicons/core-free-icons` (`import { Mail01Icon } from '@hugeicons/core-free-icons'`).
+- Do NOT use `mat-icon`, Material Symbols, icon fonts, or inline SVG icons.
+- Import each icon by name. Do NOT use `import * as` on the icon package.
+- Leave `color` at its `currentColor` default so the icon takes the text color role of its container.
+- An icon-only button has visible or visually hidden (`sr-only`) text that names it.
+
 ### Angular Material components
 
 - Use an Angular Material component whenever one exists for the job. Build a custom element only when none fits, and style it with the tokens above.
@@ -289,7 +297,7 @@ The responsive variants are the M3 breakpoints:
 - Do NOT style Angular Material's internal DOM or classes (`.mat-mdc-*`, `.mdc-*`), do NOT use `::ng-deep`, and do NOT set `--mat-*` component variables by hand.
 - On an Angular Material component, Tailwind classes may only place and size the host: margin, width, and flex or grid placement.
 - Use the M3 APIs only. Do NOT use the M2 ones (`mat.m2-*`, `mat.define-theme`, `mat.define-light-theme`, `mat.define-dark-theme`).
-- Keep `density: 0`. Ask before lowering it, since smaller controls can fail accessibility.
+- Keep `density: -4`. Ask before changing it, since smaller controls can fail accessibility.
 
 ## Accessibility Requirements
 
