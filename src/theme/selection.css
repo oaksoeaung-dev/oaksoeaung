@@ -1,0 +1,18 @@
+@layer base {
+  :root {
+    --selection-container: var(--mat-sys-primary-container);
+    --selection-content: var(--mat-sys-on-primary-container);
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --selection-container: var(--mat-sys-primary);
+      --selection-content: var(--mat-sys-on-primary);
+    }
+  }
+
+  ::selection {
+    background-color: var(--selection-container);
+    color: var(--selection-content);
+  }
+}
