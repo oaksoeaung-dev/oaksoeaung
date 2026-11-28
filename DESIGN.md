@@ -466,9 +466,9 @@ The `components` block in the front matter gives the roles a custom element take
 
 ### Navigation sidebar
 
-- The sidebar is the navigation area: `bg-surface-container`, with square corners when it sits beside the content.
+- The sidebar is the navigation area: `bg-surface-container`. From 840px it floats: it sits `p-2` in from the viewport edges as a `rounded-sm` card with no shadow, the same corner as its rows. Tone alone separates it from the page. The page header beside it is `mt-2 h-12` and the sidebar brand row is `h-12`, so the logo and the toggle share a center line.
 - It is `w-64` when open and collapses to a `w-12` rail of icons. On screens under 840px it is a modal `mat-sidenav` instead.
-- The panel and the page content change width together with `ease-standard duration-300`, and stay still under `motion-reduce`.
+- The floating frame and the page content change width together with `ease-standard duration-300`, and stay still under `motion-reduce`. The frame is the card width plus the inset: `w-68` open and `w-16` in the rail.
 - Each group sits inside `p-2`, with a `h-8` heading padded `px-2`. Rows are 32px (`h-8`) with no gap between them, so a rail item is a 32px square centered in the rail.
 - Group headings are `text-label-md text-on-surface-variant`, lined up with the row icons. In the rail they become `sr-only` and a divider separates the groups.
 - Each group in the open sidebar is a flat `mat-tree` with `childrenAccessor`, which gives arrow-key navigation and the tree semantics. Do NOT use the deprecated `treeControl`, `MatTreeFlattener`, or `MatTreeFlatDataSource`. A nested tree needs `role="group"` wrappers, so use the flat form.

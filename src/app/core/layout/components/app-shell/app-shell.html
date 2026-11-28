@@ -20,25 +20,27 @@
       @if (isWide()) {
         <div
           class="ease-standard shrink-0 transition-[width] duration-300 motion-reduce:transition-none"
-          [class.w-12]="rail()"
-          [class.w-64]="!rail()"
+          [class.w-16]="rail()"
+          [class.w-68]="!rail()"
         >
           <div
-            class="bg-surface-container ease-standard fixed inset-y-0 start-0 overflow-hidden transition-[width] duration-300 motion-reduce:transition-none"
-            [class.w-12]="rail()"
-            [class.w-64]="!rail()"
+            class="ease-standard fixed inset-y-0 start-0 p-2 transition-[width] duration-300 motion-reduce:transition-none"
+            [class.w-16]="rail()"
+            [class.w-68]="!rail()"
           >
-            <app-sidebar
-              [groups]="groups()"
-              [footerGroups]="footerGroups()"
-              [rail]="rail()"
-              (expandRequested)="collapsed.set(false)"
-            />
+            <div class="bg-surface-container h-full overflow-hidden rounded-sm">
+              <app-sidebar
+                [groups]="groups()"
+                [footerGroups]="footerGroups()"
+                [rail]="rail()"
+                (expandRequested)="collapsed.set(false)"
+              />
+            </div>
           </div>
         </div>
       }
       <div class="min-w-0 flex-1">
-        <header class="flex h-14 items-center gap-2 px-2">
+        <header class="mt-2 flex h-12 items-center gap-2 px-2">
           <button mat-icon-button matTooltip="Toggle sidebar (Ctrl+B)" (click)="toggleSidebar()">
             <hugeicons-icon [icon]="toggleIcon" />
             <span class="sr-only">Toggle sidebar</span>
