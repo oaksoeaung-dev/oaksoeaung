@@ -160,10 +160,11 @@ References:
 
 ### Tailwind theme
 
-- Tailwind's default theme is replaced in `src/styles.css` by the M3 tokens (`--mat-sys-*`) that the Angular Material theme defines. Tailwind's own palette, type scale, radii, shadows, easings, and breakpoints do not exist in this project. Classes such as `bg-blue-500`, `text-white`, `text-lg`, `font-semibold`, `rounded-2xl`, `shadow-md`, and `md:flex` produce nothing.
+- Tailwind's default theme is replaced in `src/theme/` by the M3 tokens (`--mat-sys-*`) that the Angular Material theme defines. Tailwind's own palette, type scale, radii, shadows, easings, and breakpoints do not exist in this project. Classes such as `bg-blue-500`, `text-white`, `text-lg`, `font-semibold`, `rounded-2xl`, `shadow-md`, and `md:flex` produce nothing.
 - Style in templates with Tailwind utilities. Color, type, radius, shadow, easing, and breakpoint utilities take only the M3 names listed below.
 - Do NOT use arbitrary values for color, typography, corner radius, or shadow, such as a hex color or a pixel font size in square brackets. Do NOT hard-code them in component styles either.
-- Do NOT add a value to the `@theme` blocks in `src/styles.css` unless it is an M3 token or an M3 value.
+- The theme is one file per concern in `src/theme/`: `colors.css`, `states.css`, `typography.css`, `shape.css`, `elevation.css`, `motion.css`, `breakpoints.css`. `src/styles.css` only imports them. Do NOT put theme variables in `src/styles.css`.
+- Do NOT add a value to a file in `src/theme/` unless it is an M3 token or an M3 value.
 - Tokens switch between light and dark by themselves. Do NOT use `dark:` variants.
 - Spacing and sizing use Tailwind's default scale, which steps in 4px.
 
@@ -283,8 +284,8 @@ The responsive variants are the M3 breakpoints:
 ### Angular Material components
 
 - Use an Angular Material component whenever one exists for the job. Build a custom element only when none fits, and style it with the tokens above.
-- The theme lives in `src/material-theme.scss` and is defined with `mat.theme`.
-- Change a system token with `mat.theme-overrides`. Change one component's tokens with its own mixin, `mat.<component>-overrides` (for example `mat.card-overrides`). Both go in `src/material-theme.scss`.
+- The theme lives in `src/theme/material-theme.scss` and is defined with `mat.theme`.
+- Change a system token with `mat.theme-overrides`. Change one component's tokens with its own mixin, `mat.<component>-overrides` (for example `mat.card-overrides`). Both go in `src/theme/material-theme.scss`.
 - Do NOT style Angular Material's internal DOM or classes (`.mat-mdc-*`, `.mdc-*`), do NOT use `::ng-deep`, and do NOT set `--mat-*` component variables by hand.
 - On an Angular Material component, Tailwind classes may only place and size the host: margin, width, and flex or grid placement.
 - Use the M3 APIs only. Do NOT use the M2 ones (`mat.m2-*`, `mat.define-theme`, `mat.define-light-theme`, `mat.define-dark-theme`).

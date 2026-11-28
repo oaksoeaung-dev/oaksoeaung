@@ -1,0 +1,6 @@
+@theme inline {
+  --opacity-hover: calc(var(--mat-sys-hover-state-layer-opacity) * 100%);
+  --opacity-focus: calc(var(--mat-sys-focus-state-layer-opacity) * 100%);
+  --opacity-pressed: calc(var(--mat-sys-pressed-state-layer-opacity) * 100%);
+  --opacity-dragged: calc(var(--mat-sys-dragged-state-layer-opacity) * 100%);
+}
