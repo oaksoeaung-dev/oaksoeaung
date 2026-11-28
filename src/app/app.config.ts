@@ -15,6 +15,6 @@ export const appConfig: ApplicationConfig = {
       routes,
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
     ),
-    provideAppInitializer(() => inject(ViewportScroller).setOffset([0, 24])),
+    provideAppInitializer(() => inject(ViewportScroller).setOffset([0, 72])),
   ],
 };

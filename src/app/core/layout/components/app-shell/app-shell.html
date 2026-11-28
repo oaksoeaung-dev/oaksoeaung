@@ -1,17 +1,24 @@
 <ng-template #page>
-  <header class="mt-2 flex h-12 items-center justify-between gap-2 px-2">
-    <div class="flex items-center gap-2">
-      <button mat-icon-button matTooltip="Toggle sidebar (Ctrl+B)" (click)="toggleSidebar()">
-        <hugeicons-icon [icon]="toggleIcon" />
-        <span class="sr-only">Toggle sidebar</span>
-      </button>
-      @if (!isWide()) {
-        <span class="text-title-sm text-on-surface font-bold">Oak Soe Aung</span>
-      }
-    </div>
-    <app-theme-switcher />
-  </header>
-  <main class="px-4 pb-6 medium:px-6">
+  <div class="z-10 pe-2 pt-2" [class]="isWide() ? 'sticky top-0' : 'fixed inset-x-0 top-0 ps-2'">
+    <header
+      class="bg-surface-container-low flex h-12 items-center justify-between gap-2 rounded-sm px-2"
+    >
+      <div class="flex items-center gap-2">
+        <button mat-icon-button matTooltip="Toggle sidebar (Ctrl+B)" (click)="toggleSidebar()">
+          <hugeicons-icon [icon]="toggleIcon" />
+          <span class="sr-only">Toggle sidebar</span>
+        </button>
+        @if (!isWide()) {
+          <span class="text-title-sm text-on-surface font-bold">Oak Soe Aung</span>
+        }
+      </div>
+      <app-theme-switcher />
+    </header>
+  </div>
+  @if (!isWide()) {
+    <div class="h-14"></div>
+  }
+  <main class="px-4 pt-6 pb-6 medium:px-6">
     <ng-content />
   </main>
 </ng-template>
