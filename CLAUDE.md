@@ -66,7 +66,9 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 ### Other files
 
 - Types for a feature live in `<name>.model.ts` inside a `models` folder (`auth/models/auth.model.ts`), even when there is only one model file. The `.model` part is only the file name; the types inside still follow the rules above (`User`, not `UserModel`).
-- Routes live in `<name>.routes.ts` (`checkout.routes.ts`); helper functions in `<name>.utils.ts` (`array.utils.ts`).
+- Stores live in a `store` folder (`auth/store/auth-store.ts`), even when there is only one store.
+- Helper functions live in `<name>.utils.ts` inside a `utils` folder (`checkout/utils/price.utils.ts`, `shared/utils/array.utils.ts`), even when there is only one utils file.
+- Routes live in `<name>.routes.ts` (`checkout.routes.ts`).
 
 ## Folder Structure
 
@@ -85,11 +87,12 @@ src/app
 │   │           ├── app-shell.ts
 │   │           └── app-shell.html
 │   ├── auth
-│   │   ├── auth-store.ts
 │   │   ├── auth-guard.ts
 │   │   ├── auth.routes.ts
 │   │   ├── models
 │   │   │   └── auth.model.ts
+│   │   ├── store
+│   │   │   └── auth-store.ts
 │   │   └── pages
 │   │       ├── login-page
 │   │       │   ├── login-page.ts
@@ -122,6 +125,10 @@ src/app
 │       │       └── address-summary.html
 │       ├── models
 │       │   └── checkout.model.ts
+│       ├── store
+│       │   └── checkout-store.ts
+│       ├── utils
+│       │   └── price.utils.ts
 │       └── pages
 │           ├── address-page
 │           │   ├── address-page.ts
@@ -148,10 +155,12 @@ How each file gets there:
 | Feature component | `ng g c features/checkout/components/address-form` | `checkout/components/address-form/address-form.ts`, `.html` |
 | Shared component | `ng g c shared/components/notification` | `shared/components/notification/notification.ts`, `.html` |
 | Feature service | `ng g s features/checkout/checkout-api` | `checkout/checkout-api.ts` |
+| Store | `ng g s features/checkout/store/checkout-store` | `checkout/store/checkout-store.ts` |
 | Guard | `ng g g features/checkout/checkout --implements=CanActivate` | `checkout/checkout-guard.ts` |
 | Pipe | `ng g p shared/pipes/date` | `shared/pipes/date-pipe.ts` |
 | Model | written by hand | `checkout/models/checkout.model.ts` |
 | Routes | written by hand | `checkout/checkout.routes.ts` |
+| Utils | written by hand | `checkout/utils/price.utils.ts` |
 
 - The CLI writes no spec and no stylesheet by default (`angular.json` schematics). A `.css` file exists only when a component has styles, as `login-page.css` does above.
 
@@ -179,8 +188,9 @@ How each file gets there:
 - Routed components go in the feature's `pages` folder, one folder per page. The folder is named exactly like the page files, `-page` included: `pages/address-page/address-page.ts`.
 - A page folder holds only the page component's own files. Do NOT add `components` or any other sub-folder under a page.
 - Non-routed components go in the feature's `components` folder, each in its own folder, even when only one page uses them: `features/checkout/components/address-form/address-form.ts`.
-- All other feature code (store, API, guard, directive, pipe) sits at the feature level, whether one page or several use it. Model files sit in the feature's `models` folder.
-- Model files always go in a `models` folder, even a single one. For other kinds, start flat at the feature root and create per-kind folders (`guards`, `services`) as soon as more than one file of that kind is expected. Do not add those for a single file.
+- All other feature code (store, utils, API, guard, directive, pipe) sits at the feature level, whether one page or several use it.
+- Models, stores, and utils always go in their own folder, even a single file: `models/checkout.model.ts`, `store/checkout-store.ts`, `utils/price.utils.ts`.
+- For other kinds, start flat at the feature root and create per-kind folders (`guards`, `services`) as soon as more than one file of that kind is expected. Do not add those for a single file.
 - Every feature declares its routes in its own `<feature>.routes.ts` at the feature root, even when it has only one route. The file exports `<feature>Routes` (`typographyRoutes` in `typography.routes.ts`), and each route lazy-loads its page with `loadComponent`.
 - `src/app/app.routes.ts` holds no page routes. It mounts each feature with `loadChildren` pointing at that feature's routes file, plus app-level redirects.
 - A spec file, when one is written, sits next to the file it tests.
@@ -208,7 +218,7 @@ References:
 - Tailwind's default theme is replaced in `src/theme/` by the M3 tokens (`--mat-sys-*`) that the Angular Material theme defines. Tailwind's own palette, type scale, radii, shadows, easings, and breakpoints do not exist in this project. Classes such as `bg-blue-500`, `text-white`, `text-lg`, `font-semibold`, `rounded-2xl`, `shadow-md`, and `md:flex` produce nothing.
 - Style in templates with Tailwind utilities. Color, type, radius, shadow, easing, and breakpoint utilities take only the M3 names listed below.
 - Do NOT use arbitrary values for color, typography, corner radius, or shadow, such as a hex color or a pixel font size in square brackets. Do NOT hard-code them in component styles either.
-- The theme is one file per concern in `src/theme/`: `colors.css`, `states.css`, `typography.css`, `shape.css`, `elevation.css`, `motion.css`, `breakpoints.css`, `scrollbar.css`. `src/styles.css` only imports them. Do NOT put theme variables in `src/styles.css`.
+- The theme is one file per concern in `src/theme/`: `colors.css`, `states.css`, `typography.css`, `shape.css`, `elevation.css`, `motion.css`, `breakpoints.css`, `scrollbar.css`, `selection.css`. `src/styles.css` only imports them. Do NOT put theme variables in `src/styles.css`.
 - Do NOT add a value to a file in `src/theme/` unless it is an M3 token or an M3 value.
 - Tokens switch between light and dark by themselves. Do NOT use `dark:` variants.
 - Spacing and sizing use Tailwind's default scale, which steps in 4px.
@@ -329,11 +339,17 @@ The responsive variants are the M3 breakpoints:
 ### Scrollbar
 
 - Every scrollbar in the app is styled globally by `src/theme/scrollbar.css`. Do NOT style scrollbars in components or templates.
-- The thumb is `outline` on a transparent track, and `on-surface` when the user prefers more contrast. Both keep at least 3:1 contrast against the surface.
+- The thumb is `secondary` on a transparent track, since a scrollbar is a less prominent component that needs no immediate attention. It is `on-surface` when the user prefers more contrast. Both keep at least 3:1 contrast against the surface.
 - Chromium and Safari use `::-webkit-scrollbar`: a 12px slot with a pill thumb that is 4px wide at rest and 8px on hover or drag, with no arrow buttons. The thumb grows by shrinking its transparent border, so the slot width never changes and layout does not shift.
 - Firefox uses `scrollbar-width: thin` and `scrollbar-color`, applied only where `::-webkit-scrollbar` is unsupported. Setting either property disables `::-webkit-scrollbar` in Chromium, so do NOT set them outside that `@supports` block.
 - Do NOT transition or animate scrollbar colors or sizes.
 - Do NOT hide a scrollbar with `scrollbar-width: none` or `display: none` on a region that scrolls. A scrollable region that holds no focusable element takes `tabindex="0"` so keyboard users can scroll it.
+
+### Text selection
+
+- Text selection is styled globally by `src/theme/selection.css`. Do NOT style `::selection` in components or templates.
+- Selected text is an active state, so it takes the primary family as a matched pair: `primary-container` fill with `on-primary-container` text. It is `primary` with `on-primary` when the user prefers more contrast.
+- Always set the fill and the text color together. Do NOT use a translucent primary overlay, since it drops text below 4.5:1 in dark mode.
 
 ### Icons
 
