@@ -4,11 +4,14 @@ import {
   BookOpen01Icon,
   Briefcase01Icon,
   CodeIcon,
+  Cursor01Icon,
+  Dumbbell01Icon,
   File01Icon,
   Folder01Icon,
   GithubIcon,
   Globe02Icon,
   Home01Icon,
+  MagicWand01Icon,
   Mail01Icon,
   PaintBoardIcon,
   SmartPhone01Icon,
@@ -58,6 +61,23 @@ export class App {
       items: [
         { label: 'Color', path: '/color', icon: PaintBoardIcon },
         { label: 'Typography', path: '/typography', icon: TextFontIcon },
+      ],
+    },
+    {
+      label: 'Component deep dive',
+      items: [
+        { label: 'Directives', path: '/component-deep-dive/directives', icon: MagicWand01Icon },
+        {
+          label: 'Practices',
+          icon: Dumbbell01Icon,
+          children: [
+            {
+              label: 'Mouse tracker',
+              path: '/component-deep-dive/practices/mouse-tracker',
+              icon: Cursor01Icon,
+            },
+          ],
+        },
       ],
     },
   ];

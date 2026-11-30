@@ -12,6 +12,13 @@ export const routes: Routes = [
     loadChildren: () => import('./features/color/color.routes').then((m) => m.colorRoutes),
   },
   {
+    path: 'component-deep-dive',
+    loadChildren: () =>
+      import('./features/component-deep-dive/component-deep-dive.routes').then(
+        (m) => m.componentDeepDiveRoutes,
+      ),
+  },
+  {
     path: '**',
     loadChildren: () =>
       import('./core/coming-soon/coming-soon.routes').then((m) => m.comingSoonRoutes),

@@ -1,0 +1,213 @@
+<article class="text-body-md text-on-surface flex flex-col gap-12">
+  <header class="flex max-w-112 flex-col gap-4">
+    <p class="text-label-lg text-on-surface-variant">Life &amp; Leisure</p>
+    <h1 class="text-headline-md font-brand">
+      The Great Pancake Disaster and Other Lessons From Ordinary Saturdays
+    </h1>
+    <p #highlight="appHighlight" appHighlight appUnderline class="text-body-lg">
+      Nobody plans to set off the smoke alarm at seven in the morning. Yet some of the best memories
+      come from the moments that go hilariously, gloriously wrong.
+      @if (highlight.isActive()) {
+        !!!
+      }
+    </p>
+  </header>
+
+  <section class="flex max-w-112 flex-col gap-4">
+    <app-blank appHighlight />
+
+    <p appDecorate="bg-surface-container-highest">
+      Last Saturday I decided to make pancakes for the whole family. I had a recipe, a brand-new
+      pan, and <strong class="font-bold">far too much confidence</strong>. What I did not have was
+      patience, which, as it turns out, is the <em>secret ingredient</em> nobody writes down. If you
+      want the recipe that actually works, my neighbor swears by
+      <a
+        href="https://en.wikipedia.org/wiki/Pancake"
+        class="text-primary focus-visible:outline-primary rounded-xs underline focus-visible:outline-2 focus-visible:outline-offset-2"
+        >the humble classic</a
+      >.
+    </p>
+  </section>
+
+  <section class="flex max-w-112 flex-col gap-4">
+    <h2
+      appDecorate="bg-primary-container text-on-primary-container"
+      class="text-headline-sm font-brand"
+    >
+      What went wrong, in order
+    </h2>
+
+    <ol class="flex list-decimal flex-col gap-2 ps-6">
+      <li
+        (deactivated)="onDeactivation($event)"
+        appHighlight="bg-secondary-container text-on-secondary-container"
+      >
+        I cranked the heat to maximum because hungry people were watching.
+      </li>
+      <li>The first pancake turned into a charcoal frisbee.</li>
+      <li appHighlight>The dog accepted the frisbee with great enthusiasm.</li>
+      <li>The smoke alarm announced breakfast to the entire street.</li>
+    </ol>
+
+    <blockquote class="border-outline-variant border-s-4 ps-4">
+      <p>The first pancake is always for the cook. Or, in our house, for the dog.</p>
+    </blockquote>
+
+    <div class="flex flex-col gap-4">
+      <h3 class="text-title-lg font-brand">Small joys worth noticing</h3>
+      <p>
+        Once the smoke cleared, the morning turned out to be wonderful. A few things that helped:
+      </p>
+      <ul class="flex list-disc flex-col gap-2 ps-6">
+        <li>Opening every window and letting in the cool morning air</li>
+        <li>Kids laughing so hard they forgot they were hungry</li>
+        <li>A second batch that was, honestly, pretty good</li>
+      </ul>
+      <p>
+        It reminded me that a
+        <code class="bg-surface-container-high rounded-xs px-1">perfect</code>
+        morning is overrated. A
+        <code class="bg-surface-container-high rounded-xs px-1">memorable</code>
+        one is far better.
+      </p>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-4">
+    <h2 class="text-headline-sm font-brand">My official weekend plan</h2>
+    <p class="max-w-112">
+      After the pancake incident, my partner suggested I write down a plan for future Saturdays.
+      Here it is, pinned proudly to the fridge:
+    </p>
+    <pre
+      tabindex="0"
+      class="bg-surface-container-high text-body-sm focus-visible:outline-primary overflow-x-auto rounded-md p-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+    ><code>07:00  Wake up slowly. No alarms.
+07:30  Make pancakes on MEDIUM heat.
+08:00  Eat pancakes. Share one with the dog.
+10:00  Walk to the park. Leave phone at home.
+13:00  Lunch outside if the sun agrees.
+15:00  Nap. Non-negotiable.
+19:00  Board games until someone flips the table.</code></pre>
+
+    <div class="flex flex-col gap-4">
+      <h3 class="text-title-lg font-brand">The board game rules</h3>
+      <p class="max-w-112">
+        Our family game nights have a few strict rules, enforced by the youngest member:
+      </p>
+      <pre
+        tabindex="0"
+        class="bg-surface-container-high text-body-sm focus-visible:outline-primary overflow-x-auto rounded-md p-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+      ><code>Rule 1: The loser makes the popcorn.
+Rule 2: No checking your phone during your turn.
+Rule 3: Grandma always gets a second chance.</code></pre>
+    </div>
+
+    <div class="flex max-w-112 flex-col gap-4">
+      <h4 class="text-title-md">A note on keyboard warriors</h4>
+      <p>
+        If you prefer video games, that is fine too. Just remember that pressing
+        <kbd
+          class="bg-surface-container-high border-outline-variant text-label-md rounded-xs border px-1.5"
+          >Alt</kbd
+        >
+        +
+        <kbd
+          class="bg-surface-container-high border-outline-variant text-label-md rounded-xs border px-1.5"
+          >F4</kbd
+        >
+        to escape a losing match counts as flipping the table. Hitting
+        <kbd
+          class="bg-surface-container-high border-outline-variant text-label-md rounded-xs border px-1.5"
+          >Esc</kbd
+        >
+        to pause and grab a snack, however, is always allowed.
+      </p>
+    </div>
+  </section>
+
+  <hr class="border-outline-variant" />
+
+  <section class="flex max-w-112 flex-col gap-4">
+    <h2 class="text-headline-sm font-brand">Finding adventure close to home</h2>
+    <p>
+      You do not need a plane ticket to have an adventure. Some of our best days happened within a
+      short walk of the front door.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-4">
+    <h2 class="text-headline-sm font-brand">Cheap thrills, ranked</h2>
+    <div
+      tabindex="0"
+      class="focus-visible:outline-primary overflow-x-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      <table class="w-full min-w-128">
+        <thead>
+          <tr class="border-outline-variant border-b">
+            <th scope="col" class="text-title-sm py-3 pe-4 text-start">Activity</th>
+            <th scope="col" class="text-title-sm py-3 pe-4 text-start">Cost</th>
+            <th scope="col" class="text-title-sm py-3 text-start">Fun factor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-outline-variant border-b">
+            <td class="py-3 pe-4">Picnic in the park</td>
+            <td class="py-3 pe-4">A few sandwiches</td>
+            <td class="py-3">High</td>
+          </tr>
+          <tr class="border-outline-variant border-b">
+            <td class="py-3 pe-4">Backyard camping</td>
+            <td class="py-3 pe-4">Free</td>
+            <td class="py-3">Very high</td>
+          </tr>
+          <tr class="border-outline-variant border-b">
+            <td class="py-3 pe-4">Library treasure hunt</td>
+            <td class="py-3 pe-4">Free</td>
+            <td class="py-3">Surprisingly high</td>
+          </tr>
+          <tr class="border-outline-variant border-b">
+            <td class="py-3 pe-4">Making pancakes</td>
+            <td class="py-3 pe-4">One smoke alarm battery</td>
+            <td class="py-3">Legendary</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="flex max-w-112 flex-col gap-4">
+    <h2 class="text-headline-sm font-brand">Family dictionary</h2>
+    <dl class="flex flex-col gap-3">
+      <div class="flex flex-col gap-0.5">
+        <dt class="font-medium">Frisbee pancake</dt>
+        <dd class="text-on-surface-variant">
+          Any pancake cooked on high heat by an overconfident parent.
+        </dd>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <dt class="font-medium">Five more minutes</dt>
+        <dd class="text-on-surface-variant">
+          A unit of time that lasts anywhere between ten minutes and forever.
+        </dd>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <dt class="font-medium">Snack break</dt>
+        <dd class="text-on-surface-variant">
+          The most important part of any outing, regardless of distance traveled.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="flex max-w-112 flex-col gap-4">
+    <h2 class="text-headline-sm font-brand">The takeaway</h2>
+    <p>
+      Life rarely goes according to the recipe. Burn the first pancake, laugh about it, and enjoy
+      the second batch with the people you love.
+      <small class="text-body-sm text-on-surface-variant"
+        >No dogs were harmed in the making of this breakfast.</small
+      >
+    </p>
+  </section>
+</article>

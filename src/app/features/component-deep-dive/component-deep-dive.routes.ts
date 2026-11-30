@@ -1,0 +1,16 @@
+import { Routes } from '@angular/router';
+
+export const componentDeepDiveRoutes: Routes = [
+  {
+    path: 'directives',
+    title: 'Directives',
+    loadComponent: () =>
+      import('./pages/directives-page/directives-page').then((m) => m.DirectivesPage),
+  },
+  {
+    path: 'practices/mouse-tracker',
+    title: 'Mouse tracker',
+    loadComponent: () =>
+      import('./pages/mouse-tracker-page/mouse-tracker-page').then((m) => m.MouseTrackerPage),
+  },
+];
