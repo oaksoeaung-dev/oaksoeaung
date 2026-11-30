@@ -218,6 +218,16 @@ components:
     backgroundColor: "{colors.surface-container-high}"
     textColor: "{colors.on-surface}"
     rounded: "{rounded.xl}"
+  menu:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.sm}"
+    padding: 4px
+  menu-item:
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xs}"
+    height: 32px
   snackbar:
     backgroundColor: "{colors.inverse-surface}"
     textColor: "{colors.inverse-on-surface}"
@@ -250,7 +260,7 @@ How the theme is built:
 - The theme is one file per concern in `src/theme/`: `colors.css`, `states.css`, `typography.css`, `shape.css`, `elevation.css`, `motion.css`, `breakpoints.css`, `scrollbar.css`, `selection.css`. `src/styles.css` only imports them. Do NOT put theme variables in `src/styles.css`.
 - Do NOT add a value to a file in `src/theme/` unless it is an M3 token or an M3 value, and ask before adding one.
 - Tokens switch between light and dark by themselves. Do NOT use `dark:` variants.
-- The scheme comes from CSS `color-scheme`, which the theme reads through `light-dark()`. `html` defaults to `light dark`, which follows the system. `ThemeStore` (`core/theme/store/theme-store.ts`) sets it to `light`, `dark`, or back to `light dark` from the user's choice and remembers that choice in `localStorage` under `theme-mode`. An inline script in `src/index.html` applies a saved `light` or `dark` before the app loads, so the page never flashes the wrong scheme. It must use the same key as `ThemeStore`. The `ThemeSwitcher` in the app shell header is a `mat-button-toggle-group` compacted to 24px (the WCAG minimum target height) with `corner-small` and 14px (`size-3.5`) icons. Its border and dividers use `surface-container-highest` for a faint line, dimmer than `outline-variant`. That is allowed because the icons, not the border, identify each control. Do NOT set `color-scheme` anywhere else.
+- The scheme comes from CSS `color-scheme`, which the theme reads through `light-dark()`. `html` defaults to `light dark`, which follows the system. `ThemeStore` (`core/theme/store/theme-store.ts`) sets it to `light`, `dark`, or back to `light dark` from the user's choice and remembers that choice in `localStorage` under `theme-mode`. An inline script in `src/index.html` applies a saved `light` or `dark` before the app loads, so the page never flashes the wrong scheme. It must use the same key as `ThemeStore`. The `ThemeSwitcher` in the app shell header is one `mat-icon-button` that shows the icon of the current mode and opens a compact menu of Light, Dark, and System. It takes the header's 32px icon button size, like the sidebar toggle, and its visually hidden text names the current mode. The menu is built with `@angular/cdk/menu` (`cdkMenu`, `cdkMenuGroup`, `cdkMenuItemRadio`) instead of `mat-menu`, because `mat-menu` fixes items at 48px and renders its panel in an overlay that a component's `:host` overrides cannot reach. It follows the Menu and Menu item rows of the custom elements table, opens 4px below the top bar, and fades and scales in from `scale-95` with `ease-standard-decelerate duration-250`, still under `motion-reduce`. Do NOT set `color-scheme` anywhere else.
 
 References:
 
@@ -422,6 +432,7 @@ Spacing follows the M3 8dp scale, where `space100` is 8px and every other token 
 | 3 | `shadow-3` | Modal dialogs, floating action buttons, search, date and time pickers |
 
 - Hover or focus raises an element by one level.
+- The theme menu in the app shell header is the one menu with no shadow. Tone alone separates it, like the floating sidebar.
 - A scrim under a modal element uses `bg-scrim/32`.
 
 ## Shapes
@@ -488,6 +499,8 @@ The `components` block in the front matter gives the roles a custom element take
 | Badge | `bg-tertiary text-on-tertiary` | `text-label-sm` | `rounded-full` |
 | Card | `bg-surface-container text-on-surface` | by content | `rounded-md` |
 | Dialog | `bg-surface-container-high text-on-surface` | by content | `rounded-xl` |
+| Menu | `bg-surface-container text-on-surface p-1`, at least `min-w-40`, no shadow | by content | `rounded-sm` |
+| Menu item | no fill, `text-on-surface`, `h-8 px-2 gap-2`, 16px icons `text-on-surface-variant`, `hover:bg-on-surface/hover`, focus ring inset with `focus-visible:-outline-offset-2`; the selected item adds `font-medium` and a trailing check icon | `text-body-md` | `rounded-xs` |
 | Snackbar | `bg-inverse-surface text-inverse-on-surface` | `text-body-md` | `rounded-xs` |
 | Error message | `bg-error-container text-on-error-container` | `text-body-md` | `rounded-xs` |
 
@@ -510,7 +523,7 @@ The `components` block in the front matter gives the roles a custom element take
 - Disabled content uses `bg-on-surface/12` for the fill and `text-on-surface/38` for text and icons. Do NOT use any other opacity for it.
 - A disabled element cannot be focused, pressed, or dragged, and shows no hover state.
 - An element reached by keyboard shows a visible focus ring.
-- An interactive target is at least 48 by 48 px. The exception is a row in a dense navigation list, which is 32px high (`h-8`). No target is ever smaller than 24 by 24 px, the WCAG 2.5.8 minimum.
+- An interactive target is at least 48 by 48 px. The exceptions are a row in a dense navigation list and an item in the compact theme menu, which are 32px high (`h-8`). No target is ever smaller than 24 by 24 px, the WCAG 2.5.8 minimum.
 
 ### Icons
 
@@ -518,7 +531,7 @@ The `components` block in the front matter gives the roles a custom element take
 - Do NOT use `mat-icon`, Material Symbols, icon fonts, or inline SVG icons.
 - Import each icon by name. Do NOT use `import * as` on the icon package.
 - Leave `color` at its `currentColor` default so the icon takes the text color role of its container.
-- An icon is 24px by default. In a navigation item or another dense row, and for a disclosure chevron, it is 16px (`size-4`). In the 24px theme switcher it is 14px (`size-3.5`). Size an icon with a `size-` class, which `hugeicons-icon` passes to its `svg`. Do NOT use the `size` input, since that writes a pixel value in the template.
+- An icon is 24px by default. In a navigation item or another dense row, and for a disclosure chevron, it is 16px (`size-4`). Size an icon with a `size-` class, which `hugeicons-icon` passes to its `svg`. Do NOT use the `size` input, since that writes a pixel value in the template.
 - Inside a `mat-icon-button`, leave the icon unsized. Angular Material sizes any icon there to 24px and lines it up itself, and a `size-` class fights that and shifts the icon off center.
 - To make an icon button smaller, use `mat.icon-button-overrides` in the component's `.scss`, scoped to the element that holds the button. The app shell's sidebar toggle uses `state-layer-size: 32px` and `icon-size: 16px` on its `header`, matching the sidebar rail items. Keep the 48px touch target.
 - An icon-only button has visible or visually hidden (`sr-only`) text that names it.

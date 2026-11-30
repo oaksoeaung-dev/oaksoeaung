@@ -1,12 +1,34 @@
-<mat-button-toggle-group
-  hideSingleSelectionIndicator
-  [value]="store.mode()"
-  (change)="select($event)"
+<button
+  mat-icon-button
+  matTooltip="Theme"
+  [cdkMenuTriggerFor]="themeMenu"
+  [cdkMenuPosition]="menuPositions"
 >
-  @for (option of options; track option.mode) {
-    <mat-button-toggle [value]="option.mode" [matTooltip]="option.label">
-      <hugeicons-icon class="size-3.5" [icon]="option.icon" />
-      <span class="sr-only">{{ option.label }}</span>
-    </mat-button-toggle>
-  }
-</mat-button-toggle-group>
+  <hugeicons-icon [icon]="current().icon" />
+  <span class="sr-only">Theme: {{ current().label }}</span>
+</button>
+
+<ng-template #themeMenu>
+  <div
+    cdkMenu
+    class="bg-surface-container text-on-surface ease-standard-decelerate flex min-w-40 origin-top flex-col rounded-sm p-1 transition-[opacity,scale] duration-250 motion-reduce:transition-none starting:scale-95 starting:opacity-0"
+  >
+    <div cdkMenuGroup class="flex flex-col">
+      @for (option of options; track option.mode) {
+        @let selected = option.mode === store.mode();
+        <button
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="selected"
+          (cdkMenuItemTriggered)="store.setMode(option.mode)"
+          class="text-body-md hover:bg-on-surface/hover focus-visible:outline-primary flex h-8 cursor-pointer items-center gap-2 rounded-xs px-2 text-start focus-visible:outline-2 focus-visible:-outline-offset-2"
+        >
+          <hugeicons-icon class="text-on-surface-variant size-4" [icon]="option.icon" />
+          <span class="flex-1" [class.font-medium]="selected">{{ option.label }}</span>
+          @if (selected) {
+            <hugeicons-icon class="size-4" [icon]="checkIcon" />
+          }
+        </button>
+      }
+    </div>
+  </div>
+</ng-template>
