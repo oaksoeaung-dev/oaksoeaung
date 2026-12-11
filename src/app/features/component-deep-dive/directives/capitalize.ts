@@ -1,5 +1,5 @@
 import { Directive, inject, Renderer2 } from '@angular/core';
-import { capitalizeWord } from '../utils/captilize-word.utils';
+import { capitalizeWord } from '../utils/capitalize-word.utils';
 
 @Directive({
   selector: 'input[type="text"][capitalize]',
