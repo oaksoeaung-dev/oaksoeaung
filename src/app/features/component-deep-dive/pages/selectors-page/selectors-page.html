@@ -3,7 +3,7 @@
 
   <div class="expanded:grid-cols-4 grid grid-cols-2 gap-2">
     @for (image of images; track image.src) {
-      <div class="relative aspect-4/3 overflow-hidden rounded-md">
+      <div class="relative aspect-4/3 overflow-hidden rounded-md shadow-1">
         <img
           class="object-cover"
           [ngSrc]="image.src"
