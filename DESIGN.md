@@ -422,7 +422,8 @@ Spacing follows the M3 8dp scale, where `space100` is 8px and every other token 
 
 - Separate surfaces by tone first: give overlapping areas different surface roles. That is the M3 default.
 - Add a shadow only when the background is busy or patterned, when an element floats above the content, or when an element lifts on interaction. Use as few elevation levels as possible.
-- Shadows come from `shadow-1` to `shadow-5`, the M3 levels at 1dp, 3dp, 6dp, 8dp, and 12dp. An element at rest uses no shadow or `shadow-1` to `shadow-3`.
+- Shadows come from `shadow-1` to `shadow-5`, the five M3 elevation levels. An element at rest uses no shadow or `shadow-1` to `shadow-3`.
+- The levels keep M3's order and use, but `material-theme.scss` replaces Material's default shadows with softer ones through `mat.theme-overrides` on `level1` to `level5`. Each level is two layers: a tight contact shadow and a wide, faint ambient shadow with a negative spread, both growing with the level. A `shadow-color()` Sass function in that file gives the color: `shadow` mixed 40% with `primary` for a navy tint in light mode, and plain `shadow` in dark mode, where the opacity is several times higher so the levels stay visible on dark surfaces. Because Angular Material reads the same `--mat-sys-level*` tokens, its menus, date picker, dialogs, and elevated buttons take these shadows too. Change a shadow only there, and keep each level stronger than the one below it.
 - `shadow-4` and `shadow-5` are reserved for interaction states such as hover and drag.
 - Pick the resting level of the M3 component the element most resembles:
 
