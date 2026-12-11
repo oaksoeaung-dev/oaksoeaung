@@ -1,0 +1,34 @@
+@use '@angular/material' as mat;
+
+:root {
+  @include mat.form-field-density(mat.define-theme((density: (scale: -5))));
+  @include mat.form-field-overrides(
+    (
+      container-text-font: var(--mat-sys-body-small-font),
+      container-text-line-height: var(--mat-sys-body-small-line-height),
+      container-text-size: var(--mat-sys-body-small-size),
+      container-text-tracking: var(--mat-sys-body-small-tracking),
+      container-text-weight: var(--mat-sys-body-small-weight),
+      container-vertical-padding:
+        calc(
+          (var(--mat-form-field-container-height) - var(--mat-sys-body-small-line-height)) / 2
+        ),
+      outlined-outline-color: var(--mat-sys-outline-variant),
+      outlined-hover-outline-color: var(--mat-sys-outline),
+      outlined-label-text-font: var(--mat-sys-body-small-font),
+      outlined-label-text-size: var(--mat-sys-body-small-size),
+      outlined-label-text-tracking: var(--mat-sys-body-small-tracking),
+      outlined-label-text-weight: var(--mat-sys-body-small-weight),
+      filled-label-text-font: var(--mat-sys-body-small-font),
+      filled-label-text-size: var(--mat-sys-body-small-size),
+      filled-label-text-tracking: var(--mat-sys-body-small-tracking),
+      filled-label-text-weight: var(--mat-sys-body-small-weight),
+    )
+  );
+}
+
+@layer base {
+  mat-form-field {
+    width: 100%;
+  }
+}

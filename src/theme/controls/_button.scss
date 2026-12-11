@@ -1,0 +1,14 @@
+@use '@angular/material' as mat;
+
+:root {
+  @include mat.button-density(mat.define-theme((density: (scale: -2))));
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--mat-sys-corner-small),
+      outlined-container-shape: var(--mat-sys-corner-small),
+      protected-container-shape: var(--mat-sys-corner-small),
+      text-container-shape: var(--mat-sys-corner-small),
+      tonal-container-shape: var(--mat-sys-corner-small),
+    )
+  );
+}

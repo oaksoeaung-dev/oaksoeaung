@@ -1,5 +1,8 @@
 @use '@angular/material' as mat;
 @use './theme-colors' as theme-colors;
+@use './controls/button';
+@use './controls/form-field';
+@use './controls/datepicker';
 
 html {
   color-scheme: light dark;

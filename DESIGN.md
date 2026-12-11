@@ -195,12 +195,14 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     typography: "{typography.label-lg}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
+    height: 32px
   button-tonal:
     backgroundColor: "{colors.secondary-container}"
     textColor: "{colors.on-secondary-container}"
     typography: "{typography.label-lg}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
+    height: 32px
   fab:
     backgroundColor: "{colors.primary-container}"
     textColor: "{colors.on-primary-container}"
@@ -310,7 +312,7 @@ Apply colors only in the pairs below. A fill and the content on it are a matched
 - `text-primary` is for high-emphasis text and icons on a surface. `text-error` is for error text and icons.
 - A link on a surface uses the primary color and is underlined.
 - On `inverse-surface`, actionable text such as a text button uses `text-inverse-primary`.
-- `border-outline` is for important boundaries, such as the outline of a text field. Do NOT use it for dividers or for a component that holds several elements, such as a card.
+- `border-outline` is for important boundaries. `mat-form-field` is the exception: its outline uses `outline-variant` at rest. Do NOT use it for dividers or for a component that holds several elements, such as a card.
 - `border-outline-variant` is for dividers, decorative lines, and card borders. Do NOT use it as the only boundary of an interactive target unless the text or icon inside the target has 4.5:1 contrast.
 - Do NOT use the add-on roles (`primary-fixed`, `primary-fixed-dim`, `surface-dim`, `surface-bright`, and the like) unless asked.
 - `background`, `on-background`, `surface-variant`, `surface-tint`, `neutral10`, and `neutral-variant20` are in the theme only because Angular Material uses them internally. Do NOT use them in app code. Use the surface roles instead.
@@ -440,7 +442,7 @@ Spacing follows the M3 8dp scale, where `space100` is 8px and every other token 
 - Corner radius comes from `rounded-none` (0), `rounded-xs` (4px), `rounded-sm` (8px), `rounded-md` (12px), `rounded-lg` (16px), `rounded-xl` (28px), `rounded-full`.
 - One-sided shapes come from `rounded-xs-top`, `rounded-lg-top`, `rounded-lg-start`, `rounded-lg-end`, and `rounded-xl-top`.
 - M3 also defines 20px (large increased), 32px (extra large increased), and 48px (extra extra large) steps. Angular Material does not ship them, so do not use them.
-- Match the Angular Material component the element most resembles: `xs` for snackbar-like and tooltip-like elements, `md` for cards, `lg` for floating-action-button-like elements, `xl` for dialogs, `full` for buttons, avatars, and pills, `sm` for navigation items and other rows in a dense list.
+- Match the Angular Material component the element most resembles: `xs` for snackbar-like and tooltip-like elements, `md` for cards, `lg` for floating-action-button-like elements, `xl` for dialogs, `full` for avatars and pills, `sm` for buttons, navigation items, and other rows in a dense list.
 - Do NOT put `lg`, `xl`, or `full` corners on an information-dense container, since large corners clip its content.
 - A rounded element nested inside another does not reuse the outer radius. Its radius is the outer radius minus the padding between them, written with `calc()` from the outer token, such as `var(--mat-sys-corner-large)` minus 8px. This is the one allowed arbitrary radius.
 
@@ -478,8 +480,9 @@ Spacing follows the M3 8dp scale, where `space100` is 8px and every other token 
 - Change a system token with `mat.theme-overrides` in `src/theme/material-theme.scss`. That file holds only app-wide theme settings.
 - Do NOT style Angular Material's internal DOM or classes (`.mat-mdc-*`, `.mdc-*`), do NOT use `::ng-deep`, and do NOT set `--mat-*` component variables by hand.
 - On an Angular Material component, Tailwind classes may only place and size the host: margin, width, and flex or grid placement.
-- Use the M3 APIs only. Do NOT use the M2 ones (`mat.m2-*`, `mat.define-theme`, `mat.define-light-theme`, `mat.define-dark-theme`).
+- Use the M3 APIs only. Do NOT use the M2 ones (`mat.m2-*`, `mat.define-theme`, `mat.define-light-theme`, `mat.define-dark-theme`). The one exception is `mat.define-theme((density: (scale: N)))` passed straight to a `mat.<component>-density` mixin, which gives one component a density without changing the others.
 - Keep `density: 0`. Ask before changing it, since smaller controls can fail accessibility.
+- App-wide overrides for one kind of control live in `src/theme/controls/`, one file per control. Each file is a Sass partial named after the Angular Material component it styles, such as `_form-field.scss` for `mat-form-field`, and holds that component's mixins under `:root`. `material-theme.scss` loads each file with `@use`, without the underscore or extension (`@use './controls/form-field'`). Sass emits a used file's CSS before the `html` rule of `mat.theme`, so the `:root` selector is what lets the overrides win. `_form-field.scss` sets every `mat-form-field` to density -5, a 36px container, with `mat.form-field-density`. Its input text and label use `body-small` through `mat.form-field-overrides` with the `--mat-sys-body-small-*` tokens, the same role as the hint and error text below the field. Its vertical padding is the container height minus the `body-small` line height, halved, so the 16px text line stays centered in the field. Its outline is soft: `outline-variant` at rest and `outline` on hover, while focus and error keep Material's `primary` and `error`. This is allowed because the label and text inside have 4.5:1 contrast. Every `mat-form-field` is full width by default, from a `mat-form-field { width: 100% }` rule in `@layer base`, so a field fills its container without a class. The layer keeps Tailwind utilities stronger, so a width class such as `w-64` on one field still sets that field's width. Set a control's density this way, not by typing its density tokens into `mat.<component>-overrides`. At this density a `fill` field hides its floating label, so `app.config.ts` makes `outline` the default appearance through `MAT_FORM_FIELD_DEFAULT_OPTIONS`. Do NOT set `appearance` on a form field. `_button.scss` sets every `matButton` (text, filled, tonal, outlined, and elevated) to density -2, a 32px container, with `mat.button-density`, and gives all five a `corner-small` container shape through `mat.button-overrides`. At -2 Material drops the 48px touch target. `_datepicker.scss` is the one file whose overrides sit under an element selector instead of `:root`: it scopes `mat.icon-button-overrides` to `mat-datepicker-toggle`, so it shrinks only the date picker toggle and no other icon button.
 - To restyle Angular Material components inside one of our components, include the `mat.<component>-overrides` mixin (for example `mat.list-overrides`) under `:host` in that component's own `.scss` file. The variables then reach only that component's subtree. Do NOT put such overrides in `material-theme.scss`. The sidebar does this in `sidebar.scss`, for 32px list rows with 16px icons and 8px on each side, `body-medium` type, a `corner-small` active indicator, and a transparent tree.
 
 ### Custom elements
@@ -493,8 +496,8 @@ The `components` block in the front matter gives the roles a custom element take
 | Navigation group heading | no fill, `text-on-surface-variant` | `text-label-md` | none |
 | Navigation item | no fill, `text-on-surface`, icons `text-on-surface-variant` | `text-body-md` | `rounded-sm` |
 | Selected navigation item | `bg-secondary-container text-on-secondary-container` | `text-body-md font-medium` | `rounded-sm` |
-| High-emphasis button | `bg-primary text-on-primary` | `text-label-lg` | `rounded-full` |
-| Tonal button | `bg-secondary-container text-on-secondary-container` | `text-label-lg` | `rounded-full` |
+| High-emphasis button | `bg-primary text-on-primary` | `text-label-lg` | `rounded-sm` |
+| Tonal button | `bg-secondary-container text-on-secondary-container` | `text-label-lg` | `rounded-sm` |
 | Floating action button | `bg-primary-container text-on-primary-container` | none | `rounded-lg` |
 | Badge | `bg-tertiary text-on-tertiary` | `text-label-sm` | `rounded-full` |
 | Card | `bg-surface-container text-on-surface` | by content | `rounded-md` |
@@ -523,7 +526,7 @@ The `components` block in the front matter gives the roles a custom element take
 - Disabled content uses `bg-on-surface/12` for the fill and `text-on-surface/38` for text and icons. Do NOT use any other opacity for it.
 - A disabled element cannot be focused, pressed, or dragged, and shows no hover state.
 - An element reached by keyboard shows a visible focus ring.
-- An interactive target is at least 48 by 48 px. The exceptions are a row in a dense navigation list and an item in the compact theme menu, which are 32px high (`h-8`). No target is ever smaller than 24 by 24 px, the WCAG 2.5.8 minimum.
+- An interactive target is at least 48 by 48 px. The exceptions are a row in a dense navigation list and an item in the compact theme menu, which are 32px high (`h-8`), a `matButton`, which is 32px high at density -2, and a `mat-form-field`, which is 36px high at density -5. No target is ever smaller than 24 by 24 px, the WCAG 2.5.8 minimum.
 
 ### Icons
 
@@ -533,7 +536,7 @@ The `components` block in the front matter gives the roles a custom element take
 - Leave `color` at its `currentColor` default so the icon takes the text color role of its container.
 - An icon is 24px by default. In a navigation item or another dense row, and for a disclosure chevron, it is 16px (`size-4`). Size an icon with a `size-` class, which `hugeicons-icon` passes to its `svg`. Do NOT use the `size` input, since that writes a pixel value in the template.
 - Inside a `mat-icon-button`, leave the icon unsized. Angular Material sizes any icon there to 24px and lines it up itself, and a `size-` class fights that and shifts the icon off center.
-- To make an icon button smaller, use `mat.icon-button-overrides` in the component's `.scss`, scoped to the element that holds the button. The app shell's sidebar toggle uses `state-layer-size: 32px` and `icon-size: 16px` on its `header`, matching the sidebar rail items. Keep the 48px touch target.
+- To make an icon button smaller, use `mat.icon-button-overrides` in the component's `.scss`, scoped to the element that holds the button. The app shell's sidebar toggle uses `state-layer-size: 32px` and `icon-size: 16px` on its `header`, matching the sidebar rail items. Every `mat-datepicker-toggle` takes the same 32px state layer and 16px icon app-wide, from `src/theme/controls/_datepicker.scss`, so it fits the 36px form field. Keep the 48px touch target.
 - An icon-only button has visible or visually hidden (`sr-only`) text that names it.
 
 ### Scrollbar
