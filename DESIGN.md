@@ -371,6 +371,17 @@ Tailwind's base styles strip most element styling, so each element takes these c
 
 ## Layout
 
+### Mobile first
+
+Every screen is designed and built for the compact window first, and larger windows are added on top of it.
+
+- Design each screen at 360px wide before any larger size. It must be complete and usable there, with nothing cut off and no horizontal page scroll.
+- Unprefixed classes are the compact layout. Add `medium:`, `expanded:`, `large:`, and `extra-large:` classes only to change that layout as the window grows, such as `grid-cols-1 expanded:grid-cols-2`.
+- Do NOT write desktop-first styles: no `max-*` variants such as `max-expanded:`, and no `max-width` media queries in component styles or in `BreakpointObserver` queries. Detect a larger window with a `min-width` query, as the app shell does with `(min-width: 52.5rem)`.
+- Put the DOM in the compact reading order. Larger windows reposition content with grid or flex placement, which keeps keyboard and screen reader order the same as the compact layout.
+- Do NOT hide content or actions in the compact window. A larger window may reveal more, such as the `OnThisPage` right column, but the compact window keeps the same information in a compact form.
+- Every interaction works by touch. Do NOT rely on hover alone to reveal content or actions, and keep the target sizes in Interaction states.
+
 ### Breakpoints
 
 The responsive variants are the M3 breakpoints:
