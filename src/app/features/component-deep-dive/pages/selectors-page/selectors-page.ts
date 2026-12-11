@@ -6,6 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { Calendar03Icon } from '@hugeicons/core-free-icons';
+import { Capitalize } from '../../directives/capitalize';
 
 @Component({
   imports: [
@@ -15,6 +16,7 @@ import { Calendar03Icon } from '@hugeicons/core-free-icons';
     MatInputModule,
     MatDatepickerModule,
     HugeiconsIconComponent,
+    Capitalize,
   ],
   providers: [provideImgixLoader('https://images.unsplash.com')],
   selector: 'app-selectors-page',
