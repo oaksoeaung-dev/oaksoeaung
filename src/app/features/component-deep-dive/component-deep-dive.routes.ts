@@ -13,4 +13,10 @@ export const componentDeepDiveRoutes: Routes = [
     loadComponent: () =>
       import('./pages/mouse-tracker-page/mouse-tracker-page').then((m) => m.MouseTrackerPage),
   },
+  {
+    path: 'practices/selectors',
+    title: 'Selectors',
+    loadComponent: () =>
+      import('./pages/selectors-page/selectors-page').then((m) => m.SelectorsPage),
+  },
 ];

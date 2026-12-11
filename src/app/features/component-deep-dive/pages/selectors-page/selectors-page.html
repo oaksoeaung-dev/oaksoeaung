@@ -1,0 +1,84 @@
+<article class="flex flex-col gap-8">
+  <h1 class="text-headline-md font-brand">Selectors</h1>
+
+  <div class="expanded:grid-cols-4 grid grid-cols-2 gap-2">
+    @for (image of images; track image.src) {
+      <div class="relative aspect-4/3 overflow-hidden rounded-md">
+        <img
+          class="object-cover"
+          [ngSrc]="image.src"
+          [alt]="image.alt"
+          fill
+          priority
+          sizes="(min-width: 840px) 25vw, 50vw"
+        />
+      </div>
+    }
+  </div>
+
+  <section class="flex flex-col gap-4">
+    <h2 class="text-title-lg font-brand">Personal information</h2>
+
+    <div class="medium:grid-cols-2 grid gap-4">
+      <mat-form-field>
+        <mat-label>First name</mat-label>
+        <input matInput placeholder="Enter first name" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Last name</mat-label>
+        <input matInput placeholder="Enter last name" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Age</mat-label>
+        <input matInput type="number" placeholder="Enter age" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Birth date</mat-label>
+        <input matInput [matDatepicker]="birthDatePicker" />
+        <mat-datepicker-toggle matIconSuffix [for]="birthDatePicker">
+          <hugeicons-icon matDatepickerToggleIcon [icon]="calendarIcon" />
+        </mat-datepicker-toggle>
+        <mat-datepicker #birthDatePicker />
+      </mat-form-field>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-4">
+    <h2 class="text-title-lg font-brand">Order details</h2>
+
+    <div class="medium:grid-cols-2 grid gap-4">
+      <mat-form-field>
+        <mat-label>Product name</mat-label>
+        <input matInput placeholder="Enter product name" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Quantity</mat-label>
+        <input matInput type="number" placeholder="Enter quantity" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Notes</mat-label>
+        <input matInput placeholder="Enter notes" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Delivery date</mat-label>
+        <input matInput [matDatepicker]="deliveryDatePicker" />
+        <mat-datepicker-toggle matIconSuffix [for]="deliveryDatePicker">
+          <hugeicons-icon matDatepickerToggleIcon [icon]="calendarIcon" />
+        </mat-datepicker-toggle>
+        <mat-datepicker #deliveryDatePicker />
+      </mat-form-field>
+    </div>
+  </section>
+
+  <div class="flex flex-wrap gap-2">
+    <button matButton="filled" type="button">Save</button>
+    <button matButton="outlined" type="button">Cancel</button>
+    <button matButton type="button">Reset</button>
+  </div>
+</article>

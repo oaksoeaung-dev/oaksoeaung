@@ -15,6 +15,7 @@ import {
   Mail01Icon,
   PaintBoardIcon,
   SmartPhone01Icon,
+  Target02Icon,
   TextFontIcon,
   UserIcon,
 } from '@hugeicons/core-free-icons';
@@ -75,6 +76,11 @@ export class App {
               label: 'Mouse tracker',
               path: '/component-deep-dive/practices/mouse-tracker',
               icon: Cursor01Icon,
+            },
+            {
+              label: 'Selectors',
+              path: '/component-deep-dive/practices/selectors',
+              icon: Target02Icon,
             },
           ],
         },
