@@ -1,0 +1,28 @@
+<div class="bg-primary-container text-on-primary-container">
+  <button
+    type="button"
+    class="text-title-sm hover:bg-on-primary-container/hover focus-visible:outline-on-primary-container flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 px-4 text-start focus-visible:outline-2 focus-visible:-outline-offset-2"
+    (click)="toggle()"
+  >
+    {{ header() }}
+    <span
+      class="ease-standard flex shrink-0 transition-transform duration-300 motion-reduce:transition-none"
+      [class.rotate-180]="isExpended()"
+    >
+      <hugeicons-icon class="size-4" [icon]="chevronIcon" />
+    </span>
+  </button>
+</div>
+@if (isExpended()) {
+  <div
+    class="grid grid-rows-[1fr] motion-safe:transition-[grid-template-rows,opacity] starting:grid-rows-[0fr] starting:opacity-0"
+    animate.enter="motion-safe:ease-standard-decelerate motion-safe:duration-250"
+    animate.leave="grid-rows-[0fr]! opacity-0 motion-safe:ease-standard-accelerate motion-safe:duration-200"
+  >
+    <div class="min-h-0 overflow-hidden">
+      <div class="text-body-md text-on-surface px-4 py-3">
+        {{ content() }}
+      </div>
+    </div>
+  </div>
+}
