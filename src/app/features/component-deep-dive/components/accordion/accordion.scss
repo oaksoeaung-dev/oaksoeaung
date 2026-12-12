@@ -1,0 +1,15 @@
+@use '@angular/material' as mat;
+
+:host {
+  @include mat.ripple-overrides(
+    (
+      color:
+        color-mix(
+          in srgb,
+          var(--mat-sys-on-primary-container)
+            calc(var(--mat-sys-pressed-state-layer-opacity) * 100%),
+          transparent
+        ),
+    )
+  );
+}
