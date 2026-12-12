@@ -31,13 +31,13 @@ export class ThemeSwitcher {
     { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -12 },
   ];
 
-  private readonly optionsByMode: Record<ThemeMode, ThemeOption> = {
+  readonly #optionsByMode: Record<ThemeMode, ThemeOption> = {
     light: { mode: 'light', label: 'Light', icon: Sun03Icon },
     dark: { mode: 'dark', label: 'Dark', icon: Moon02Icon },
     system: { mode: 'system', label: 'System', icon: ComputerIcon },
   };
 
-  protected readonly options = Object.values(this.optionsByMode);
+  protected readonly options = Object.values(this.#optionsByMode);
 
-  protected readonly current = computed(() => this.optionsByMode[this.store.mode()]);
+  protected readonly current = computed(() => this.#optionsByMode[this.store.mode()]);
 }

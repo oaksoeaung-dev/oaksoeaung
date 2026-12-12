@@ -8,11 +8,11 @@ import { capitalizeWord } from '../utils/capitalize-word.utils';
   }
 })
 export class Capitalize {
-  private readonly renderer = inject(Renderer2);
+  readonly #renderer = inject(Renderer2);
   capitalize(event: FocusEvent){
     const input = event.target as HTMLInputElement;
     const value = input.value;
     const capitalizedValue = capitalizeWord(value);
-    this.renderer.setProperty(input, 'value', capitalizedValue);
+    this.#renderer.setProperty(input, 'value', capitalizedValue);
   }
 }

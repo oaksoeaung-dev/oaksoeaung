@@ -11,7 +11,7 @@ import { ColorSchemeTile } from '../color-scheme-tile/color-scheme-tile';
 export class ColorScheme {
   readonly groups = input.required<ColorGroup[]>();
 
-  private readonly roles = computed(
+  readonly #roles = computed(
     () => new Map(this.groups().flatMap((group) => group.roles.map((role) => [role.id, role]))),
   );
 
@@ -29,7 +29,7 @@ export class ColorScheme {
   protected readonly inverses = ['inverse-surface', 'inverse-on-surface', 'inverse-primary'];
 
   protected role(id: string): ColorRole {
-    const role = this.roles().get(id);
+    const role = this.#roles().get(id);
     if (!role) {
       throw new Error(`Unknown color role: ${id}`);
     }

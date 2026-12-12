@@ -11,11 +11,11 @@ import { MatTooltip } from '@angular/material/tooltip';
 export class ImageTooltip {
   readonly alt = input.required<string>();
 
-  private readonly tooltip = inject(MatTooltip);
+  readonly #tooltip = inject(MatTooltip);
 
   constructor() {
     effect(() => {
-      this.tooltip.message = this.alt();
+      this.#tooltip.message = this.alt();
     });
   }
 }

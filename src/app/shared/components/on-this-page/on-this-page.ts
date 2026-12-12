@@ -19,9 +19,9 @@ const ACTIVE_SECTION_OFFSET = 120;
   },
 })
 export class OnThisPage {
-  private readonly viewportScroller = inject(ViewportScroller);
-  private readonly breakpointObserver = inject(BreakpointObserver);
-  private readonly document = inject(DOCUMENT);
+  readonly #viewportScroller = inject(ViewportScroller);
+  readonly #breakpointObserver = inject(BreakpointObserver);
+  readonly #document = inject(DOCUMENT);
 
   readonly sections = input.required<PageSection[]>();
 
@@ -33,27 +33,27 @@ export class OnThisPage {
   }
 
   protected scrollToSection(id: string): void {
-    this.viewportScroller.scrollToAnchor(id, { behavior: this.scrollBehavior() });
+    this.#viewportScroller.scrollToAnchor(id, { behavior: this.#scrollBehavior() });
   }
 
   protected scrollToTop(): void {
-    this.viewportScroller.scrollToPosition([0, 0], { behavior: this.scrollBehavior() });
+    this.#viewportScroller.scrollToPosition([0, 0], { behavior: this.#scrollBehavior() });
   }
 
   protected updateActiveSection(): void {
     const sections = this.sections();
-    const view = this.document.defaultView;
+    const view = this.#document.defaultView;
     if (!view || !sections.length) {
       return;
     }
-    const root = this.document.documentElement;
+    const root = this.#document.documentElement;
     if (view.scrollY + view.innerHeight >= root.scrollHeight - 2) {
       this.activeSection.set(sections[sections.length - 1].id);
       return;
     }
     let active = sections[0].id;
     for (const section of sections) {
-      const top = this.document.getElementById(section.id)?.getBoundingClientRect().top;
+      const top = this.#document.getElementById(section.id)?.getBoundingClientRect().top;
       if (top !== undefined && top <= ACTIVE_SECTION_OFFSET) {
         active = section.id;
       }
@@ -61,8 +61,8 @@ export class OnThisPage {
     this.activeSection.set(active);
   }
 
-  private scrollBehavior(): ScrollBehavior {
-    return this.breakpointObserver.isMatched('(prefers-reduced-motion: reduce)')
+  #scrollBehavior(): ScrollBehavior {
+    return this.#breakpointObserver.isMatched('(prefers-reduced-motion: reduce)')
       ? 'instant'
       : 'smooth';
   }

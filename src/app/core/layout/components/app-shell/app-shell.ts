@@ -34,7 +34,7 @@ const WIDE_QUERY = '(min-width: 52.5rem)';
   },
 })
 export class AppShell {
-  private readonly breakpointObserver = inject(BreakpointObserver);
+  readonly #breakpointObserver = inject(BreakpointObserver);
 
   readonly groups = input.required<NavGroup[]>();
   readonly footerGroups = input<NavGroup[]>([]);
@@ -42,8 +42,8 @@ export class AppShell {
   protected readonly toggleIcon = SidebarLeftIcon;
 
   protected readonly isWide = toSignal(
-    this.breakpointObserver.observe(WIDE_QUERY).pipe(map((state) => state.matches)),
-    { initialValue: this.breakpointObserver.isMatched(WIDE_QUERY) },
+    this.#breakpointObserver.observe(WIDE_QUERY).pipe(map((state) => state.matches)),
+    { initialValue: this.#breakpointObserver.isMatched(WIDE_QUERY) },
   );
   protected readonly collapsed = signal(false);
   protected readonly mobileOpen = linkedSignal({ source: this.isWide, computation: () => false });

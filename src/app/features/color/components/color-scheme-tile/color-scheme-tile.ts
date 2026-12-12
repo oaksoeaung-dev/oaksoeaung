@@ -11,14 +11,14 @@ import { ColorRole } from '../../models/color.model';
   host: { class: 'block' },
 })
 export class ColorSchemeTile {
-  private readonly viewportScroller = inject(ViewportScroller);
-  private readonly breakpointObserver = inject(BreakpointObserver);
+  readonly #viewportScroller = inject(ViewportScroller);
+  readonly #breakpointObserver = inject(BreakpointObserver);
 
   readonly role = input.required<ColorRole>();
 
   protected scrollToRole(): void {
-    const reducedMotion = this.breakpointObserver.isMatched('(prefers-reduced-motion: reduce)');
-    this.viewportScroller.scrollToAnchor(this.role().id, {
+    const reducedMotion = this.#breakpointObserver.isMatched('(prefers-reduced-motion: reduce)');
+    this.#viewportScroller.scrollToAnchor(this.role().id, {
       behavior: reducedMotion ? 'instant' : 'smooth',
     });
   }

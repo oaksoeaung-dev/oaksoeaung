@@ -5,6 +5,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use strict type checking
 - Prefer type inference when the type is obvious
 - Avoid the `any` type; use `unknown` when type is uncertain
+- Declare private fields and methods with `#` (`readonly #router = inject(Router)`, `#scrollBehavior()`), not the `private` keyword. Signal queries (`viewChild`, `viewChildren`, `contentChild`, `contentChildren`) are the exception: Angular rejects `#` on them (NG1053), so they keep `private`
 
 ## Comments
 
