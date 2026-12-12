@@ -7,6 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { Calendar03Icon } from '@hugeicons/core-free-icons';
 import { Capitalize } from '../../directives/capitalize';
+import { ImageTooltip } from '../../directives/image-tooltip';
 
 @Component({
   imports: [
@@ -17,6 +18,7 @@ import { Capitalize } from '../../directives/capitalize';
     MatDatepickerModule,
     HugeiconsIconComponent,
     Capitalize,
+    ImageTooltip,
   ],
   providers: [provideImgixLoader('https://images.unsplash.com')],
   selector: 'app-selectors-page',

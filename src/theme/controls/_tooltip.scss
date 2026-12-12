@@ -1,0 +1,15 @@
+@use '@angular/material' as mat;
+
+:root {
+  @include mat.tooltip-overrides(
+    (
+      container-color: var(--mat-sys-primary),
+      supporting-text-color: var(--mat-sys-on-primary),
+      supporting-text-font: var(--mat-sys-label-small-font),
+      supporting-text-line-height: var(--mat-sys-label-small-line-height),
+      supporting-text-size: var(--mat-sys-label-small-size),
+      supporting-text-tracking: var(--mat-sys-label-small-tracking),
+      supporting-text-weight: var(--mat-sys-label-small-weight),
+    )
+  );
+}

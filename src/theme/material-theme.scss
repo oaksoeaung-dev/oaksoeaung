@@ -3,6 +3,7 @@
 @use './controls/button';
 @use './controls/form-field';
 @use './controls/datepicker';
+@use './controls/tooltip';
 
 @function shadow-color($light-alpha, $dark-alpha) {
   @return light-dark(
