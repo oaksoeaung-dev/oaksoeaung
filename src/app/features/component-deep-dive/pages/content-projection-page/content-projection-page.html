@@ -2,17 +2,53 @@
   <h1 class="text-headline-md font-brand text-on-surface">Content projection</h1>
 
   <div class="flex max-w-md flex-col gap-2">
-    <app-accordion
-      header="What is content projection?"
-      content="A way to pass markup from a parent component into a child component's template. The child decides where that markup appears, and the parent decides what it is."
-    />
-    <app-accordion
-      header="How does it work?"
-      content="The child marks where the content goes with an ng-content element, and Angular renders the parent's markup there. The projected markup still belongs to the parent, so its bindings and event handlers use the parent's state. Give an ng-content a select attribute to send matching elements to their own slot."
-    />
-    <app-accordion
-      header="When should I use it?"
-      content="Use it for wrapper components such as cards, dialogs, and accordions that do not know their content in advance. It suits components that add structure or styling around content they do not control. When a child only needs plain values such as a title or a count, an input is simpler."
-    />
+    <app-accordion header="What is content projection?">
+      <p>
+        Content projection lets a parent component pass <strong>markup</strong>, not just values,
+        into a child component. The child decides <em>where</em> that markup appears, and the parent
+        decides <em>what</em> it is.
+      </p>
+      <p>
+        This accordion is an example: its header comes from an input, while this text, the list,
+        and the code samples are projected from the page.
+      </p>
+    </app-accordion>
+
+    <app-accordion header="How does it work?">
+      <p>
+        The child marks the spot with an
+        <code class="bg-surface-container-high rounded-xs px-1">&lt;ng-content /&gt;</code> element.
+        Angular then renders the parent's markup there.
+      </p>
+      <pre
+        tabindex="0"
+        class="bg-surface-container-high text-body-sm focus-visible:outline-primary overflow-x-auto rounded-md p-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+      ><code>&lt;app-accordion header="Title"&gt;
+  &lt;p&gt;Any markup goes here.&lt;/p&gt;
+&lt;/app-accordion&gt;</code></pre>
+      <p>
+        The projected markup still belongs to the parent, so its bindings and event handlers use the
+        parent's state.
+      </p>
+    </app-accordion>
+
+    <app-accordion header="When should I use it?">
+      <p>Reach for content projection when a component wraps content it does not control:</p>
+      <ul class="flex list-disc flex-col gap-2 ps-6">
+        <li>Cards, dialogs, and accordions that frame any content</li>
+        <li>Layout shells with a header, a body, and a footer</li>
+        <li>Buttons or chips that take an icon next to their label</li>
+      </ul>
+      <p>
+        When the child only needs plain values, such as a title or a count, an
+        <code class="bg-surface-container-high rounded-xs px-1">input()</code> is simpler. Read more
+        in the
+        <a
+          class="text-primary focus-visible:outline-primary rounded-xs underline focus-visible:outline-2 focus-visible:outline-offset-2"
+          href="https://angular.dev/guide/components/content-projection"
+        >Angular content projection guide</a
+        >.
+      </p>
+    </app-accordion>
   </div>
 </div>

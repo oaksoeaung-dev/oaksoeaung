@@ -21,8 +21,8 @@
     animate.leave="grid-rows-[0fr]! opacity-0 motion-safe:ease-standard-accelerate motion-safe:duration-200"
   >
     <div class="min-h-0 overflow-hidden">
-      <div class="text-body-md text-on-surface px-4 py-3">
-        {{ content() }}
+      <div class="text-body-md text-on-surface flex flex-col gap-3 px-4 py-3">
+        <ng-content />
       </div>
     </div>
   </div>

@@ -23,8 +23,6 @@ export class Accordion {
 
   public readonly header = input();
 
-  public readonly content = input();
-
   toggle() {
     this.#isExpended.update((p) => !p);
   }
