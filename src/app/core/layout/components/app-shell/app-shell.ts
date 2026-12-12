@@ -13,6 +13,7 @@ import { ThemeSwitcher } from '../../../theme/components/theme-switcher/theme-sw
 import { Sidebar } from '../sidebar/sidebar';
 
 const WIDE_QUERY = '(min-width: 52.5rem)';
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 @Component({
   imports: [
@@ -48,12 +49,21 @@ export class AppShell {
   protected readonly collapsed = signal(false);
   protected readonly mobileOpen = linkedSignal({ source: this.isWide, computation: () => false });
   protected readonly rail = computed(() => this.isWide() && this.collapsed());
+  protected readonly railContent = linkedSignal(
+    () => this.rail() && this.#breakpointObserver.isMatched(REDUCED_MOTION_QUERY),
+  );
 
   protected toggleSidebar(): void {
     if (this.isWide()) {
       this.collapsed.update((value) => !value);
     } else {
       this.mobileOpen.update((value) => !value);
+    }
+  }
+
+  protected showRailContent(event: TransitionEvent): void {
+    if (event.target === event.currentTarget && event.propertyName === 'width' && this.rail()) {
+      this.railContent.set(true);
     }
   }
 

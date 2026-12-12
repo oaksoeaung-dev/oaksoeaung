@@ -21,12 +21,14 @@
           @for (group of section.groups; track $index) {
             <div class="flex flex-col p-2">
               @if (rail()) {
-                @if (!$first) {
-                  <mat-divider class="mx-1 mb-2" />
-                }
-                @if (group.label) {
-                  <h2 class="sr-only">{{ group.label }}</h2>
-                }
+                <div class="flex h-8 flex-col justify-center">
+                  @if (!$first) {
+                    <mat-divider class="mx-1" />
+                  }
+                  @if (group.label) {
+                    <h2 class="sr-only">{{ group.label }}</h2>
+                  }
+                </div>
                 @for (item of group.items; track item.label) {
                   @if (item.children) {
                     <button
@@ -67,17 +69,20 @@
                     (activation)="activate(tree, node)"
                   >
                     <div
-                      class="flex w-full overflow-hidden transition-[height,opacity] motion-reduce:transition-none"
-                      [class]="rowClass(node, level)"
-                      (transitionend)="finishCollapse(tree, node, $event)"
-                      (transitioncancel)="finishCollapse(tree, node, $event)"
+                      class="flex h-8 w-full items-start overflow-hidden"
+                      [class]="level ? nestedRowClass : ''"
+                      [animate.enter]="level ? nestedRowEnter : ''"
+                      [animate.leave]="level ? nestedRowLeave : ''"
                     >
                       @for (guide of guides(level); track guide) {
-                        <span class="border-outline-variant ms-3.5 me-2.5 shrink-0 border-s"></span>
+                        <span
+                          class="border-outline-variant ms-3.5 me-2.5 shrink-0 self-stretch border-s"
+                        ></span>
                       }
                       @if (node.children) {
                         <div
-                          class="text-body-md text-on-surface hover:bg-on-surface/hover in-focus-visible:bg-on-surface/focus flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-sm px-2"
+                          matRipple
+                          class="text-body-md text-on-surface hover:bg-on-surface/hover in-focus-visible:bg-on-surface/focus flex h-8 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-sm px-2"
                           [class.font-medium]="isActive(node)"
                           (click)="toggleBranch(tree, node)"
                         >
@@ -87,15 +92,16 @@
                           <span class="min-w-0 flex-1 truncate">{{ node.label }}</span>
                           <span
                             class="text-on-surface-variant ease-standard flex shrink-0 transition-transform duration-300 motion-reduce:transition-none"
-                            [class.rotate-180]="isOpen(tree, node)"
+                            [class.rotate-180]="tree.isExpanded(node)"
                           >
                             <hugeicons-icon class="size-4" [icon]="chevronIcon" />
                           </span>
                         </div>
                       } @else {
                         <a
+                          matRipple
                           tabindex="-1"
-                          class="text-body-md in-focus-visible:bg-on-surface/focus flex min-w-0 flex-1 items-center gap-2 rounded-sm px-2"
+                          class="text-body-md in-focus-visible:bg-on-surface/focus flex h-8 min-w-0 flex-1 items-center gap-2 rounded-sm px-2"
                           [class]="
                             isActive(node)
                               ? 'bg-secondary-container text-on-secondary-container font-medium'

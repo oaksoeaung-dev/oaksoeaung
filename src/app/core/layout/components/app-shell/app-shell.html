@@ -34,12 +34,14 @@
         class="ease-standard fixed inset-y-0 start-0 p-2 transition-[width] duration-300 motion-reduce:transition-none"
         [class.w-16]="rail()"
         [class.w-68]="!rail()"
+        (transitionend)="showRailContent($event)"
+        (transitioncancel)="showRailContent($event)"
       >
         <div class="bg-surface-container h-full overflow-hidden rounded-sm">
           <app-sidebar
             [groups]="groups()"
             [footerGroups]="footerGroups()"
-            [rail]="rail()"
+            [rail]="railContent()"
             (expandRequested)="collapsed.set(false)"
           />
         </div>
