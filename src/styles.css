@@ -1,11 +1,13 @@
 @import 'tailwindcss' source('.');
 
-@import './theme/colors.css';
-@import './theme/states.css';
-@import './theme/typography.css';
-@import './theme/shape.css';
-@import './theme/elevation.css';
-@import './theme/motion.css';
-@import './theme/breakpoints.css';
-@import './theme/scrollbar.css';
-@import './theme/selection.css';
+@import './theme/tokens/colors.css';
+@import './theme/tokens/states.css';
+@import './theme/tokens/typography.css';
+@import './theme/tokens/shape.css';
+@import './theme/tokens/elevation.css';
+@import './theme/tokens/motion.css';
+@import './theme/tokens/breakpoints.css';
+
+@import './theme/base/document.css';
+@import './theme/base/scrollbar.css';
+@import './theme/base/selection.css';

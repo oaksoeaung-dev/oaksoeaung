@@ -1,24 +1,13 @@
 @use '@angular/material' as mat;
-@use './theme-colors' as theme-colors;
-@use './controls/button';
-@use './controls/form-field';
-@use './controls/datepicker';
-@use './controls/tooltip';
-
-@function shadow-color($light-alpha, $dark-alpha) {
-  @return light-dark(
-    color-mix(
-      in oklab,
-      color-mix(in oklab, var(--mat-sys-primary) 40%, var(--mat-sys-shadow)) $light-alpha,
-      transparent
-    ),
-    color-mix(in oklab, var(--mat-sys-shadow) $dark-alpha, transparent)
-  );
-}
+@use './theme-colors';
+@use './elevation';
+@use './components/button';
+@use './components/datepicker';
+@use './components/form-field';
+@use './components/tooltip';
 
 html {
   color-scheme: light dark;
-  height: 100%;
   @include mat.theme(
     (
       color: (
@@ -29,37 +18,5 @@ html {
       density: 0,
     )
   );
-  @include mat.theme-overrides(
-    (
-      level1: (
-        0 1px 2px 0 shadow-color(6%, 48%),
-        0 1px 3px 0 shadow-color(5%, 40%),
-      ),
-      level2: (
-        0 2px 4px -1px shadow-color(6%, 48%),
-        0 4px 10px -2px shadow-color(8%, 48%),
-      ),
-      level3: (
-        0 4px 6px -2px shadow-color(6%, 52%),
-        0 12px 24px -4px shadow-color(10%, 56%),
-      ),
-      level4: (
-        0 6px 10px -4px shadow-color(7%, 56%),
-        0 20px 32px -8px shadow-color(12%, 64%),
-      ),
-      level5: (
-        0 8px 14px -6px shadow-color(8%, 60%),
-        0 28px 48px -12px shadow-color(16%, 72%),
-      ),
-    )
-  );
-}
-
-body {
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  margin: 0;
-  height: 100%;
+  @include elevation.overrides();
 }
