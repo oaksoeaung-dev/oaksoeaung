@@ -1,0 +1,18 @@
+<div class="flex flex-col gap-12">
+  <h1 class="text-headline-md font-brand text-on-surface">Content projection</h1>
+
+  <div class="flex max-w-md flex-col gap-2">
+    <app-accordion
+      header="What is content projection?"
+      content="A way to pass markup from a parent component into a child component's template. The child decides where that markup appears, and the parent decides what it is."
+    />
+    <app-accordion
+      header="How does it work?"
+      content="The child marks where the content goes with an ng-content element, and Angular renders the parent's markup there. The projected markup still belongs to the parent, so its bindings and event handlers use the parent's state. Give an ng-content a select attribute to send matching elements to their own slot."
+    />
+    <app-accordion
+      header="When should I use it?"
+      content="Use it for wrapper components such as cards, dialogs, and accordions that do not know their content in advance. It suits components that add structure or styling around content they do not control. When a child only needs plain values such as a title or a count, an input is simpler."
+    />
+  </div>
+</div>

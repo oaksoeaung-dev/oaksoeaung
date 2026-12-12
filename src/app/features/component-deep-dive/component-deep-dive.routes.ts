@@ -8,6 +8,14 @@ export const componentDeepDiveRoutes: Routes = [
       import('./pages/directives-page/directives-page').then((m) => m.DirectivesPage),
   },
   {
+    path: 'content-projection',
+    title: 'Content projection',
+    loadComponent: () =>
+      import('./pages/content-projection-page/content-projection-page').then(
+        (m) => m.ContentProjectionPage,
+      ),
+  },
+  {
     path: 'practices/mouse-tracker',
     title: 'Mouse tracker',
     loadComponent: () =>

@@ -11,6 +11,7 @@ import {
   GithubIcon,
   Globe02Icon,
   Home01Icon,
+  Layers01Icon,
   MagicWand01Icon,
   Mail01Icon,
   PaintBoardIcon,
@@ -68,6 +69,11 @@ export class App {
       label: 'Component deep dive',
       items: [
         { label: 'Directives', path: '/component-deep-dive/directives', icon: MagicWand01Icon },
+        {
+          label: 'Content projection',
+          path: '/component-deep-dive/content-projection',
+          icon: Layers01Icon,
+        },
         {
           label: 'Practices',
           icon: Dumbbell01Icon,
