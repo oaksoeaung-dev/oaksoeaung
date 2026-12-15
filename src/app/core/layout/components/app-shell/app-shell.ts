@@ -9,6 +9,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { map } from 'rxjs';
 import { NavGroup } from '../../models/layout.model';
+import { ThemeCustomizer } from '../../../theme/components/theme-customizer/theme-customizer';
 import { ThemeSwitcher } from '../../../theme/components/theme-switcher/theme-switcher';
 import { Sidebar } from '../sidebar/sidebar';
 
@@ -23,6 +24,7 @@ const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
     MatTooltipModule,
     NgTemplateOutlet,
     Sidebar,
+    ThemeCustomizer,
     ThemeSwitcher,
   ],
   selector: 'app-shell',

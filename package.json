@@ -21,10 +21,12 @@
     "@angular/router": "^22.3.3",
     "@hugeicons/angular": "^1.0.14",
     "@hugeicons/core-free-icons": "^4.5.0",
+    "@material/material-color-utilities": "^0.4.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
+    "@angular-devkit/schematics": "^22.3.1",
     "@angular/build": "^22.3.1",
     "@angular/cli": "^22.3.1",
     "@angular/compiler-cli": "^22.3.3",
