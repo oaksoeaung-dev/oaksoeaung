@@ -16,6 +16,12 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - A commit message is a single subject line. Do NOT add a description or body.
 - Do NOT mention Claude or any AI agent in a commit message. No `Co-Authored-By` line and no "Generated with" line.
 
+## Browser
+
+- Do NOT open the app or any page in a browser without asking first and getting a yes. This covers Claude in Chrome, headless Chrome or Edge, DevTools scripts, and any other browser automation.
+- Ask each time. A yes for one check does not cover the next.
+- Without a yes, check changes with the build, the type checker, and the dev server logs instead.
+
 ## Angular Best Practices
 
 - Always use standalone components over NgModules
