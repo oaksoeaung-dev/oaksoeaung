@@ -30,10 +30,9 @@
           <dt>{{ shortcut.action }}</dt>
           <dd class="flex gap-1">
             @for (key of shortcut.keys; track key) {
-              <kbd
-                class="bg-surface-container-high border-outline-variant text-label-md rounded-xs border px-1.5"
-                >{{ key }}</kbd
-              >
+              <kbd class="bg-surface-container-high border-outline-variant text-label-md rounded-xs border px-1.5">{{
+                key
+              }}</kbd>
             }
           </dd>
         </div>

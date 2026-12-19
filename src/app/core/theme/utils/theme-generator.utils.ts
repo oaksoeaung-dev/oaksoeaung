@@ -33,7 +33,5 @@ export function generateThemeVariables(colors: ThemeColors): ThemeVariables {
 
   const css = getAllSysVariablesCSS(lightScheme, darkScheme);
 
-  return Object.fromEntries(
-    Array.from(css.matchAll(COLOR_VARIABLE_PATTERN), ([, name, value]) => [name, value]),
-  );
+  return Object.fromEntries(Array.from(css.matchAll(COLOR_VARIABLE_PATTERN), ([, name, value]) => [name, value]));
 }

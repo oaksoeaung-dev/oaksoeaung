@@ -47,8 +47,7 @@ export class TypographyPage {
   protected readonly roles: TypeRole[] = [
     {
       name: 'Display',
-      description:
-        'Short, important text or numerals. The largest text on screen, best on large screens.',
+      description: 'Short, important text or numerals. The largest text on screen, best on large screens.',
       styles: [
         {
           name: 'Display large',
@@ -167,8 +166,7 @@ export class TypographyPage {
     },
     {
       name: 'Body',
-      description:
-        'Longer passages of text. Body medium is the default and is already set on the page.',
+      description: 'Longer passages of text. Body medium is the default and is already set on the page.',
       styles: [
         {
           name: 'Body large',
@@ -207,8 +205,7 @@ export class TypographyPage {
     },
     {
       name: 'Label',
-      description:
-        'Text inside components and very small text such as captions. Buttons use label large.',
+      description: 'Text inside components and very small text such as captions. Buttons use label large.',
       styles: [
         {
           name: 'Label large',

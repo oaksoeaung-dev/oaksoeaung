@@ -27,13 +27,11 @@ export class ContentProjectionPage {
 
   protected readonly plusIcon = PlusSignIcon;
 
-  protected readonly usageExample = [
-    '<app-accordion #accordion>',
-    '  <span accordion-header>Title</span>',
-    '  <div accordion-toggler>',
-    '    <button (click)="accordion.toggle()">Toggle</button>',
-    '  </div>',
-    '  <p>Any markup goes here.</p>',
-    '</app-accordion>',
-  ].join('\n');
+  protected readonly usageExample = `<app-accordion #accordion>
+  <span accordion-header>Title</span>
+  <div accordion-toggler>
+    <button (click)="accordion.toggle()">Toggle</button>
+  </div>
+  <p>Any markup goes here.</p>
+</app-accordion>`;
 }

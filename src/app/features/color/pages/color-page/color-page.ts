@@ -30,16 +30,14 @@ export class ColorPage {
           id: 'on-primary',
           name: 'On Primary',
           tileClass: 'bg-on-primary text-primary',
-          where:
-            'The label and icon of a filled button, and any text or icon placed on a primary fill.',
+          where: 'The label and icon of a filled button, and any text or icon placed on a primary fill.',
           when: 'Only for text and icons on a primary fill. It is not a fill on its own.',
         },
         {
           id: 'primary-container',
           name: 'Primary Container',
           tileClass: 'bg-primary-container text-on-primary-container',
-          where:
-            'Floating action buttons, selected chips, and other key components that need a standout fill.',
+          where: 'Floating action buttons, selected chips, and other key components that need a standout fill.',
           when: 'When a key component needs a fill that stands out from the surface but is softer than primary.',
         },
         {
@@ -54,8 +52,7 @@ export class ColorPage {
     {
       id: 'secondary-roles',
       name: 'Secondary',
-      summary:
-        'A quieter accent. Secondary roles serve components that matter but should not compete with primary.',
+      summary: 'A quieter accent. Secondary roles serve components that matter but should not compete with primary.',
       roles: [
         {
           id: 'secondary',
@@ -83,8 +80,7 @@ export class ColorPage {
           id: 'on-secondary-container',
           name: 'On Secondary Container',
           tileClass: 'bg-on-secondary-container text-secondary-container',
-          where:
-            'The label and icon of a tonal button, a selected chip, or an active navigation item.',
+          where: 'The label and icon of a tonal button, a selected chip, or an active navigation item.',
           when: 'Only for text and icons on a secondary container fill.',
         },
       ],
@@ -92,15 +88,13 @@ export class ColorPage {
     {
       id: 'tertiary-roles',
       name: 'Tertiary',
-      summary:
-        'A contrasting accent that balances primary and secondary, or draws attention to one element.',
+      summary: 'A contrasting accent that balances primary and secondary, or draws attention to one element.',
       roles: [
         {
           id: 'tertiary',
           name: 'Tertiary',
           tileClass: 'bg-tertiary text-on-tertiary',
-          where:
-            'Small accents such as badges, highlights in illustrations, and contrasting text and icons.',
+          where: 'Small accents such as badges, highlights in illustrations, and contrasting text and icons.',
           when: 'For an accent that needs special emphasis without the urgency of error.',
         },
         {
@@ -114,8 +108,7 @@ export class ColorPage {
           id: 'tertiary-container',
           name: 'Tertiary Container',
           tileClass: 'bg-tertiary-container text-on-tertiary-container',
-          where:
-            'A contrasting container for one element, such as an input field or a highlighted card.',
+          where: 'A contrasting container for one element, such as an input field or a highlighted card.',
           when: 'When one element should stand apart from the primary and secondary colors around it.',
         },
         {
@@ -130,15 +123,13 @@ export class ColorPage {
     {
       id: 'error-roles',
       name: 'Error',
-      summary:
-        'Roles that signal a problem. They stay the same color whatever the product colors are.',
+      summary: 'Roles that signal a problem. They stay the same color whatever the product colors are.',
       roles: [
         {
           id: 'error',
           name: 'Error',
           tileClass: 'bg-error text-on-error',
-          where:
-            'Error text under a field, the outline and icon of a field in an error state, and error badges.',
+          where: 'Error text under a field, the outline and icon of a field in an error state, and error badges.',
           when: 'Only to show that something is wrong and needs attention.',
         },
         {
@@ -174,8 +165,7 @@ export class ColorPage {
           id: 'primary-fixed',
           name: 'Primary Fixed',
           tileClass: 'bg-primary-fixed text-on-primary-fixed',
-          where:
-            'Fills that must look the same in both themes, such as a brand banner or a fixed illustration area.',
+          where: 'Fills that must look the same in both themes, such as a brand banner or a fixed illustration area.',
           when: 'When a component must keep one color across the light and dark themes.',
         },
         {
@@ -281,24 +271,21 @@ export class ColorPage {
           id: 'surface-bright',
           name: 'Surface Bright',
           tileClass: 'bg-surface-bright text-on-surface',
-          where:
-            'Large background areas that should read as the brightest surface, in both themes.',
+          where: 'Large background areas that should read as the brightest surface, in both themes.',
           when: 'An add-on role. Use it when a background must stay bright in the dark theme too.',
         },
         {
           id: 'surface-container-lowest',
           name: 'Surface Container Lowest',
           tileClass: 'bg-surface-container-lowest text-on-surface',
-          where:
-            'The lowest-emphasis container, such as a content area set into a busier background.',
+          where: 'The lowest-emphasis container, such as a content area set into a busier background.',
           when: 'When a container should sit below the surface in emphasis.',
         },
         {
           id: 'surface-container-low',
           name: 'Surface Container Low',
           tileClass: 'bg-surface-container-low text-on-surface',
-          where:
-            'Elevated cards, modal bottom sheets, the navigation drawer, and this app’s top bar.',
+          where: 'Elevated cards, modal bottom sheets, the navigation drawer, and this app’s top bar.',
           when: 'For a container one step above the surface.',
         },
         {
@@ -347,8 +334,7 @@ export class ColorPage {
           id: 'outline',
           name: 'Outline',
           tileClass: 'bg-outline text-scrim',
-          where:
-            'The border of outlined text fields, outlined buttons, and other interactive boundaries.',
+          where: 'The border of outlined text fields, outlined buttons, and other interactive boundaries.',
           when: 'For an important boundary that must meet 3:1 contrast, so people can find the component.',
         },
         {
@@ -397,16 +383,14 @@ export class ColorPage {
           id: 'scrim',
           name: 'Scrim',
           tileClass: 'bg-scrim text-primary-fixed',
-          where:
-            'The dimmed layer behind modal dialogs, modal sheets, and the modal navigation drawer.',
+          where: 'The dimmed layer behind modal dialogs, modal sheets, and the modal navigation drawer.',
           when: 'Behind a modal element, at 32% opacity (bg-scrim/32), to focus attention on it.',
         },
         {
           id: 'shadow',
           name: 'Shadow',
           tileClass: 'bg-shadow text-primary-fixed',
-          where:
-            'The shadows of elevated components, applied through the shadow-1 to shadow-5 levels.',
+          where: 'The shadows of elevated components, applied through the shadow-1 to shadow-5 levels.',
           when: 'Through the elevation classes, never as a fill.',
         },
       ],

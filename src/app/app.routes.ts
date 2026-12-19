@@ -4,8 +4,7 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   {
     path: 'typography',
-    loadChildren: () =>
-      import('./features/typography/typography.routes').then((m) => m.typographyRoutes),
+    loadChildren: () => import('./features/typography/typography.routes').then((m) => m.typographyRoutes),
   },
   {
     path: 'color',
@@ -14,13 +13,10 @@ export const routes: Routes = [
   {
     path: 'component-deep-dive',
     loadChildren: () =>
-      import('./features/component-deep-dive/component-deep-dive.routes').then(
-        (m) => m.componentDeepDiveRoutes,
-      ),
+      import('./features/component-deep-dive/component-deep-dive.routes').then((m) => m.componentDeepDiveRoutes),
   },
   {
     path: '**',
-    loadChildren: () =>
-      import('./core/coming-soon/coming-soon.routes').then((m) => m.comingSoonRoutes),
+    loadChildren: () => import('./core/coming-soon/coming-soon.routes').then((m) => m.comingSoonRoutes),
   },
 ];

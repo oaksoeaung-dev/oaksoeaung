@@ -62,8 +62,6 @@ export class OnThisPage {
   }
 
   #scrollBehavior(): ScrollBehavior {
-    return this.#breakpointObserver.isMatched('(prefers-reduced-motion: reduce)')
-      ? 'instant'
-      : 'smooth';
+    return this.#breakpointObserver.isMatched('(prefers-reduced-motion: reduce)') ? 'instant' : 'smooth';
   }
 }

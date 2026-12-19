@@ -21,15 +21,11 @@
       </div>
 
       <p>
-        Content projection lets a parent component pass <strong>markup</strong>, not just values,
-        into a child component. The child decides <em>where</em> that markup appears, and the parent
-        decides <em>what</em> it is.
+        Content projection lets a parent component pass <strong>markup</strong>, not just values, into a child
+        component. The child decides <em>where</em> that markup appears, and the parent decides <em>what</em> it is.
       </p>
 
-      <p>
-        This accordion is an example: its header, its toggle button, and its body are all projected
-        from the page.
-      </p>
+      <p>This accordion is an example: its header, its toggle button, and its body are all projected from the page.</p>
     </app-accordion>
 
     <app-accordion #howAccordion>
@@ -52,11 +48,11 @@
 
       <p>
         The child marks the spot with an
-        <code class="bg-surface-container-high rounded-xs px-1">&lt;ng-content /&gt;</code> element.
-        Angular then renders the parent's markup there. A
+        <code class="bg-surface-container-high rounded-xs px-1">&lt;ng-content /&gt;</code> element. Angular then
+        renders the parent's markup there. A
         <code class="bg-surface-container-high rounded-xs px-1">select</code> attribute, such as
-        <code class="bg-surface-container-high rounded-xs px-1">select="[accordion-header]"</code>,
-        limits a spot to the markup that matches it.
+        <code class="bg-surface-container-high rounded-xs px-1">select="[accordion-header]"</code>, limits a spot to the
+        markup that matches it.
       </p>
 
       <pre
@@ -65,8 +61,7 @@
       ><code>{{ usageExample }}</code></pre>
 
       <p>
-        The projected markup still belongs to the parent, so its bindings and event handlers use the
-        parent's state.
+        The projected markup still belongs to the parent, so its bindings and event handlers use the parent's state.
       </p>
     </app-accordion>
 
@@ -86,8 +81,7 @@
 
       <p>
         When the child only needs plain values, such as a title or a count, an
-        <code class="bg-surface-container-high rounded-xs px-1">input()</code> is simpler. Read more
-        in the
+        <code class="bg-surface-container-high rounded-xs px-1">input()</code> is simpler. Read more in the
         <a
           class="text-primary focus-visible:outline-primary rounded-xs underline focus-visible:outline-2 focus-visible:outline-offset-2"
           href="https://angular.dev/guide/components/content-projection"

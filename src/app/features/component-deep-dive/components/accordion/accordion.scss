@@ -7,11 +7,9 @@ header {
       icon-size: 16px,
       icon-color: var(--mat-sys-on-primary-container),
       state-layer-color: var(--mat-sys-on-primary-container),
-      ripple-color:
-        color-mix(
+      ripple-color: color-mix(
           in srgb,
-          var(--mat-sys-on-primary-container)
-            calc(var(--mat-sys-pressed-state-layer-opacity) * 100%),
+          var(--mat-sys-on-primary-container) calc(var(--mat-sys-pressed-state-layer-opacity) * 100%),
           transparent
         ),
     )

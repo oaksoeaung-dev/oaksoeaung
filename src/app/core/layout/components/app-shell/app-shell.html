@@ -1,8 +1,6 @@
 <ng-template #page>
   <div class="z-10 pe-2 pt-2" [class]="isWide() ? 'sticky top-0' : 'fixed inset-x-0 top-0 ps-2'">
-    <header
-      class="bg-surface-container-low flex h-12 items-center justify-between gap-2 rounded-sm px-2"
-    >
+    <header class="bg-surface-container-low flex h-12 items-center justify-between gap-2 rounded-sm px-2">
       <div class="flex items-center gap-2">
         <button mat-icon-button matTooltip="Toggle sidebar (Ctrl+B)" (click)="toggleSidebar()">
           <hugeicons-icon [icon]="toggleIcon" />
@@ -63,11 +61,7 @@
       [opened]="mobileOpen()"
       (closedStart)="mobileOpen.set(false)"
     >
-      <app-sidebar
-        [groups]="groups()"
-        [footerGroups]="footerGroups()"
-        (itemSelected)="mobileOpen.set(false)"
-      />
+      <app-sidebar [groups]="groups()" [footerGroups]="footerGroups()" (itemSelected)="mobileOpen.set(false)" />
     </mat-sidenav>
     <mat-sidenav-content>
       <ng-container [ngTemplateOutlet]="page" />

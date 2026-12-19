@@ -4,7 +4,6 @@ export const typographyRoutes: Routes = [
   {
     path: '',
     title: 'Typography',
-    loadComponent: () =>
-      import('./pages/typography-page/typography-page').then((m) => m.TypographyPage),
+    loadComponent: () => import('./pages/typography-page/typography-page').then((m) => m.TypographyPage),
   },
 ];

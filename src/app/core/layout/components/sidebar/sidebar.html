@@ -4,9 +4,7 @@
   [class.w-64]="!rail()"
 >
   <div class="flex h-12 shrink-0 items-center gap-2 px-2">
-    <span
-      class="bg-primary text-on-primary flex size-8 shrink-0 items-center justify-center rounded-sm"
-    >
+    <span class="bg-primary text-on-primary flex size-8 shrink-0 items-center justify-center rounded-sm">
       <hugeicons-icon class="size-4" [icon]="brandIcon" />
     </span>
     @if (!rail()) {
@@ -56,9 +54,7 @@
                 }
               } @else {
                 @if (group.label) {
-                  <h2
-                    class="text-label-md text-on-surface-variant flex h-8 items-center truncate px-2"
-                  >
+                  <h2 class="text-label-md text-on-surface-variant flex h-8 items-center truncate px-2">
                     {{ group.label }}
                   </h2>
                 }
@@ -75,9 +71,7 @@
                       [animate.leave]="level ? nestedRowLeave : ''"
                     >
                       @for (guide of guides(level); track guide) {
-                        <span
-                          class="border-outline-variant ms-3.5 me-2.5 shrink-0 self-stretch border-s"
-                        ></span>
+                        <span class="border-outline-variant ms-3.5 me-2.5 shrink-0 self-stretch border-s"></span>
                       }
                       @if (node.children) {
                         <div
@@ -110,10 +104,7 @@
                           [routerLink]="node.path"
                           (click)="itemSelected.emit()"
                         >
-                          <span
-                            class="flex shrink-0"
-                            [class.text-on-surface-variant]="!isActive(node)"
-                          >
+                          <span class="flex shrink-0" [class.text-on-surface-variant]="!isActive(node)">
                             <hugeicons-icon class="size-4" [icon]="node.icon" />
                           </span>
                           <span class="min-w-0 flex-1 truncate">{{ node.label }}</span>

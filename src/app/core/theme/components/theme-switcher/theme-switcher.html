@@ -1,9 +1,4 @@
-<button
-  mat-icon-button
-  matTooltip="Theme"
-  [cdkMenuTriggerFor]="themeMenu"
-  [cdkMenuPosition]="menuPositions"
->
+<button mat-icon-button matTooltip="Theme" [cdkMenuTriggerFor]="themeMenu" [cdkMenuPosition]="menuPositions">
   <hugeicons-icon [icon]="current().icon" />
   <span class="sr-only">Theme: {{ current().label }}</span>
 </button>

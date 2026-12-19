@@ -5,10 +5,10 @@
   @if (hasCustomToggle()) {
     <ng-content select="[accordion-toggler]" />
   } @else {
-    <button mat-icon-button type="button" class="shrink-0" (click)="toggle()">
+    <button (click)="toggle()" class="shrink-0" mat-icon-button type="button">
       <span
-        class="ease-standard flex transition-transform duration-300 motion-reduce:transition-none"
         [class.rotate-180]="isExpended()"
+        class="ease-standard flex transition-transform duration-300 motion-reduce:transition-none"
       >
         <hugeicons-icon [icon]="chevronIcon" />
       </span>
@@ -18,14 +18,12 @@
 </header>
 @if (isExpended()) {
   <div
-    class="grid grid-rows-[1fr] motion-safe:transition-[grid-template-rows,opacity] starting:grid-rows-[0fr] starting:opacity-0"
     animate.enter="motion-safe:ease-standard-decelerate motion-safe:duration-250"
     animate.leave="grid-rows-[0fr]! opacity-0 motion-safe:ease-standard-accelerate motion-safe:duration-200"
+    class="grid grid-rows-[1fr] motion-safe:transition-[grid-template-rows,opacity] starting:grid-rows-[0fr] starting:opacity-0"
   >
     <div class="min-h-0 overflow-hidden">
-      <div class="text-body-md text-on-surface flex flex-col gap-3 px-4 py-3">
-        <ng-content />
-      </div>
+      <div class="text-body-md text-on-surface flex flex-col gap-3 px-4 py-3"><ng-content /></div>
     </div>
   </div>
 }

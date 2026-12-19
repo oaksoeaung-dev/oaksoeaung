@@ -4,27 +4,22 @@ export const componentDeepDiveRoutes: Routes = [
   {
     path: 'directives',
     title: 'Directives',
-    loadComponent: () =>
-      import('./pages/directives-page/directives-page').then((m) => m.DirectivesPage),
+    loadComponent: () => import('./pages/directives-page/directives-page').then((m) => m.DirectivesPage),
   },
   {
     path: 'content-projection',
     title: 'Content projection',
     loadComponent: () =>
-      import('./pages/content-projection-page/content-projection-page').then(
-        (m) => m.ContentProjectionPage,
-      ),
+      import('./pages/content-projection-page/content-projection-page').then((m) => m.ContentProjectionPage),
   },
   {
     path: 'practices/mouse-tracker',
     title: 'Mouse tracker',
-    loadComponent: () =>
-      import('./pages/mouse-tracker-page/mouse-tracker-page').then((m) => m.MouseTrackerPage),
+    loadComponent: () => import('./pages/mouse-tracker-page/mouse-tracker-page').then((m) => m.MouseTrackerPage),
   },
   {
     path: 'practices/selectors',
     title: 'Selectors',
-    loadComponent: () =>
-      import('./pages/selectors-page/selectors-page').then((m) => m.SelectorsPage),
+    loadComponent: () => import('./pages/selectors-page/selectors-page').then((m) => m.SelectorsPage),
   },
 ];

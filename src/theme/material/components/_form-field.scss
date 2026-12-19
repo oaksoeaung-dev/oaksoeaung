@@ -1,7 +1,15 @@
 @use '@angular/material' as mat;
 
 :root {
-  @include mat.form-field-density(mat.define-theme((density: (scale: -5))));
+  @include mat.form-field-density(
+    mat.define-theme(
+      (
+        density: (
+          scale: -5,
+        ),
+      )
+    )
+  );
   @include mat.form-field-overrides(
     (
       container-text-font: var(--mat-sys-body-small-font),
@@ -9,8 +17,7 @@
       container-text-size: var(--mat-sys-body-small-size),
       container-text-tracking: var(--mat-sys-body-small-tracking),
       container-text-weight: var(--mat-sys-body-small-weight),
-      container-vertical-padding:
-        calc(
+      container-vertical-padding: calc(
           (var(--mat-form-field-container-height) - var(--mat-sys-body-small-line-height)) / 2
         ),
       outlined-outline-color: var(--mat-sys-outline-variant),

@@ -16,8 +16,7 @@ export class ThemeCustomizer {
   protected readonly icon = PaintBoardIcon;
 
   protected async openDialog(): Promise<void> {
-    const { ThemeCustomizerDialog } =
-      await import('../theme-customizer-dialog/theme-customizer-dialog');
+    const { ThemeCustomizerDialog } = await import('../theme-customizer-dialog/theme-customizer-dialog');
     this.#dialog.open(ThemeCustomizerDialog);
   }
 }

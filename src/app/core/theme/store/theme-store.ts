@@ -12,9 +12,7 @@ export class ThemeStore {
   readonly mode = this.#modeState.asReadonly();
 
   readonly #colorSchemeState = signal<ThemeColorScheme | null>(null);
-  readonly colors = computed<ThemeColors>(
-    () => this.#colorSchemeState()?.colors ?? DEFAULT_THEME_COLORS,
-  );
+  readonly colors = computed<ThemeColors>(() => this.#colorSchemeState()?.colors ?? DEFAULT_THEME_COLORS);
 
   constructor() {
     effect(() => {
@@ -30,9 +28,7 @@ export class ThemeStore {
   }
 
   setColorScheme(scheme: ThemeColorScheme): void {
-    this.#colorSchemeState.set(
-      isSameThemeColors(scheme.colors, DEFAULT_THEME_COLORS) ? null : scheme,
-    );
+    this.#colorSchemeState.set(isSameThemeColors(scheme.colors, DEFAULT_THEME_COLORS) ? null : scheme);
   }
 
   #applyColorScheme(scheme: ThemeColorScheme | null): void {
@@ -40,8 +36,6 @@ export class ThemeStore {
     Array.from(style)
       .filter((name) => name.startsWith(COLOR_VARIABLE_PREFIX))
       .forEach((name) => style.removeProperty(name));
-    Object.entries(scheme?.variables ?? {}).forEach(([name, value]) =>
-      style.setProperty(name, value),
-    );
+    Object.entries(scheme?.variables ?? {}).forEach(([name, value]) => style.setProperty(name, value));
   }
 }

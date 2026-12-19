@@ -4,12 +4,12 @@ import { capitalizeWord } from '../utils/capitalize-word.utils';
 @Directive({
   selector: 'input[type="text"][capitalize]',
   host: {
-    '(blur)': 'capitalize($event)'
-  }
+    '(blur)': 'capitalize($event)',
+  },
 })
 export class Capitalize {
   readonly #renderer = inject(Renderer2);
-  capitalize(event: FocusEvent){
+  capitalize(event: FocusEvent) {
     const input = event.target as HTMLInputElement;
     const value = input.value;
     const capitalizedValue = capitalizeWord(value);
