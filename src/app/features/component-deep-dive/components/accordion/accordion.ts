@@ -11,7 +11,7 @@ import { Component, computed, signal } from '@angular/core';
 export class Accordion {
   readonly #isExpended = signal<boolean>(false);
 
-  protected readonly isExpended = this.#isExpended.asReadonly();
+  readonly isExpended = this.#isExpended.asReadonly();
 
   protected readonly isCollapsed = computed(() => !this.#isExpended());
 

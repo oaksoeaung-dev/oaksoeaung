@@ -2,13 +2,18 @@
   <h1 class="text-headline-md font-brand text-on-surface">Content projection</h1>
 
   <div class="flex max-w-md flex-col gap-2">
-    <app-accordion>
+    <app-accordion #whatAccordion>
       <span accordion-header class="flex items-center gap-2">
         <hugeicons-icon class="size-4 shrink-0" [icon]="whatIcon" />
         What is content projection?
       </span>
       <button accordion-toggler mat-icon-button type="button" class="shrink-0">
-        <hugeicons-icon [icon]="chevronIcon" />
+        <span
+          class="ease-standard flex transition-transform duration-300 motion-reduce:transition-none"
+          [class.rotate-180]="whatAccordion.isExpended()"
+        >
+          <hugeicons-icon [icon]="chevronIcon" />
+        </span>
         <span class="sr-only">Toggle: What is content projection?</span>
       </button>
       <p>
@@ -22,13 +27,18 @@
       </p>
     </app-accordion>
 
-    <app-accordion>
+    <app-accordion #howAccordion>
       <span accordion-header class="flex items-center gap-2">
         <hugeicons-icon class="size-4 shrink-0" [icon]="howIcon" />
         How does it work?
       </span>
       <button accordion-toggler mat-icon-button type="button" class="shrink-0">
-        <hugeicons-icon [icon]="plusIcon" />
+        <span
+          class="ease-standard flex transition-transform duration-300 motion-reduce:transition-none"
+          [class.rotate-45]="howAccordion.isExpended()"
+        >
+          <hugeicons-icon [icon]="plusIcon" />
+        </span>
         <span class="sr-only">Toggle: How does it work?</span>
       </button>
       <p>
@@ -53,13 +63,18 @@
       </p>
     </app-accordion>
 
-    <app-accordion>
+    <app-accordion #whenAccordion>
       <span accordion-header class="flex items-center gap-2">
         <hugeicons-icon class="size-4 shrink-0" [icon]="whenIcon" />
         When should I use it?
       </span>
       <button accordion-toggler mat-icon-button type="button" class="shrink-0">
-        <hugeicons-icon [icon]="circleArrowIcon" />
+        <span
+          class="ease-standard flex transition-transform duration-300 motion-reduce:transition-none"
+          [class.rotate-180]="whenAccordion.isExpended()"
+        >
+          <hugeicons-icon [icon]="circleArrowIcon" />
+        </span>
         <span class="sr-only">Toggle: When should I use it?</span>
       </button>
       <p>Reach for content projection when a component wraps content it does not control:</p>
