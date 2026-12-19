@@ -7,20 +7,25 @@
         <hugeicons-icon class="size-4 shrink-0" [icon]="whatIcon" />
         What is content projection?
       </span>
-      <button accordion-toggler mat-icon-button type="button" class="shrink-0">
-        <span
-          class="ease-standard flex transition-transform duration-300 motion-reduce:transition-none"
-          [class.rotate-180]="whatAccordion.isExpended()"
-        >
-          <hugeicons-icon [icon]="chevronIcon" />
-        </span>
-        <span class="sr-only">Toggle: What is content projection?</span>
-      </button>
+
+      <div accordion-toggler>
+        <button mat-icon-button type="button" (click)="whatAccordion.toggle()">
+          <span
+            class="ease-standard flex transition-transform duration-300 motion-reduce:transition-none"
+            [class.rotate-180]="whatAccordion.isExpended()"
+          >
+            <hugeicons-icon [icon]="doubleChevronIcon" />
+          </span>
+          <span class="sr-only">Toggle: What is content projection?</span>
+        </button>
+      </div>
+
       <p>
         Content projection lets a parent component pass <strong>markup</strong>, not just values,
         into a child component. The child decides <em>where</em> that markup appears, and the parent
         decides <em>what</em> it is.
       </p>
+
       <p>
         This accordion is an example: its header, its toggle button, and its body are all projected
         from the page.
@@ -32,15 +37,19 @@
         <hugeicons-icon class="size-4 shrink-0" [icon]="howIcon" />
         How does it work?
       </span>
-      <button accordion-toggler mat-icon-button type="button" class="shrink-0">
-        <span
-          class="ease-standard flex transition-transform duration-300 motion-reduce:transition-none"
-          [class.rotate-45]="howAccordion.isExpended()"
-        >
-          <hugeicons-icon [icon]="plusIcon" />
-        </span>
-        <span class="sr-only">Toggle: How does it work?</span>
-      </button>
+
+      <div accordion-toggler>
+        <button mat-icon-button type="button" (click)="howAccordion.toggle()">
+          <span
+            class="ease-standard flex transition-transform duration-300 motion-reduce:transition-none"
+            [class.rotate-45]="howAccordion.isExpended()"
+          >
+            <hugeicons-icon [icon]="plusIcon" />
+          </span>
+          <span class="sr-only">Toggle: How does it work?</span>
+        </button>
+      </div>
+
       <p>
         The child marks the spot with an
         <code class="bg-surface-container-high rounded-xs px-1">&lt;ng-content /&gt;</code> element.
@@ -49,40 +58,32 @@
         <code class="bg-surface-container-high rounded-xs px-1">select="[accordion-header]"</code>,
         limits a spot to the markup that matches it.
       </p>
+
       <pre
         tabindex="0"
         class="bg-surface-container-high text-body-sm focus-visible:outline-primary overflow-x-auto rounded-md p-4 focus-visible:outline-2 focus-visible:outline-offset-2"
-      ><code>&lt;app-accordion&gt;
-  &lt;span accordion-header&gt;Title&lt;/span&gt;
-  &lt;button accordion-toggler&gt;Toggle&lt;/button&gt;
-  &lt;p&gt;Any markup goes here.&lt;/p&gt;
-&lt;/app-accordion&gt;</code></pre>
+      ><code>{{ usageExample }}</code></pre>
+
       <p>
         The projected markup still belongs to the parent, so its bindings and event handlers use the
         parent's state.
       </p>
     </app-accordion>
 
-    <app-accordion #whenAccordion>
+    <app-accordion>
       <span accordion-header class="flex items-center gap-2">
         <hugeicons-icon class="size-4 shrink-0" [icon]="whenIcon" />
         When should I use it?
       </span>
-      <button accordion-toggler mat-icon-button type="button" class="shrink-0">
-        <span
-          class="ease-standard flex transition-transform duration-300 motion-reduce:transition-none"
-          [class.rotate-180]="whenAccordion.isExpended()"
-        >
-          <hugeicons-icon [icon]="circleArrowIcon" />
-        </span>
-        <span class="sr-only">Toggle: When should I use it?</span>
-      </button>
+
       <p>Reach for content projection when a component wraps content it does not control:</p>
+
       <ul class="flex list-disc flex-col gap-2 ps-6">
         <li>Cards, dialogs, and accordions that frame any content</li>
         <li>Layout shells with a header, a body, and a footer</li>
         <li>Buttons or chips that take an icon next to their label</li>
       </ul>
+
       <p>
         When the child only needs plain values, such as a title or a count, an
         <code class="bg-surface-container-high rounded-xs px-1">input()</code> is simpler. Read more
@@ -90,7 +91,7 @@
         <a
           class="text-primary focus-visible:outline-primary rounded-xs underline focus-visible:outline-2 focus-visible:outline-offset-2"
           href="https://angular.dev/guide/components/content-projection"
-        >Angular content projection guide</a
+          >Angular content projection guide</a
         >.
       </p>
     </app-accordion>
