@@ -1,19 +1,9 @@
-<div class="bg-primary-container text-on-primary-container">
-  <button
-    type="button"
-    matRipple
-    class="text-title-sm hover:bg-on-primary-container/hover focus-visible:outline-on-primary-container flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 px-4 text-start focus-visible:outline-2 focus-visible:-outline-offset-2"
-    (click)="toggle()"
-  >
-    {{ header() }}
-    <span
-      class="ease-standard flex shrink-0 transition-transform duration-300 motion-reduce:transition-none"
-      [class.rotate-180]="isExpended()"
-    >
-      <hugeicons-icon class="size-4" [icon]="chevronIcon" />
-    </span>
-  </button>
-</div>
+<header
+  class="bg-primary-container text-on-primary-container text-title-sm flex min-h-12 items-center justify-between gap-2 ps-4 pe-2"
+>
+  <ng-content select="[accordion-header]" />
+  <ng-content select="[accordion-toggler]" />
+</header>
 @if (isExpended()) {
   <div
     class="grid grid-rows-[1fr] motion-safe:transition-[grid-template-rows,opacity] starting:grid-rows-[0fr] starting:opacity-0"

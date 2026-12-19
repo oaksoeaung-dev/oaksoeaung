@@ -1,9 +1,13 @@
 @use '@angular/material' as mat;
 
-:host {
-  @include mat.ripple-overrides(
+header {
+  @include mat.icon-button-overrides(
     (
-      color:
+      state-layer-size: 32px,
+      icon-size: 16px,
+      icon-color: var(--mat-sys-on-primary-container),
+      state-layer-color: var(--mat-sys-on-primary-container),
+      ripple-color:
         color-mix(
           in srgb,
           var(--mat-sys-on-primary-container)

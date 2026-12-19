@@ -1,10 +1,6 @@
-import { Component, computed, input, signal } from '@angular/core';
-import { MatRipple } from '@angular/material/core';
-import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { ArrowDown01Icon } from '@hugeicons/core-free-icons';
+import { Component, computed, signal } from '@angular/core';
 
 @Component({
-  imports: [HugeiconsIconComponent, MatRipple],
   selector: 'app-accordion',
   templateUrl: './accordion.html',
   styleUrl: './accordion.scss',
@@ -18,10 +14,6 @@ export class Accordion {
   protected readonly isExpended = this.#isExpended.asReadonly();
 
   protected readonly isCollapsed = computed(() => !this.#isExpended());
-
-  protected readonly chevronIcon = ArrowDown01Icon;
-
-  public readonly header = input();
 
   toggle() {
     this.#isExpended.update((p) => !p);
