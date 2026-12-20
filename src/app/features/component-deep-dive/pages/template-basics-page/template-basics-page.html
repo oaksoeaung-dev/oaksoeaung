@@ -1,33 +1,24 @@
 <div class="flex flex-col gap-6">
   <h1 class="text-headline-md font-brand text-on-surface">Template basics</h1>
 
-  <ng-template #template1>
+  <ng-template #cardTemplate let-image="image" let-title>
     <article
       class="bg-surface-container text-on-surface motion-safe:ease-emphasized-decelerate overflow-hidden rounded-md motion-safe:transition-[opacity,translate] motion-safe:duration-400 motion-safe:starting:translate-y-4 motion-safe:starting:opacity-0"
     >
       <div class="bg-primary relative h-32 overflow-hidden">
         <img
-          [ngSrc]="headerImage"
+          [fill]="true"
+          [ngSrc]="image"
+          [priority]="true"
           alt=""
           class="object-cover"
-          [fill]="true"
-          [priority]="true"
           sizes="(min-width: 1200px) 33vw, 100vw"
         />
-        <div
-          class="bg-primary-container text-on-primary-container absolute inset-s-4 bottom-4 grid size-12 place-items-center rounded-sm"
-        >
-          <hugeicons-icon [icon]="templateIcon" />
-        </div>
-        <span
-          class="bg-tertiary text-on-tertiary text-label-sm absolute inset-e-4 bottom-4 rounded-full px-2 py-0.5 font-bold"
-          >Reusable</span
-        >
       </div>
 
       <div class="flex flex-col gap-4 p-4">
         <div class="flex flex-col gap-1">
-          <h2 class="text-title-md">Write once, render anywhere</h2>
+          <h2 class="text-title-md">{{ title }}</h2>
           <p class="text-on-surface-variant">
             This card lives in an <code class="bg-surface-container-high rounded-xs px-1">ng-template</code>. It stays
             off the page until an outlet renders it.
@@ -47,8 +38,23 @@
   </ng-template>
 
   <div class="medium:grid-cols-2 medium:*:first:col-span-2 large:grid-cols-3 large:*:first:col-span-1 grid gap-4">
-    <ng-container *ngTemplateOutlet="template1"></ng-container>
-    <ng-container *ngTemplateOutlet="template1"></ng-container>
-    <ng-container *ngTemplateOutlet="template1"></ng-container>
+    <ng-container
+      *ngTemplateOutlet="
+        cardTemplate;
+        context: { $implicit: 'Write once, render anywhere', image: 'photo-1519681393784-d120267933ba' }
+      "
+    ></ng-container>
+    <ng-container
+      *ngTemplateOutlet="
+        cardTemplate;
+        context: { $implicit: 'One template, many cards', image: 'photo-1419242902214-272b3f66ee7a' }
+      "
+    ></ng-container>
+    <ng-container
+      *ngTemplateOutlet="
+        cardTemplate;
+        context: { $implicit: 'Pass data with context', image: 'photo-1509773896068-7fd415d91e2e' }
+      "
+    ></ng-container>
   </div>
 </div>
