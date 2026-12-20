@@ -13,6 +13,11 @@ export const componentDeepDiveRoutes: Routes = [
       import('./pages/content-projection-page/content-projection-page').then((m) => m.ContentProjectionPage),
   },
   {
+    path: 'templates/template-basics',
+    title: 'Template basics',
+    loadComponent: () => import('./pages/template-basics-page/template-basics-page').then((m) => m.TemplateBasicsPage),
+  },
+  {
     path: 'practices/mouse-tracker',
     title: 'Mouse tracker',
     loadComponent: () => import('./pages/mouse-tracker-page/mouse-tracker-page').then((m) => m.MouseTrackerPage),

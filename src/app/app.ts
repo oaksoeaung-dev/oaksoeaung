@@ -12,10 +12,12 @@ import {
   Globe02Icon,
   Home01Icon,
   Layers01Icon,
+  LayoutTemplateIcon,
   MagicWand01Icon,
   Mail01Icon,
   PaintBoardIcon,
   SmartPhone01Icon,
+  SourceCodeIcon,
   Target02Icon,
   TextFontIcon,
   UserIcon,
@@ -73,6 +75,17 @@ export class App {
           label: 'Content projection',
           path: '/component-deep-dive/content-projection',
           icon: Layers01Icon,
+        },
+        {
+          label: 'Templates',
+          icon: LayoutTemplateIcon,
+          children: [
+            {
+              label: 'Template basics',
+              path: '/component-deep-dive/templates/template-basics',
+              icon: SourceCodeIcon,
+            },
+          ],
         },
         {
           label: 'Practices',
