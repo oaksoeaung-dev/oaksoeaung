@@ -1,0 +1,92 @@
+<div class="flex flex-col gap-8">
+  <div class="flex max-w-112 flex-col gap-2">
+    <h1 class="text-headline-md font-brand text-on-surface">Item selector</h1>
+    <p class="text-body-lg text-on-surface-variant">Pick a color, a font, and a size, then type to see them applied.</p>
+  </div>
+
+  <div class="expanded:grid-cols-2 grid gap-4">
+    <div class="bg-surface-container flex flex-col gap-2 rounded-md p-4">
+      <fieldset>
+        <legend class="text-label-md text-on-surface-variant">Color</legend>
+        <div class="flex flex-wrap gap-x-2">
+          @for (color of colors(); track color.value) {
+            <label class="group relative flex h-12 min-w-12 cursor-pointer items-center">
+              <input
+                (change)="onColorChange(color)"
+                [checked]="selectedColor() === color"
+                class="peer sr-only"
+                name="color"
+                type="radio"
+              />
+              <span
+                class="text-label-lg text-on-surface-variant border-outline-variant peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:font-label-lg-prominent peer-checked:border-secondary-container peer-not-checked:group-hover:bg-on-surface-variant/hover peer-focus-visible:outline-primary flex h-8 w-full items-center justify-center gap-2 rounded-sm border px-3 transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2"
+              >
+                <span
+                  [style.background-color]="color.value"
+                  class="border-outline-variant size-3 rounded-full border"
+                ></span>
+                {{ color.name }}
+              </span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-label-md text-on-surface-variant">Font</legend>
+        <div class="flex flex-wrap gap-x-2">
+          @for (font of fonts(); track font.value) {
+            <label class="group relative flex h-12 min-w-12 cursor-pointer items-center">
+              <input
+                (change)="onFontChange(font)"
+                [checked]="selectedFont() === font"
+                class="peer sr-only"
+                name="font"
+                type="radio"
+              />
+              <span
+                [style.font-family]="font.value"
+                class="text-label-lg text-on-surface-variant border-outline-variant peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:font-label-lg-prominent peer-checked:border-secondary-container peer-not-checked:group-hover:bg-on-surface-variant/hover peer-focus-visible:outline-primary flex h-8 w-full items-center justify-center rounded-sm border px-3 transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2"
+              >
+                {{ font.name }}
+              </span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-label-md text-on-surface-variant">Size</legend>
+        <div class="flex flex-wrap gap-x-2">
+          @for (size of sizes(); track size.value) {
+            <label class="group relative flex h-12 min-w-12 cursor-pointer items-center">
+              <input
+                (change)="onSizeChange(size)"
+                [checked]="selectedSize() === size"
+                class="peer sr-only"
+                name="size"
+                type="radio"
+              />
+              <span
+                class="text-label-lg text-on-surface-variant border-outline-variant peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:font-label-lg-prominent peer-checked:border-secondary-container peer-not-checked:group-hover:bg-on-surface-variant/hover peer-focus-visible:outline-primary flex h-8 w-full items-center justify-center rounded-sm border px-3 tabular-nums transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2"
+              >
+                {{ size.name }}
+              </span>
+            </label>
+          }
+        </div>
+      </fieldset>
+    </div>
+
+    <mat-form-field class="self-start">
+      <textarea
+        matInput
+        [style.color]="selectedColor().value"
+        [style.font-family]="selectedFont().value"
+        [style.font-size]="selectedSize().value"
+        placeholder="Type your text here..."
+        rows="24"
+      ></textarea>
+    </mat-form-field>
+  </div>
+</div>

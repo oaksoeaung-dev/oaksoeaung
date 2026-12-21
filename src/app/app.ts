@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import {
   BookOpen01Icon,
   Briefcase01Icon,
+  CheckListIcon,
   CodeIcon,
   Cursor01Icon,
   Dumbbell01Icon,
@@ -100,6 +101,11 @@ export class App {
               label: 'Selectors',
               path: '/component-deep-dive/practices/selectors',
               icon: Target02Icon,
+            },
+            {
+              label: 'Item selector',
+              path: '/component-deep-dive/practices/item-selector',
+              icon: CheckListIcon,
             },
           ],
         },

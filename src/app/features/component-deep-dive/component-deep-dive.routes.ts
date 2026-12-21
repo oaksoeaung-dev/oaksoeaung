@@ -27,4 +27,9 @@ export const componentDeepDiveRoutes: Routes = [
     title: 'Selectors',
     loadComponent: () => import('./pages/selectors-page/selectors-page').then((m) => m.SelectorsPage),
   },
+  {
+    path: 'practices/item-selector',
+    title: 'Item selector',
+    loadComponent: () => import('./pages/item-selector-page/item-selector-page').then((m) => m.ItemSelectorPage),
+  },
 ];
