@@ -20,16 +20,4 @@ export class ItemSelectorPage {
   readonly selectedColor = signal<string>(this.colors()[0].value);
   readonly selectedFont = signal<string>(this.fonts()[0].value);
   readonly selectedSize = signal<string>(this.sizes()[0].value);
-
-  /*onColorChange(color: ItemOption): void {
-    this.selectedColor.set(color);
-  }*/
-
-  /*onFontChange(font: ItemOption): void {
-    this.selectedFont.set(font);
-  }*/
-
-  /*onSizeChange(size: ItemOption): void {
-    this.selectedSize.set(size);
-  }*/
 }

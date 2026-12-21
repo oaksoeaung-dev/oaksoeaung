@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-8">
-  <div class="flex max-w-md flex-col gap-2">
+  <div class="flex max-w-112 flex-col gap-2">
     <h1 class="text-headline-md font-brand text-on-surface">Item selector</h1>
     <p class="text-body-lg text-on-surface-variant">Pick a color, a font, and a size, then type to see them applied.</p>
   </div>
@@ -8,9 +8,9 @@
     <div class="flex flex-col gap-4">
       <app-item-selector [(selectedOption)]="selectedColor" [options]="colors()" title="Color" />
 
-      <app-item-selector [(selectedOption)]="selectedFont" [options]="fonts()" title="Fonts" />
+      <app-item-selector [(selectedOption)]="selectedFont" [options]="fonts()" title="Font" />
 
-      <app-item-selector [(selectedOption)]="selectedSize" [options]="sizes()" title="Sizes" />
+      <app-item-selector [(selectedOption)]="selectedSize" [options]="sizes()" title="Size" />
     </div>
 
     <mat-form-field class="self-start">
