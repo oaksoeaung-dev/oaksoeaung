@@ -17,7 +17,7 @@ export class ItemSelectorPage {
   readonly fonts = signal(FONTS);
   readonly sizes = signal(SIZES);
 
-  readonly selectedColor = signal<string>(this.colors()[0].value);
-  readonly selectedFont = signal<string>(this.fonts()[0].value);
-  readonly selectedSize = signal<string>(this.sizes()[0].value);
+  selectedColor = signal<string>(this.colors()[0].value);
+  selectedFont = signal<string>(this.fonts()[0].value);
+  selectedSize = signal<string>(this.sizes()[0].value);
 }

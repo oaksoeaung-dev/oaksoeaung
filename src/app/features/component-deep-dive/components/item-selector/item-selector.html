@@ -14,7 +14,11 @@
           <span
             class="text-label-lg text-on-surface-variant border-outline-variant peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:font-label-lg-prominent peer-checked:border-secondary-container peer-not-checked:group-hover:bg-on-surface-variant/hover peer-focus-visible:outline-primary flex h-8 w-full items-center justify-center rounded-sm border px-3 transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2"
           >
-            {{ option.name }}
+            @if (hasItemTemplate()) {
+              <ng-container *ngTemplateOutlet="itemTemplate(); context: { $implicit: option }" />
+            } @else {
+              {{ option.name }}
+            }
           </span>
         </label>
       }
