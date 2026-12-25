@@ -5,9 +5,10 @@ import { COLORS } from '../../data/colors';
 import { FONTS } from '../../data/fonts';
 import { SIZES } from '../../data/sizes';
 import { ItemSelector } from '../../components/item-selector/item-selector';
+import { ItemTemplate } from '../../directives/item-template';
 
 @Component({
-  imports: [MatFormField, MatInput, ItemSelector],
+  imports: [MatFormField, MatInput, ItemSelector, ItemTemplate],
   selector: 'app-item-selector-page',
   templateUrl: './item-selector-page.html',
   styleUrl: './item-selector-page.scss',

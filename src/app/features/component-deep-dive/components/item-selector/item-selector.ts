@@ -1,6 +1,7 @@
-import { Component, computed, input, model, TemplateRef } from '@angular/core';
+import { Component, computed, contentChild, input, model } from '@angular/core';
 import { ItemOption } from '../../models/item-option.model';
 import { NgTemplateOutlet } from '@angular/common';
+import { ItemTemplate } from '../../directives/item-template';
 
 @Component({
   imports: [NgTemplateOutlet],
@@ -11,8 +12,9 @@ export class ItemSelector {
   readonly title = input.required<string>();
   readonly options = input.required<ItemOption[]>();
   readonly selectedOption = model<string>('');
-  readonly itemTemplate = input<TemplateRef<any>>();
-  readonly hasItemTemplate = computed(() => !!this.itemTemplate());
+  readonly itemTemplateDirective = contentChild(ItemTemplate);
+  readonly hasItemTemplate = computed(() => !!this.itemTemplateDirective());
+  readonly itemTemplate = computed(() => this.itemTemplateDirective()?.template ?? null);
 
   select(option: string) {
     this.selectedOption.set(option);
