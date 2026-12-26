@@ -1,0 +1,47 @@
+<p>
+  Inline code such as
+  <code class="rounded-xs bg-surface-container-high px-1 font-mono">computed()</code>
+  sits in the flow of a sentence and keeps the size of the text around it.
+</p>
+
+<figure class="flex min-w-0 flex-col gap-2">
+  <figcaption class="text-body-sm text-on-surface-variant">
+    <code class="font-mono">counter.ts</code>
+  </figcaption>
+  <pre
+    class="scroll-hint-end overflow-x-auto rounded-md border border-transparent bg-surface-container-high p-4 font-mono"
+    tabindex="0"
+    role="region"
+    aria-label="counter.ts"
+  ><code>{{ source }}</code></pre>
+</figure>
+
+<figure class="flex min-w-0 flex-col gap-2">
+  <figcaption class="text-body-sm text-on-surface-variant">Terminal</figcaption>
+  <pre
+    class="scroll-hint-end overflow-x-auto rounded-md border border-transparent bg-inverse-surface p-4 font-mono text-inverse-on-surface"
+    tabindex="0"
+    role="region"
+    aria-label="Terminal"
+  ><code>{{ command }}</code>
+<samp>{{ output }}</samp></pre>
+</figure>
+
+<div class="flex max-w-md flex-col gap-2">
+  <h3 class="text-title-md">Keyboard shortcuts</h3>
+  <dl class="flex flex-col gap-2">
+    @for (shortcut of shortcuts; track shortcut.action) {
+      <div class="flex items-center justify-between gap-4">
+        <dt>{{ shortcut.action }}</dt>
+        <dd class="flex gap-1">
+          @for (key of shortcut.keys; track key) {
+            <kbd
+              class="rounded-xs border border-outline-variant bg-surface-container-high px-1.5 text-label-md"
+              >{{ key }}</kbd
+            >
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+</div>

@@ -8,11 +8,16 @@ import {
   Settings01Icon,
   SourceCodeIcon,
   Target02Icon,
+  TextFontIcon,
   UserIcon,
 } from '@hugeicons/core-free-icons';
 import { NavGroup, NavItem, UserAccount } from './models/layout.model';
 
 export const NAV_GROUPS: NavGroup[] = [
+  {
+    label: 'Design system',
+    items: [{ label: 'Typography', icon: TextFontIcon, path: '/typography' }],
+  },
   {
     label: 'Component deep dive',
     items: [

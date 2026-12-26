@@ -10,6 +10,11 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'typography',
+    loadChildren: () =>
+      import('./features/typography/typography.routes').then((m) => m.typographyRoutes),
+  },
+  {
     path: '**',
     loadChildren: () => import('./core/layout/layout.routes').then((m) => m.layoutRoutes),
   },

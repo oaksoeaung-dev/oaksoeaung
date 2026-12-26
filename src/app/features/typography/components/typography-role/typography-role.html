@@ -1,0 +1,58 @@
+@let current = role();
+<section class="flex flex-col gap-3">
+  <div class="flex flex-col gap-1">
+    <h3 class="text-title-md">{{ current.name }}</h3>
+    <p class="text-on-surface-variant">{{ current.description }}</p>
+  </div>
+
+  <div class="flex flex-col rounded-md border border-outline-variant">
+    @for (specimen of specimens(); track specimen.style.className) {
+      <div class="flex flex-col gap-3 border-outline-variant p-4" [class.border-t]="!$first">
+        <div class="flex flex-col gap-2">
+          <p [class]="specimen.style.className" [class.font-brand]="specimen.style.brand">
+            {{ specimen.style.name }}
+          </p>
+          <p
+            [class]="specimen.style.className + ' ' + specimen.emphasizedClass"
+            [class.font-brand]="specimen.style.brand"
+          >
+            {{ specimen.style.name }} emphasized
+          </p>
+        </div>
+
+        <dl class="flex flex-wrap gap-x-4 gap-y-1 text-body-sm text-on-surface-variant">
+          <div class="flex gap-1">
+            <dt>Classes</dt>
+            <dd>
+              <code class="font-mono text-on-surface"
+                >{{ specimen.style.className }}{{ specimen.style.brand ? ' font-brand' : '' }}</code
+              >
+            </dd>
+          </div>
+          <div class="flex gap-1">
+            <dt>Emphasized</dt>
+            <dd>
+              <code class="font-mono text-on-surface">+ {{ specimen.emphasizedClass }}</code>
+            </dd>
+          </div>
+          <div class="flex gap-1">
+            <dt>Size</dt>
+            <dd class="text-on-surface tabular-nums">
+              {{ specimen.metrics.size }} / {{ specimen.metrics.lineHeight }}
+            </dd>
+          </div>
+          <div class="flex gap-1">
+            <dt>Weight</dt>
+            <dd class="text-on-surface tabular-nums">
+              {{ specimen.metrics.weight }} → {{ specimen.metrics.emphasizedWeight }}
+            </dd>
+          </div>
+          <div class="flex gap-1">
+            <dt>Tracking</dt>
+            <dd class="text-on-surface tabular-nums">{{ specimen.metrics.tracking }}</dd>
+          </div>
+        </dl>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,44 @@
+<div class="overflow-hidden rounded-md border border-outline-variant">
+  <div
+    class="scroll-hint-end overflow-x-auto"
+    tabindex="0"
+    role="region"
+    aria-label="Monthly usage table"
+  >
+    <table mat-table [dataSource]="rows">
+      <caption class="px-3 py-2 text-start text-body-sm text-on-surface-variant">
+        Monthly usage by plan, November 2026
+      </caption>
+
+      <ng-container matColumnDef="plan">
+        <th mat-header-cell *matHeaderCellDef scope="col">Plan</th>
+        <td class="text-label-lg" mat-cell *matCellDef="let row">{{ row.plan }}</td>
+        <td class="text-label-lg" mat-footer-cell *matFooterCellDef>{{ total.plan }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="seats">
+        <th class="numeric" mat-header-cell *matHeaderCellDef scope="col">Seats</th>
+        <td class="numeric" mat-cell *matCellDef="let row">{{ row.seats }}</td>
+        <td class="numeric text-label-lg" mat-footer-cell *matFooterCellDef>{{ total.seats }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="storage">
+        <th class="numeric" mat-header-cell *matHeaderCellDef scope="col">Storage (GB)</th>
+        <td class="numeric" mat-cell *matCellDef="let row">{{ row.storage }}</td>
+        <td class="numeric text-label-lg" mat-footer-cell *matFooterCellDef>
+          {{ total.storage }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="price">
+        <th class="numeric" mat-header-cell *matHeaderCellDef scope="col">Price (USD)</th>
+        <td class="numeric" mat-cell *matCellDef="let row">{{ row.price }}</td>
+        <td class="numeric text-label-lg" mat-footer-cell *matFooterCellDef>{{ total.price }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns; sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      <tr mat-footer-row *matFooterRowDef="columns"></tr>
+    </table>
+  </div>
+</div>
