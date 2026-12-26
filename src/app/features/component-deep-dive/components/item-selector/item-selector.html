@@ -1,0 +1,27 @@
+<div class="rounded-md bg-surface-container p-4">
+  <fieldset>
+    <legend class="pb-2 text-label-lg">{{ title() }}</legend>
+    <div class="flex flex-wrap gap-2">
+      @for (option of options(); track option.value) {
+        <label class="group flex cursor-pointer">
+          <input
+            class="peer sr-only"
+            type="radio"
+            [name]="title()"
+            [checked]="selectedOption() === option.value"
+            (change)="select(option.value)"
+          />
+          <span
+            class="option flex h-7 items-center justify-center rounded-sm border border-outline-variant px-3 text-label-lg text-on-surface-variant transition-colors duration-100 ease-standard peer-checked:border-secondary-container peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-not-checked:group-hover:bg-on-surface/hover peer-not-checked:group-active:bg-on-surface/pressed"
+          >
+            @if (hasItemTemplate()) {
+              <ng-container *ngTemplateOutlet="itemTemplate(); context: { $implicit: option }" />
+            } @else {
+              {{ option.name }}
+            }
+          </span>
+        </label>
+      }
+    </div>
+  </fieldset>
+</div>

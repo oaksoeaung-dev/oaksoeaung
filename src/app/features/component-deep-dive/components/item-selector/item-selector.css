@@ -1,0 +1,4 @@
+input:focus-visible + .option {
+  outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+  outline-offset: var(--osa-sys-focus-indicator-outer-offset);
+}

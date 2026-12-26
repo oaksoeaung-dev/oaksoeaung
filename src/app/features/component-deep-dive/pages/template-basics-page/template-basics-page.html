@@ -1,0 +1,88 @@
+<header>
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Template basics</h1>
+</header>
+
+<ng-template #cardTemplate appCardTemplate let-image="image" let-title>
+  <mat-card
+    class="overflow-hidden motion-safe:transition-[opacity,translate] motion-safe:duration-400 motion-safe:ease-emphasized-decelerate motion-safe:starting:translate-y-4 motion-safe:starting:opacity-0"
+    appearance="outlined"
+  >
+    <div class="relative h-32 bg-surface-container-highest">
+      <img
+        class="object-cover"
+        alt=""
+        sizes="(min-width: 75rem) 33vw, 100vw"
+        [ngSrc]="image"
+        [fill]="true"
+        [priority]="true"
+      />
+    </div>
+
+    <mat-card-header>
+      <h3 matCardTitle>{{ title }}</h3>
+    </mat-card-header>
+
+    <mat-card-content class="flex flex-col gap-4">
+      <p class="text-on-surface-variant">
+        This card lives in an
+        <code class="rounded-xs bg-surface-container-high px-1 font-mono">ng-template</code>. It
+        stays off the page until an outlet renders it.
+      </p>
+
+      <ol class="grid grid-cols-3 gap-2">
+        @for (step of steps; track step.label) {
+          <li
+            class="flex flex-col items-center gap-1 rounded-sm bg-surface-container-high p-2 text-label-md"
+          >
+            <hugeicons-icon class="size-4 text-primary" [icon]="step.icon" aria-hidden="true" />
+            {{ step.label }}
+          </li>
+        }
+      </ol>
+    </mat-card-content>
+  </mat-card>
+</ng-template>
+
+<div class="flex flex-col gap-6">
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Rendered directly with ngTemplateOutlet</h2>
+
+    <div
+      class="grid gap-(--osa-sys-layout-gutter) medium:grid-cols-2 medium:*:first:col-span-2 large:grid-cols-3 large:*:first:col-span-1"
+    >
+      <ng-container
+        *ngTemplateOutlet="
+          cardTemplate;
+          context: {
+            $implicit: 'Write once, render anywhere',
+            image: 'photo-1519681393784-d120267933ba',
+          }
+        "
+      ></ng-container>
+      <ng-container
+        *ngTemplateOutlet="
+          cardTemplate;
+          context: {
+            $implicit: 'One template, many cards',
+            image: 'photo-1419242902214-272b3f66ee7a',
+          }
+        "
+      ></ng-container>
+      <ng-container
+        *ngTemplateOutlet="
+          cardTemplate;
+          context: {
+            $implicit: 'Pass data with context',
+            image: 'photo-1509773896068-7fd415d91e2e',
+          }
+        "
+      ></ng-container>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Rendered by passing the template to a component</h2>
+
+    <app-card-grid [template]="cardTemplate" />
+  </section>
+</div>

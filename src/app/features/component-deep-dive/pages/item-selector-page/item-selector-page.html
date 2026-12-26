@@ -1,0 +1,40 @@
+<header class="flex flex-col gap-2">
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Item selector</h1>
+  <p class="text-body-lg text-on-surface-variant">
+    Pick a color, a font, and a size, then type to see them applied.
+  </p>
+</header>
+
+<div class="grid gap-4 expanded:grid-cols-2">
+  <div class="flex flex-col gap-4">
+    <app-item-selector title="Color" [options]="colors()" [(selectedOption)]="selectedColor">
+      <ng-template appItemTemplate let-color>
+        <span class="flex items-center gap-2">
+          <span class="size-3 shrink-0 rounded-full" [style.background-color]="color.value"></span>
+          {{ color.name }}
+        </span>
+      </ng-template>
+    </app-item-selector>
+
+    <app-item-selector title="Font" [options]="fonts()" [(selectedOption)]="selectedFont">
+      <ng-template appItemTemplate let-font>
+        <span [style.font-family]="font.value">{{ font.name }}</span>
+      </ng-template>
+    </app-item-selector>
+
+    <app-item-selector title="Size" [options]="sizes()" [(selectedOption)]="selectedSize" />
+  </div>
+
+  <app-labeled-field class="self-start" label="Your text">
+    <mat-form-field>
+      <textarea
+        matInput
+        rows="29"
+        placeholder="Type your text here..."
+        [style.color]="selectedColor()"
+        [style.font-family]="selectedFont()"
+        [style.font-size]="selectedSize()"
+      ></textarea>
+    </mat-form-field>
+  </app-labeled-field>
+</div>

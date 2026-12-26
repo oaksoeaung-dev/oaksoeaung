@@ -172,4 +172,25 @@ module.exports = defineConfig([
       '@angular-eslint/template/interactive-supports-focus': 'off',
     },
   },
+  {
+    files: ['src/app/features/component-deep-dive/directives/image-tooltip.ts'],
+    rules: {
+      '@angular-eslint/directive-selector': 'off',
+    },
+  },
+  {
+    files: [
+      'src/app/features/component-deep-dive/components/accordion-toggler/accordion-toggler.ts',
+    ],
+    rules: {
+      '@angular-eslint/component-selector': [
+        'error',
+        {
+          type: 'attribute',
+          prefix: 'app',
+          style: 'camelCase',
+        },
+      ],
+    },
+  },
 ]);

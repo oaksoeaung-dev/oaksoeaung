@@ -1,0 +1,26 @@
+<header class="flex flex-col gap-2">
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Mouse tracker</h1>
+  <p class="text-body-lg text-on-surface-variant">
+    A directive that tracks the pointer inside its host and exposes the position as signals and as
+    CSS variables. Move the pointer over each box.
+  </p>
+</header>
+
+<div class="flex flex-wrap gap-6">
+  <div
+    #tracker="appTrackMouse"
+    class="relative size-50 overflow-hidden rounded-md bg-surface-container-highest"
+    appTrackMouse
+  >
+    <div
+      class="pointer-events-none absolute size-6 -translate-1/2 rounded-full bg-primary"
+      [style.left.px]="tracker.x()"
+      [style.top.px]="tracker.y()"
+    ></div>
+  </div>
+
+  <div
+    class="relative size-50 overflow-hidden rounded-md bg-surface-container-highest bg-radial-[circle_at_var(--osa-track-mouse-x)_var(--osa-track-mouse-y)] from-primary-container via-surface-container-high/70 via-30% to-transparent to-70%"
+    appTrackMouse
+  ></div>
+</div>

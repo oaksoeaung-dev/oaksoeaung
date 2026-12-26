@@ -1,0 +1,36 @@
+<header
+  class="flex min-h-10 items-center justify-between gap-2 bg-primary-container ps-4 pe-2 text-title-sm text-on-primary-container"
+>
+  <ng-content select="[accordion-header]" />
+  @if (hasCustomToggle()) {
+    <ng-content select="[appAccordionToggler]" />
+  } @else {
+    <button
+      class="shrink-0"
+      matIconButton
+      type="button"
+      [attr.aria-expanded]="isExpanded()"
+      [attr.aria-label]="isExpanded() ? 'Collapse' : 'Expand'"
+      [matTooltip]="isExpanded() ? 'Collapse' : 'Expand'"
+      (click)="toggle()"
+    >
+      <span
+        class="flex transition-transform duration-300 ease-standard motion-reduce:transition-none"
+        [class.rotate-180]="isExpanded()"
+      >
+        <hugeicons-icon [icon]="chevronIcon" aria-hidden="true" />
+      </span>
+    </button>
+  }
+</header>
+@if (isExpanded()) {
+  <div
+    class="grid grid-rows-[1fr] motion-safe:transition-[grid-template-rows,opacity] starting:grid-rows-[0fr] starting:opacity-0"
+    animate.enter="motion-safe:duration-250 motion-safe:ease-standard-decelerate"
+    animate.leave="grid-rows-[0fr]! opacity-0 motion-safe:duration-200 motion-safe:ease-standard-accelerate"
+  >
+    <div class="min-h-0 overflow-hidden">
+      <div class="flex flex-col gap-4 p-4"><ng-content /></div>
+    </div>
+  </div>
+}

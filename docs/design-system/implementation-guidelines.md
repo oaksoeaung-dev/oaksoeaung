@@ -644,6 +644,8 @@ Exceptions recorded so far:
 | `src/theme/system/*.css` | The ban on hex colors | The semantic color tokens are declared here, and a token has to hold a value somewhere |
 | `sidebar-nav.scss` | `outline: none` | The tree node is the focus stop, and its indicator is drawn on the row inside it |
 | `sidebar-nav.html`, `labeled-field.html` | Click handlers need a key handler and a focusable element | The tree node handles the keyboard for its row. The label only forwards a pointer click to its field. |
+| `features/component-deep-dive/directives/image-tooltip.ts` | The `app` prefix on a directive selector | The Selectors page teaches selector forms. This directive matches every `img` that has an `alt`, with the selector `img[alt]`, so it has no attribute of its own to prefix. |
+| `features/component-deep-dive/components/accordion-toggler/accordion-toggler.ts` | A component selector must be an element | The Content projection page teaches a component placed on another element. Its selector is the attribute `appAccordionToggler`, which keeps the prefix. |
 
 What lint cannot see, and a review must:
 

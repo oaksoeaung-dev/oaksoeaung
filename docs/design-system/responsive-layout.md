@@ -264,6 +264,8 @@ M3 recommends a small set of global alignment lines: a title ruler that aligns t
 
 **[Deviation]** A page is not capped and centered, whatever it holds. On 2026-12-26 every page was capped at 1600px and the form editor at 840px, both centered, and the product owner asked for both to be removed: a page uses the full width of the content area and starts at its leading edge, at every window size. Width is limited inside the page instead. Running text keeps to `60ch`, and a section of a form limits the width of its own fields.
 
+**[Deviation]** The Directives page under Component deep dive does not limit its running text. On 2026-12-26 its article was built at `60ch` and the product owner asked for it to use the full width of the content area.
+
 In code: the shell's `main` is a one-column grid as wide as the content area. The page fills the height of `main`, so a bar of actions with `mt-auto sticky bottom-0` rests at the bottom of the window on a short page too.
 
 ---

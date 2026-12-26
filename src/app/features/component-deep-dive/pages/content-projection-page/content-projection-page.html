@@ -1,0 +1,115 @@
+<header>
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Content projection</h1>
+</header>
+
+<div class="flex flex-col gap-2">
+  <app-accordion #whatAccordion>
+    <span class="flex items-center gap-2" accordion-header>
+      <hugeicons-icon class="size-4 shrink-0" [icon]="whatIcon" aria-hidden="true" />
+      What is content projection?
+    </span>
+
+    <div appAccordionToggler>
+      <button
+        matIconButton
+        type="button"
+        aria-label="Toggle: What is content projection?"
+        [attr.aria-expanded]="whatAccordion.isExpanded()"
+        matTooltip="Toggle: What is content projection?"
+        (click)="whatAccordion.toggle()"
+      >
+        <span
+          class="flex transition-transform duration-300 ease-standard motion-reduce:transition-none"
+          [class.rotate-180]="whatAccordion.isExpanded()"
+        >
+          <hugeicons-icon [icon]="doubleChevronIcon" aria-hidden="true" />
+        </span>
+      </button>
+    </div>
+
+    <p>
+      Content projection lets a parent component pass <strong class="font-bold">markup</strong>, not
+      just values, into a child component. The child decides <em>where</em> that markup appears, and
+      the parent decides <em>what</em> it is.
+    </p>
+
+    <p>
+      This accordion is an example: its header, its toggle button, and its body are all projected
+      from the page.
+    </p>
+  </app-accordion>
+
+  <app-accordion #howAccordion>
+    <span class="flex items-center gap-2" accordion-header>
+      <hugeicons-icon class="size-4 shrink-0" [icon]="howIcon" aria-hidden="true" />
+      How does it work?
+    </span>
+
+    <div appAccordionToggler>
+      <button
+        matIconButton
+        type="button"
+        aria-label="Toggle: How does it work?"
+        [attr.aria-expanded]="howAccordion.isExpanded()"
+        matTooltip="Toggle: How does it work?"
+        (click)="howAccordion.toggle()"
+      >
+        <span
+          class="flex transition-transform duration-300 ease-standard motion-reduce:transition-none"
+          [class.rotate-45]="howAccordion.isExpanded()"
+        >
+          <hugeicons-icon [icon]="plusIcon" aria-hidden="true" />
+        </span>
+      </button>
+    </div>
+
+    <p>
+      The child marks the spot with an
+      <code class="rounded-xs bg-surface-container-high px-1 font-mono">&lt;ng-content /&gt;</code>
+      element. Angular then renders the parent's markup there. A
+      <code class="rounded-xs bg-surface-container-high px-1 font-mono">select</code> attribute,
+      such as
+      <code class="rounded-xs bg-surface-container-high px-1 font-mono"
+        >select="[accordion-header]"</code
+      >, limits a spot to the markup that matches it.
+    </p>
+
+    <pre
+      class="scroll-hint-end overflow-x-auto rounded-md border border-transparent bg-surface-container-high p-4 font-mono"
+      tabindex="0"
+      role="region"
+      aria-label="Usage example"
+    ><code>{{ usageExample }}</code></pre>
+
+    <p>
+      The projected markup still belongs to the parent, so its bindings and event handlers use the
+      parent's state.
+    </p>
+  </app-accordion>
+
+  <app-accordion>
+    <span class="flex items-center gap-2" accordion-header>
+      <hugeicons-icon class="size-4 shrink-0" [icon]="whenIcon" aria-hidden="true" />
+      When should I use it?
+    </span>
+
+    <p>Reach for content projection when a component wraps content it does not control:</p>
+
+    <ul class="flex list-disc flex-col gap-2 ps-6">
+      <li>Cards, dialogs, and accordions that frame any content</li>
+      <li>Layout shells with a header, a body, and a footer</li>
+      <li>Buttons or chips that take an icon next to their label</li>
+    </ul>
+
+    <p>
+      When the child only needs plain values, such as a title or a count, an
+      <code class="rounded-xs bg-surface-container-high px-1 font-mono">input()</code> is simpler.
+      Read more in the
+      <a
+        class="text-primary underline"
+        href="https://angular.dev/guide/components/content-projection"
+        >Angular content projection guide</a
+      >.
+    </p>
+  </app-accordion>
+</div>
