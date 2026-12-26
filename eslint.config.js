@@ -173,6 +173,15 @@ module.exports = defineConfig([
     },
   },
   {
+    files: ['src/app/core/theme/utils/material-theme-color/material-theme-color.utils.ts'],
+    rules: {
+      '@typescript-eslint/no-inferrable-types': 'off',
+      '@typescript-eslint/no-unused-vars': 'off',
+      'prefer-const': 'off',
+      'preserve-caught-error': 'off',
+    },
+  },
+  {
     files: ['src/app/features/component-deep-dive/directives/image-tooltip.ts'],
     rules: {
       '@angular-eslint/directive-selector': 'off',

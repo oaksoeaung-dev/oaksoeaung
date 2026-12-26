@@ -17,6 +17,7 @@ import { HugeiconsIconComponent, IconSvgObject } from '@hugeicons/angular';
 import {
   ComputerIcon,
   Moon02Icon,
+  PaintBoardIcon,
   Sun03Icon,
   Tick02Icon,
   UnfoldMoreIcon,
@@ -53,8 +54,10 @@ export class UserMenu {
   readonly theme = model.required<ThemeMode>();
 
   readonly activated = output<NavItem>();
+  readonly themeColorsOpened = output<void>();
 
   protected readonly checkIcon = Tick02Icon;
+  protected readonly colorsIcon = PaintBoardIcon;
   protected readonly moreIcon = UnfoldMoreIcon;
   protected readonly themes: ThemeOption[] = [
     { mode: 'light', label: 'Light', icon: Sun03Icon },

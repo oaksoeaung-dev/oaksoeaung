@@ -10,11 +10,11 @@ const EMPHASIS_TOKENS: Record<TypeEmphasis, string> = {
   bold: '--mat-sys-label-large-weight-prominent',
 };
 
-function toPixels(value: string, rootSize: number): string {
+function toPixels(value: string, rootSize: number, precision = 10): string {
   if (!value.endsWith('rem')) {
     return value;
   }
-  return `${Math.round(parseFloat(value) * rootSize * 100) / 100}px`;
+  return `${Math.round(parseFloat(value) * rootSize * precision) / precision}px`;
 }
 
 export function emphasisClass(emphasis: TypeEmphasis): string {
@@ -30,6 +30,6 @@ export function readTypeMetrics(root: HTMLElement, style: TypeStyle): TypeMetric
     lineHeight: toPixels(read(`${style.token}-line-height`), rootSize),
     weight: read(`${style.token}-weight`),
     emphasizedWeight: read(EMPHASIS_TOKENS[style.emphasis]),
-    tracking: toPixels(read(`${style.token}-tracking`), rootSize),
+    tracking: toPixels(read(`${style.token}-tracking`), rootSize, 100),
   };
 }

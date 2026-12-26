@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { MatIconButton } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
 import { MatTooltip } from '@angular/material/tooltip';
 import { NavigationEnd, NavigationStart, Router, RouterLink } from '@angular/router';
@@ -20,6 +21,7 @@ import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { SidebarLeftIcon } from '@hugeicons/core-free-icons';
 import { filter, map } from 'rxjs';
 import { BREAKPOINT_QUERIES } from '../../../../shared/utils/breakpoints.utils';
+import { DIALOG_WIDTHS } from '../../../../shared/utils/dialog.utils';
 import { Toaster } from '../../../notifications/toaster';
 import { ThemeStore } from '../../../theme/store/theme-store';
 import { NavItem } from '../../models/layout.model';
@@ -58,6 +60,7 @@ import { UserMenu } from '../user-menu/user-menu';
 })
 export class AppShell {
   readonly #breakpointObserver = inject(BreakpointObserver);
+  readonly #dialog = inject(MatDialog);
   readonly #router = inject(Router);
   readonly #loading = inject(LoadingStore);
   readonly #sidebar = inject(SidebarStore);
@@ -163,6 +166,19 @@ export class AppShell {
     } else {
       this.#notAvailable(item.label);
     }
+  }
+
+  protected async openThemeColors(): Promise<void> {
+    this.modalOpen.set(false);
+    if (this.#dialog.openDialogs.length) {
+      return;
+    }
+    const { ThemeCustomizerDialog } =
+      await import('../../../theme/components/theme-customizer-dialog/theme-customizer-dialog');
+    this.#dialog.open(ThemeCustomizerDialog, {
+      width: DIALOG_WIDTHS.wide,
+      restoreFocus: 'app-user-menu .account',
+    });
   }
 
   protected expandSidebar(): void {
