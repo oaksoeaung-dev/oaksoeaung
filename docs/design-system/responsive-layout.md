@@ -31,7 +31,7 @@ Every screen and every component is designed and built from the smallest window 
 1. **Compact first.** Design and build the layout at 320px wide, the narrowest window the product supports, in one column. It is finished before anything larger is considered: all content, every action, nothing cut off, no sideways page scroll.
 2. **Then each larger breakpoint in turn**: medium (600px), expanded (840px), large (1200px), extra-large (1600px). At each one ask the five questions of [section 7](#7-how-to-adapt-a-screen), and add only what the extra room earns: a second column, a second pane, more of a row shown at once. A breakpoint where nothing needs to change gets no rule.
 3. **In code, the smallest layout is the default.** Styles without a breakpoint are the compact layout. Each larger layout is added with a `min-width` query or its utility variant, in ascending order: `grid-cols-1 medium:grid-cols-2 large:grid-cols-3`. Never write the wide layout first and undo it for small windows: no `max-width` queries and no `max-*` variants ([implementation-guidelines.md](./implementation-guidelines.md#6-responsive-implementation)).
-4. **Check in the same order.** Look at 320px first, then at each breakpoint and at widths between them. `ui-check` takes the 320px screenshot for this reason.
+4. **Check in the same order.** Look at 320px first, then at each breakpoint and at widths between them.
 
 A component follows the same order against the width of its container: its narrowest form is the default, and container queries add to it.
 

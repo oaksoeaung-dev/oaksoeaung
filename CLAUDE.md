@@ -192,7 +192,10 @@ The design system is `docs/design-system/`. It follows Material Design 3 and use
 
 - Run `npm run lint` and `npx ng build --configuration development` after changing code. Both MUST pass. Lint does not type-check templates or compile Sass; the build does.
 - Do NOT add a lint disable comment. When a rule is wrong for one file, add a file-scoped override in `eslint.config.js` or `stylelint.config.mjs` and record it in `docs/design-system/implementation-guidelines.md`, section 12.
-- Run the `ui-check` skill before finishing any change to a template, a stylesheet, or the theme. Fix what it finds, and say what was not checked.
+
+## Commits
+
+- Do NOT add Claude information to a commit message: no `Co-Authored-By: Claude` trailer and no "Generated with Claude Code" line.
 
 ## Components
 

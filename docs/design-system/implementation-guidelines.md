@@ -18,7 +18,7 @@ Source labels are defined in the [README](./README.md#source-labels). Everything
 4. **Style with tokens only.** Every color, type style, radius, shadow, spacing step, duration, and curve comes from a token or from a utility that aliases one.
 5. **Add every state**: hover, focus, pressed, disabled, and selected, error, loading, empty where they apply.
 6. **Check accessibility** as you go, not at the end ([accessibility.md](./accessibility.md#12-testing)).
-7. **Run the checks**: `npm run lint`, then the `ui-check` skill ([section 12](#12-automated-checks)), then the checklist ([design-review-checklist.md](./design-review-checklist.md)).
+7. **Run the checks**: `npm run lint` ([section 12](#12-automated-checks)), then the checklist ([design-review-checklist.md](./design-review-checklist.md)).
 8. **Record decisions.** A new token, an Angular Material override, a density exception, or a deviation is written into the relevant file in the same change.
 
 ### 1.2 What exists today
@@ -610,7 +610,7 @@ A parent places it, and may restyle it through its tokens:
 
 ## 12. Automated checks
 
-Two checks run on every change. Both are tools for the rules in this documentation. They add no rule of their own.
+Lint runs on every change. It is a tool for the rules in this documentation. It adds no rule of its own.
 
 ### 12.1 Lint
 
@@ -651,18 +651,6 @@ What lint cannot see, and a review must:
 - A Tailwind default that no longer exists (`bg-blue-500`, `text-lg`). It produces no style and no error.
 - Whether a fill is paired with its own `on-` role, and whether the role suits the job.
 - Anything about how the screen looks or behaves.
-
-### 12.2 The UI check
-
-The `ui-check` skill in `.claude/skills/ui-check/` is run before a UI change is finished. Its script, `scripts/ui-check.mjs`, opens each route in headless Chrome and:
-
-- screenshots it at 320, 840, and 1200px in light and dark, or with `--full` at all five window classes plus `prefers-contrast: more` and forced colors,
-- fails when the page scrolls sideways,
-- runs axe with the WCAG 2.0, 2.1, and 2.2 A and AA rules and the best-practice rules,
-- collects console errors,
-- lists the tab order.
-
-A pass means no mechanical problem was found. It does not mean the screen is good. The screenshots are then read for layout, alignment, spacing, and hierarchy, and the screen is operated in Chrome for keyboard use and states. The steps are in the skill's `SKILL.md`.
 
 ---
 

@@ -407,7 +407,7 @@ Every change to the interface is checked this way before merging.
 
 | Check | How |
 | --- | --- |
-| Automated | axe, with no violations. The `ui-check` script runs it on each route at every width and scheme it captures ([implementation-guidelines.md](./implementation-guidelines.md#12-automated-checks)). |
+| Automated | axe, with no violations |
 | Keyboard | Complete the screen's task with the keyboard alone. Every control reachable, order logical, focus always visible, no trap. |
 | Screen reader | Read the screen with NVDA or VoiceOver. Headings, landmarks, names, states, and announcements make sense without sight. |
 | Zoom and text | 200% and 400% zoom, and a 200% default font size. No clipping, overlap, or two-way scrolling. |

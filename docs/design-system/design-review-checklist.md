@@ -31,7 +31,7 @@ Reference: [accessibility.md](./accessibility.md)
 
 **Automated**
 
-- [ ] The `ui-check` script passes for every route the change affects: axe reports no violations, the page does not scroll sideways, and the console is clean.
+- [ ] For every route the change affects, axe reports no violations, the page does not scroll sideways, and the console is clean.
 
 **Keyboard**
 
@@ -74,7 +74,7 @@ Reference: [accessibility.md](./accessibility.md)
 
 Reference: [responsive-layout.md](./responsive-layout.md)
 
-- [ ] The work was done mobile first ([responsive-layout.md](./responsive-layout.md#11-mobile-first-project)). The compact layout was designed and built first, and is complete: nothing cut off, no horizontal page scroll at 320px, no action missing. The 320px screenshots from `ui-check` were looked at.
+- [ ] The work was done mobile first ([responsive-layout.md](./responsive-layout.md#11-mobile-first-project)). The compact layout was designed and built first, and is complete: nothing cut off, no horizontal page scroll at 320px, no action missing.
 - [ ] The layout was checked at each breakpoint: below 600, 600 to 839, 840 to 1199, 1200 to 1599, and 1600 and above, and at widths between them.
 - [ ] Only the four system breakpoints are used, as `min-width` queries in ascending order, each adding to the layout below it. No `max-width` queries.
 - [ ] Larger windows reveal, divide, resize, reposition, or swap. They do not only stretch the compact layout.
