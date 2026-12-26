@@ -165,11 +165,6 @@ export class AppShell {
     }
   }
 
-  protected onSignedOut(): void {
-    this.modalOpen.set(false);
-    this.#notAvailable('Sign out');
-  }
-
   protected expandSidebar(): void {
     this.#sidebar.set(true);
   }

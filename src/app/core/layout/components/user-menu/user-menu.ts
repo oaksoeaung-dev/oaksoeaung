@@ -16,7 +16,6 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { HugeiconsIconComponent, IconSvgObject } from '@hugeicons/angular';
 import {
   ComputerIcon,
-  Logout01Icon,
   Moon02Icon,
   Sun03Icon,
   Tick02Icon,
@@ -54,9 +53,7 @@ export class UserMenu {
   readonly theme = model.required<ThemeMode>();
 
   readonly activated = output<NavItem>();
-  readonly signedOut = output<void>();
 
-  protected readonly signOutIcon = Logout01Icon;
   protected readonly checkIcon = Tick02Icon;
   protected readonly moreIcon = UnfoldMoreIcon;
   protected readonly themes: ThemeOption[] = [

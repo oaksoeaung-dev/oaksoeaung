@@ -9,6 +9,6 @@ export const ACCOUNT_ITEMS: NavItem[] = [
 ];
 
 export const ACCOUNT: UserAccount = {
-  name: 'Alex Morgan',
-  email: 'alex.morgan@example.com',
+  name: 'Oak Soe Aung',
+  email: 'oaksoeaung.dev@gmail.com',
 };
