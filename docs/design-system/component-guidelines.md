@@ -870,7 +870,7 @@ interface NavGroup {
 
 - The trail is derived from the menu in `nav-items.ts` and the current URL: the group label, then each parent item, then the page. It is not written per page.
 - An item with a `path` is a link. A group label or a parent with no page of its own is plain text.
-- A page that sits below a menu item, such as the page that adds or edits one record of a list, is added as the last item, named by the title of its route. The menu item before it is then a link, and is the way back to the list. Such a page carries no "back" link of its own above its title. The first editor had one, an underlined "Submission forms" link, and it was replaced on 2026-12-26 after the Supabase and Vercel design systems were looked at: both put the way back in the breadcrumb, and neither has a back link.
+- A page that sits below a menu item, such as the page that adds or edits one record of a list, is added as the last item, named by the title of its route. The menu item before it is then a link, and is the way back to the list. Such a page carries no "back" link of its own above its title. This was decided on 2026-12-26 after the Supabase and Vercel design systems were looked at: both put the way back in the breadcrumb, and neither has a back link.
 - Links take `on-surface` on hover.
 - In a narrow container the levels between home and the current page collapse into one ellipsis button. Its tooltip lists the hidden levels and opens on hover, on keyboard focus, and on click. The breadcrumb is a container, and the thresholds come from the width of the menu's labels: a trail with one such level collapses below 16rem, and a deeper one below 22rem.
 - Every level comes from the menu, so a collapsed link stays reachable from the sidebar.
@@ -1260,7 +1260,7 @@ The focus indicator sits inside the item. The tallest element sets the item's he
 - A deadline within seven days carries a `warning` badge that counts the days: "5 days left".
 - A cell may list a few short items one to a line, where all of them must be seen without a tooltip. The row grows with it. It is the one exception to the rule that a cell stays on one line.
 - The key value is one line, truncated at a maximum width, with `[appOverflowTooltip]` (`src/app/shared/directives/overflow-tooltip.ts`). While the text is cut, the directive makes it a tab stop and shows the full text in a tooltip, on hover and on keyboard focus. Text that fits gets neither. Without a maximum, one long name made the pinned column wider than the region and hid every other column.
-- Columns give way before the table scrolls. The scrolling region is a container, and a lower-priority column is `hidden @min-[…]:table-cell` on its `th` and `td`. The submission forms table drops Access below 55rem and Type below 42rem, and narrows the name to 256px and 192px at the same steps. A legend that explains a column is hidden with it.
+- Columns give way before the table scrolls. The scrolling region is a container, and a lower-priority column is `hidden @min-[…]:table-cell` on its `th` and `td`. A legend that explains a column is hidden with it.
 - A pinned column draws a 1px `outline` edge on its inner side while columns are scrolled under it, and none when nothing is hidden. It is a scroll-driven animation in `_table.scss`, so it needs no script.
 - A scrolling region with no pinned trailing column takes `scroll-hint-end` (`src/theme/patterns/scroll-hint.css`): the trailing `space300` fades out while there is more to scroll to, and not when the end is reached.
 - A list keeps its search, filter, sort, page, and page size in the URL query, written with `Location.replaceState` so that typing adds no history entries. Back from a record, a reload, and a shared link all return to the same rows. A page number past the end shows the last page.
@@ -1350,7 +1350,7 @@ The code is in `src/app/core/notifications/`: the `Toaster` service, the `app-to
 
 ### Lists that can be reordered
 
-**[Project]** A list whose order the user sets is one list box with a row for each item, moved by drag and drop with the Angular CDK (`cdkDropList`, `cdkDrag`, and `cdkDragHandle` from `@angular/cdk/drag-drop`). The first is the column headings of an order form, in `src/app/features/submission-form/components/item-display-section/`.
+**[Project]** A list whose order the user sets is one list box with a row for each item, moved by drag and drop with the Angular CDK (`cdkDropList`, `cdkDrag`, and `cdkDragHandle` from `@angular/cdk/drag-drop`).
 
 - The list box is drawn like the select panel: `surface` in light and `surface-container` in dark, a 1px `outline-variant` border, `corner-medium`, `space50` padding. Each row is `corner-small` with `space50` padding and the option hover fill, and holds a drag handle at the leading edge, then the item's own content, then its remove button where it can be removed. Separate boxes, one for each item, were built first on 2026-12-26, and the product owner asked for one list box.
 - The handle is an icon button with the Hugeicons `DragDropVerticalIcon`. Only the handle drags, so text in the box can still be selected, and the drag is locked to the list's axis.
@@ -1680,7 +1680,6 @@ Hooks for what the stylesheet cannot infer:
 - A root menu and a submenu need different offsets, and Angular Material gives their panels the same classes. The theme tells them apart by the backdrop the CDK overlay adds only for a root menu. A context menu has no backdrop and is placed like a submenu, next to the pointer.
 - An item that deletes is the last one, after a `mat-divider`, and carries `class="destructive"`, which puts its label and icon in `error`.
 - A context menu (`matContextMenuTriggerFor`) is never the only way to reach its actions. Put an icon button on the same element that opens the same menu, because a secondary click is not available to keyboard and many touch users.
-- A menu built from data uses `app-nested-menu` in `features/components/components/nested-menu/`, which renders one level and itself for each branch. Its tree type is `MenuNode` in `models/menu.model.ts`.
 - Keep nesting to two levels where the content allows.
 
 ---
