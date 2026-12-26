@@ -5,7 +5,7 @@
 <div class="flex flex-col gap-6">
   <section class="flex flex-col gap-3">
     <h2 class="text-title-md">Variants</h2>
-    <div class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2 large:grid-cols-3">
+    <div class="grid gap-(--osa-sys-layout-gutter) medium:grid-cols-2 large:grid-cols-3">
       @for (variant of variants; track variant.appearance) {
         <mat-card [appearance]="variant.appearance">
           <mat-card-header>
@@ -22,7 +22,7 @@
 
   <section class="flex flex-col gap-3">
     <h2 class="text-title-md">Parts</h2>
-    <div class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2 extra-large:grid-cols-4">
+    <div class="grid gap-(--osa-sys-layout-gutter) medium:grid-cols-2 extra-large:grid-cols-4">
       <mat-card appearance="outlined">
         <mat-card-header>
           <h3 matCardTitle>Header and actions</h3>

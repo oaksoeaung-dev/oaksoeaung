@@ -2,9 +2,9 @@
   --font-*: initial;
   --font-plain: var(--mat-sys-body-large-font);
   --font-brand: var(--mat-sys-display-large-font);
-  --font-mono: var(--oem-sys-typeface-mono);
+  --font-mono: var(--osa-sys-typeface-mono);
   --default-font-family: var(--mat-sys-body-large-font);
-  --default-mono-font-family: var(--oem-sys-typeface-mono);
+  --default-mono-font-family: var(--osa-sys-typeface-mono);
 
   --font-weight-*: initial;
   --font-weight-regular: var(--mat-sys-body-large-weight);

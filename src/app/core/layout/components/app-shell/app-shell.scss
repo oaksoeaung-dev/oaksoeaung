@@ -1,13 +1,13 @@
 @use '@angular/material' as mat;
 
-@property --oem-sidebar-width {
+@property --osa-sidebar-width {
   syntax: '<length>';
   inherits: true;
   initial-value: 256px;
 }
 
 :host {
-  --oem-sidebar-width: 16rem;
+  --osa-sidebar-width: 16rem;
 
   display: flex;
   flex-direction: column;
@@ -15,7 +15,7 @@
 
   @include mat.sidenav-overrides(
     (
-      container-width: var(--oem-sidebar-width),
+      container-width: var(--osa-sidebar-width),
       container-background-color: var(--mat-sys-surface),
       container-divider-color: var(--mat-sys-outline-variant),
       container-text-color: var(--mat-sys-on-surface),
@@ -28,16 +28,16 @@
   );
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: --oem-sidebar-width var(--oem-sys-duration-medium2) var(--oem-sys-easing-standard);
+    transition: --osa-sidebar-width var(--osa-sys-duration-medium2) var(--osa-sys-easing-standard);
   }
 }
 
 :host(.is-collapsed) {
-  --oem-sidebar-width: calc(var(--oem-sys-space600) + 1px);
+  --osa-sidebar-width: calc(var(--osa-sys-space600) + 1px);
 }
 
 :host(.is-modal) {
-  --oem-sidebar-width: min(18rem, calc(100vw - var(--oem-sys-space700)));
+  --osa-sidebar-width: min(18rem, calc(100vw - var(--osa-sys-space700)));
 
   transition: none;
 
@@ -56,10 +56,10 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--oem-sys-space100);
+  gap: var(--osa-sys-space100);
   box-sizing: border-box;
-  block-size: var(--oem-sys-space600);
-  padding-inline: var(--oem-sys-layout-margin);
+  block-size: var(--osa-sys-space600);
+  padding-inline: var(--osa-sys-layout-margin);
   border-block-end: 1px solid var(--mat-sys-outline-variant);
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
@@ -67,7 +67,7 @@
 
 :host(.is-modal) .topbar {
   padding-inline-start: calc(
-    var(--oem-sys-layout-margin) - (var(--oem-sys-space350) - var(--oem-sys-space175)) / 2
+    var(--osa-sys-layout-margin) - (var(--osa-sys-space350) - var(--osa-sys-space175)) / 2
   );
 }
 
@@ -75,16 +75,16 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--oem-sys-space50);
+  gap: var(--osa-sys-space50);
   box-sizing: border-box;
-  block-size: var(--oem-sys-space600);
-  padding-inline: var(--oem-sys-space100) var(--oem-sys-space150);
+  block-size: var(--osa-sys-space600);
+  padding-inline: var(--osa-sys-space100) var(--osa-sys-space150);
 
   &::after {
     content: '';
     flex: none;
     inline-size: 1px;
-    margin-inline-start: calc(var(--oem-sys-space50) * -1);
+    margin-inline-start: calc(var(--osa-sys-space50) * -1);
   }
 }
 
@@ -92,16 +92,16 @@
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: var(--oem-sys-space350);
-  block-size: var(--oem-sys-space350);
+  inline-size: var(--osa-sys-space350);
+  block-size: var(--osa-sys-space350);
   border-radius: var(--mat-sys-corner-small);
   background-color: var(--mat-sys-primary);
   color: var(--mat-sys-on-primary);
 
   &::before {
     content: '';
-    inline-size: var(--oem-sys-space250);
-    block-size: var(--oem-sys-space250);
+    inline-size: var(--osa-sys-space250);
+    block-size: var(--osa-sys-space250);
     background-color: currentColor;
     mask: url('../../../../../../public/images/logo.svg') center / contain no-repeat;
 
@@ -115,10 +115,10 @@
   display: flex;
   flex: 1;
   align-items: center;
-  gap: var(--oem-sys-space100);
+  gap: var(--osa-sys-space100);
   min-inline-size: 0;
-  min-block-size: var(--oem-sys-space400);
-  padding-inline: var(--oem-sys-space25) var(--oem-sys-space75);
+  min-block-size: var(--osa-sys-space400);
+  padding-inline: var(--osa-sys-space25) var(--osa-sys-space75);
   overflow: hidden;
   border-radius: var(--mat-sys-corner-small);
   color: inherit;
@@ -126,13 +126,13 @@
   white-space: nowrap;
 
   &:focus-visible {
-    outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-    outline-offset: var(--oem-sys-focus-indicator-inner-offset);
+    outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+    outline-offset: var(--osa-sys-focus-indicator-inner-offset);
   }
 }
 
 :host(.is-collapsed) .side-head {
-  padding-inline: var(--oem-sys-space125);
+  padding-inline: var(--osa-sys-space125);
 
   &::after {
     content: none;
@@ -144,8 +144,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: var(--oem-sys-space350);
-  block-size: var(--oem-sys-space350);
+  inline-size: var(--osa-sys-space350);
+  block-size: var(--osa-sys-space350);
   padding: 0;
   border: 0;
   border-radius: var(--mat-sys-corner-small);
@@ -160,19 +160,19 @@
     border-radius: inherit;
     background-color: currentColor;
     opacity: 0;
-    transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+    transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
   }
 
   &:focus-visible {
-    outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-    outline-offset: var(--oem-sys-focus-indicator-outer-offset);
+    outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+    outline-offset: var(--osa-sys-focus-indicator-outer-offset);
   }
 }
 
 .expand-mark,
 .expand-icon {
   grid-area: 1 / 1;
-  transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+  transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
 }
 
 .expand-icon {
@@ -215,35 +215,35 @@
 }
 
 .nav-group {
-  padding-block: var(--oem-sys-space100);
-  padding-inline: var(--oem-sys-space100) 0;
+  padding-block: var(--osa-sys-space100);
+  padding-inline: var(--osa-sys-space100) 0;
 }
 
 :host(.is-collapsed) .nav-group {
-  padding-inline-end: var(--oem-sys-space100);
+  padding-inline-end: var(--osa-sys-space100);
 }
 
 .side-foot {
   flex: none;
-  padding-block: var(--oem-sys-space100);
-  padding-inline: var(--oem-sys-space100) var(--oem-sys-space150);
+  padding-block: var(--osa-sys-space100);
+  padding-inline: var(--osa-sys-space100) var(--osa-sys-space150);
 }
 
 :host(.is-collapsed) .side-foot {
-  padding-inline-end: var(--oem-sys-space100);
+  padding-inline-end: var(--osa-sys-space100);
 }
 
 .group-label {
   display: flex;
   flex: none;
   align-items: center;
-  block-size: var(--oem-sys-space350);
+  block-size: var(--osa-sys-space350);
   overflow: hidden;
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      block-size var(--oem-sys-duration-medium2) var(--oem-sys-easing-standard),
-      opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+      block-size var(--osa-sys-duration-medium2) var(--osa-sys-easing-standard),
+      opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
   }
 }
 
@@ -271,13 +271,13 @@
 
 .skip-link {
   position: fixed;
-  inset-block-start: var(--oem-sys-space100);
-  inset-inline-start: var(--oem-sys-space100);
+  inset-block-start: var(--osa-sys-space100);
+  inset-inline-start: var(--osa-sys-space100);
   z-index: 3;
   display: flex;
   align-items: center;
-  min-block-size: var(--oem-sys-space350);
-  padding-inline: var(--oem-sys-space150);
+  min-block-size: var(--osa-sys-space350);
+  padding-inline: var(--osa-sys-space150);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--mat-sys-corner-small);
   background-color: var(--mat-sys-surface);
@@ -300,8 +300,8 @@
 }
 
 .main:focus-visible {
-  outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-  outline-offset: var(--oem-sys-focus-indicator-inner-offset);
+  outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+  outline-offset: var(--osa-sys-focus-indicator-inner-offset);
 }
 
 .page-loading {

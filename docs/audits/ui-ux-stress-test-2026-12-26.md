@@ -1,4 +1,4 @@
-# UI/UX stress test: OEM UI
+# UI/UX stress test: Oak Soe Aung
 
 Audit date: 2026-12-26. Branch `angular-material-setup` at `d6a5585`. The audit itself changed no code. The findings were then worked through on the same day: [section 8](#8-resolution) says what was done for each.
 
@@ -55,7 +55,7 @@ None found.
 
 | ID | Finding | Where | Evidence |
 | --- | --- | --- | --- |
-| H1 | **No not-found page.** An unknown URL renders an empty content area with only the Home icon in the top bar. The URL is silently rewritten to `/`, the tab title falls back to `OemUi`, and the console logs `NG04002: Cannot match any routes`. `/components` and `/foundations` (valid prefixes with no page) are blank too, and keep their URL. The user gets no message and no way forward except the sidebar. | App routes | [01](./ui-ux-stress-test-2026-12-26/01-unknown-route-blank.png) |
+| H1 | **No not-found page.** An unknown URL renders an empty content area with only the Home icon in the top bar. The URL is silently rewritten to `/`, the tab title falls back to `Oaksoeaung`, and the console logs `NG04002: Cannot match any routes`. `/components` and `/foundations` (valid prefixes with no page) are blank too, and keep their URL. The user gets no message and no way forward except the sidebar. | App routes | [01](./ui-ux-stress-test-2026-12-26/01-unknown-route-blank.png) |
 | H2 | **A long form name makes the table unreadable.** The name cell does not wrap, and the name column is sticky. With a 110-character name the sticky column grows wider than the table region, so Type, Opens, and Closes slide underneath it and cannot be seen at any scroll position. One long name on a page hides those columns for every row on that page. With an unbroken 215-character name the first column measured 1929px and the table 2500px. Nothing limits name length in the editor or the clone dialog (see M10). | Submission forms list, 600px and wider | [02](./ui-ux-stress-test-2026-12-26/02-long-name-hides-columns.png), [03](./ui-ux-stress-test-2026-12-26/03-unbroken-name-and-toast-over-actions.png) |
 | H3 | **The Closes column is cut mid-value at tablet widths, with seed data.** At 600px and 840px the sticky actions column covers the right part of Closes: dates read "31 Dec 2" and "15 Jan 202", and the badge reads "5 days l". The Access column is fully off-screen. There is no shadow, fade, or other hint that the table scrolls sideways, and the "Access: V view…" legend above refers to a column that is not visible. A clipped date looks like a wrong date. | Submission forms list, seen at 600 and 840px (1200px is fine) | [04](./ui-ux-stress-test-2026-12-26/04-list-840-closes-clipped.png), [05](./ui-ux-stress-test-2026-12-26/05-list-600-closes-clipped.png) |
 | H4 | **High contrast makes the current page in the sidebar unreadable.** Under `prefers-contrast: more` the selected navigation item is white text on a pale blue fill: 1.59:1 against a 4.5:1 requirement (axe `color-contrast`, serious). It happens on every route. The mode a user turns on to see better removes "where am I". | Sidebar, all routes | [06](./ui-ux-stress-test-2026-12-26/06-more-contrast-selected-nav.png) |
@@ -391,7 +391,7 @@ Worked through on 2026-12-26, after the audit. Sections 1 to 7 describe the appl
 
 | ID | Status | What was done |
 | --- | --- | --- |
-| L1 | Fixed | Titles read "Button · OEM UI". The editor's title and breadcrumb take the form's name once it has loaded. |
+| L1 | Fixed | Titles read "Button · Oak Soe Aung". The editor's title and breadcrumb take the form's name once it has loaded. |
 | L2 | Fixed | The collapsed state is remembered. |
 | L3 | Fixed | Scroll position is restored on Back and Forward. A page that loads its content after the navigation, such as the list, can only restore as far as it is tall at that moment. |
 | L4 | Fixed | A "Skip to content" link is the first tab stop. |

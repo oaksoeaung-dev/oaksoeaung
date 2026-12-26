@@ -18,7 +18,7 @@
         <p class="max-w-[60ch] text-body-md text-on-surface-variant">{{ group.description }}</p>
       </div>
       <ul
-        class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2 large:grid-cols-3 extra-large:grid-cols-4"
+        class="grid gap-(--osa-sys-layout-gutter) medium:grid-cols-2 large:grid-cols-3 extra-large:grid-cols-4"
       >
         @for (swatch of group.swatches; track swatch.title) {
           <li class="min-w-0">
@@ -38,7 +38,7 @@
         38% for its content and 12% for a filled container, whatever its colors were.
       </p>
     </div>
-    <ul class="grid gap-(--oem-sys-layout-gutter) grid-cols-2 large:grid-cols-4">
+    <ul class="grid gap-(--osa-sys-layout-gutter) grid-cols-2 large:grid-cols-4">
       @for (layer of layers; track layer.token) {
         <li class="flex min-w-0 flex-col overflow-hidden rounded-md border border-outline-variant">
           <div class="flex min-h-14 items-end p-3" [class]="layer.utility">
@@ -68,7 +68,7 @@
       <p class="max-w-[60ch] text-body-md text-on-surface-variant">{{ reserved.description }}</p>
     </div>
     <ul
-      class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2 large:grid-cols-3 extra-large:grid-cols-4"
+      class="grid gap-(--osa-sys-layout-gutter) medium:grid-cols-2 large:grid-cols-3 extra-large:grid-cols-4"
     >
       @for (swatch of reserved.swatches; track swatch.title) {
         <li class="min-w-0">

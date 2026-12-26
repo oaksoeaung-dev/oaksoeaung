@@ -177,7 +177,7 @@ The design system is `docs/design-system/`. It follows Material Design 3 and use
 - Take every color, type style, corner radius, shadow, spacing step, duration, and easing from a documented token. Do NOT hard-code a value where a token or rule exists.
 - Follow `docs/design-system/implementation-guidelines.md` for how the rules are written in code.
 - If the documentation does not cover a requirement, check https://m3.material.io, decide what serves usability and the product, and record the decision in the relevant file in the same change. Do NOT invent a value silently.
-- Add a token only by the rules in `docs/design-system/design-tokens.md`. Project tokens use the `--oem-` prefix. Do NOT create a name under `--mat-`.
+- Add a token only by the rules in `docs/design-system/design-tokens.md`. Project tokens use the `--osa-` prefix. Do NOT create a name under `--mat-`.
 - Do NOT follow Material 3 where it conflicts with usability, accessibility, or the product. Record the deviation and its reason in the relevant file.
 - Design mobile first. Design and build the smallest window (320px, one column) first and complete, then add to it for each larger breakpoint in turn, with `min-width` only. Do NOT start from the desktop layout and shrink it. The steps are in `docs/design-system/responsive-layout.md`, section 1.1.
 - A design rule lives only in `docs/design-system/`. Change it there, and do NOT restate it in this file.

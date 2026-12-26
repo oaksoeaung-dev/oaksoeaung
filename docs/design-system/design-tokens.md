@@ -55,9 +55,9 @@ M3 describes component tokens as in development.
 | --- | --- | --- | --- |
 | Reference | Sass: the palette maps and the `typography` configuration passed to `mat.theme`. Compile time only. | none | [AM] |
 | System | CSS custom properties emitted by `mat.theme` | `--mat-sys-` | [AM] |
-| System, extended | CSS custom properties for foundations Angular Material does not cover | `--oem-sys-` | [Project] |
+| System, extended | CSS custom properties for foundations Angular Material does not cover | `--osa-sys-` | [Project] |
 | Component, library | CSS custom properties set through `mat.<component>-overrides` | `--mat-<component>-` | [AM] |
-| Component, custom | CSS custom properties of components this project builds | `--oem-<component>-` | [Project] |
+| Component, custom | CSS custom properties of components this project builds | `--osa-<component>-` | [Project] |
 | Aliases | Utility classes mapped onto system tokens | Tailwind's theme namespaces | [Project] |
 
 Rules that hold the layers together:
@@ -65,7 +65,7 @@ Rules that hold the layers together:
 - A layer reads only from the layer above it. A component style reads system tokens, or its own component tokens. It never reads a palette tone.
 - A system token holds a value or refers to a reference value. A component token refers to a system token.
 - An alias holds no value of its own. It always points to a system token.
-- **`--mat-*` belongs to Angular Material. `--oem-*` belongs to this project.** The project never invents a name under `--mat-`, so an official token can always be told from an extension, and a future Angular Material release cannot collide with a project name.
+- **`--mat-*` belongs to Angular Material. `--osa-*` belongs to this project.** The project never invents a name under `--mat-`, so an official token can always be told from an extension, and a future Angular Material release cannot collide with a project name.
 
 ---
 
@@ -126,22 +126,22 @@ These follow M3's component tokens (`md.comp.elevated-card.container.color`) wit
 
 ### 3.4 Naming rules for project tokens [Project]
 
-**System extensions.** The prefix is `--oem-sys-`.
+**System extensions.** The prefix is `--osa-sys-`.
 
 1. If M3 defines the token, the name is M3's token with `md.sys.<category>.` removed and the rest joined with hyphens. This is the same rule Angular Material applies, so an extension reads like its neighbors.
 
    | M3 token | Project token |
    | --- | --- |
-   | `md.sys.motion.duration.short1` | `--oem-sys-duration-short1` |
-   | `md.sys.motion.easing.emphasized.decelerate` | `--oem-sys-easing-emphasized-decelerate` |
-   | `md.sys.measurement.space200` | `--oem-sys-space200` |
-   | `md.sys.state.focus-indicator.thickness` | `--oem-sys-focus-indicator-thickness` |
-   | `md.sys.shape.corner.large-increased` | `--oem-sys-corner-large-increased` |
+   | `md.sys.motion.duration.short1` | `--osa-sys-duration-short1` |
+   | `md.sys.motion.easing.emphasized.decelerate` | `--osa-sys-easing-emphasized-decelerate` |
+   | `md.sys.measurement.space200` | `--osa-sys-space200` |
+   | `md.sys.state.focus-indicator.thickness` | `--osa-sys-focus-indicator-thickness` |
+   | `md.sys.shape.corner.large-increased` | `--osa-sys-corner-large-increased` |
 
-2. If M3 does not define it, the name is `--oem-sys-<group>-<name>`, with the group word first: `--oem-sys-layout-margin`, `--oem-sys-disabled-content-opacity`.
+2. If M3 does not define it, the name is `--osa-sys-<group>-<name>`, with the group word first: `--osa-sys-layout-margin`, `--osa-sys-disabled-content-opacity`.
 3. A color extension follows the role grammar: `<name>`, `on-<name>`, `<name>-container`, `on-<name>-container`.
 
-**Component tokens.** The prefix is `--oem-<component>-`, and the rest follows Angular Material's grammar in section 3.3, with the same vocabulary:
+**Component tokens.** The prefix is `--osa-<component>-`, and the rest follows Angular Material's grammar in section 3.3, with the same vocabulary:
 
 | Slot | Vocabulary |
 | --- | --- |
@@ -153,7 +153,7 @@ These follow M3's component tokens (`md.comp.elevated-card.container.color`) wit
 General rules:
 
 - Lowercase, hyphen-separated, in English.
-- A name says what the token is for, never what its value is. `--oem-sys-success-container`, not `--oem-sys-green-100`. `--oem-data-table-header-container-color`, not `--oem-data-table-gray`.
+- A name says what the token is for, never what its value is. `--osa-sys-success-container`, not `--osa-sys-green-100`. `--osa-data-table-header-container-color`, not `--osa-data-table-gray`.
 - No abbreviations beyond those Angular Material uses.
 - No name under `--mat-`.
 - No second naming system. Do not add `--color-*`, `--spacing-*`, `--app-*`, or `$variables` that duplicate tokens. The utility aliases in [implementation-guidelines.md](./implementation-guidelines.md#3-utility-classes-and-aliases) are the one exception, and they hold no values.
@@ -248,86 +248,86 @@ See [interaction-and-motion.md](./interaction-and-motion.md#3-state-layers).
 ```css
 html {
   /* Motion: easing (M3 values) */
-  --oem-sys-easing-standard: cubic-bezier(0.2, 0, 0, 1);
-  --oem-sys-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
-  --oem-sys-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
-  --oem-sys-easing-emphasized: var(--oem-sys-easing-standard);
-  --oem-sys-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --oem-sys-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
-  --oem-sys-easing-linear: cubic-bezier(0, 0, 1, 1);
+  --osa-sys-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --osa-sys-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --osa-sys-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --osa-sys-easing-emphasized: var(--osa-sys-easing-standard);
+  --osa-sys-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --osa-sys-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --osa-sys-easing-linear: cubic-bezier(0, 0, 1, 1);
 
   /* Motion: duration (M3 values) */
-  --oem-sys-duration-short1: 50ms;
-  --oem-sys-duration-short2: 100ms;
-  --oem-sys-duration-short3: 150ms;
-  --oem-sys-duration-short4: 200ms;
-  --oem-sys-duration-medium1: 250ms;
-  --oem-sys-duration-medium2: 300ms;
-  --oem-sys-duration-medium3: 350ms;
-  --oem-sys-duration-medium4: 400ms;
-  --oem-sys-duration-long1: 450ms;
-  --oem-sys-duration-long2: 500ms;
-  --oem-sys-duration-long3: 550ms;
-  --oem-sys-duration-long4: 600ms;
-  --oem-sys-duration-extra-long1: 700ms;
-  --oem-sys-duration-extra-long2: 800ms;
-  --oem-sys-duration-extra-long3: 900ms;
-  --oem-sys-duration-extra-long4: 1000ms;
+  --osa-sys-duration-short1: 50ms;
+  --osa-sys-duration-short2: 100ms;
+  --osa-sys-duration-short3: 150ms;
+  --osa-sys-duration-short4: 200ms;
+  --osa-sys-duration-medium1: 250ms;
+  --osa-sys-duration-medium2: 300ms;
+  --osa-sys-duration-medium3: 350ms;
+  --osa-sys-duration-medium4: 400ms;
+  --osa-sys-duration-long1: 450ms;
+  --osa-sys-duration-long2: 500ms;
+  --osa-sys-duration-long3: 550ms;
+  --osa-sys-duration-long4: 600ms;
+  --osa-sys-duration-extra-long1: 700ms;
+  --osa-sys-duration-extra-long2: 800ms;
+  --osa-sys-duration-extra-long3: 900ms;
+  --osa-sys-duration-extra-long4: 1000ms;
 
   /* Spacing (M3 scale, in rem) */
-  --oem-sys-space0: 0;
-  --oem-sys-space25: 0.125rem;
-  --oem-sys-space50: 0.25rem;
-  --oem-sys-space75: 0.375rem;
-  --oem-sys-space100: 0.5rem;
-  --oem-sys-space125: 0.625rem;
-  --oem-sys-space150: 0.75rem;
-  --oem-sys-space175: 0.875rem;
-  --oem-sys-space200: 1rem;
-  --oem-sys-space250: 1.25rem;
-  --oem-sys-space300: 1.5rem;
-  --oem-sys-space350: 1.75rem;
-  --oem-sys-space400: 2rem;
-  --oem-sys-space450: 2.25rem;
-  --oem-sys-space500: 2.5rem;
-  --oem-sys-space600: 3rem;
-  --oem-sys-space700: 3.5rem;
-  --oem-sys-space800: 4rem;
-  --oem-sys-space900: 4.5rem;
+  --osa-sys-space0: 0;
+  --osa-sys-space25: 0.125rem;
+  --osa-sys-space50: 0.25rem;
+  --osa-sys-space75: 0.375rem;
+  --osa-sys-space100: 0.5rem;
+  --osa-sys-space125: 0.625rem;
+  --osa-sys-space150: 0.75rem;
+  --osa-sys-space175: 0.875rem;
+  --osa-sys-space200: 1rem;
+  --osa-sys-space250: 1.25rem;
+  --osa-sys-space300: 1.5rem;
+  --osa-sys-space350: 1.75rem;
+  --osa-sys-space400: 2rem;
+  --osa-sys-space450: 2.25rem;
+  --osa-sys-space500: 2.5rem;
+  --osa-sys-space600: 3rem;
+  --osa-sys-space700: 3.5rem;
+  --osa-sys-space800: 4rem;
+  --osa-sys-space900: 4.5rem;
 
   /* Focus indicator (M3 values) */
-  --oem-sys-focus-indicator-thickness: 3px;
-  --oem-sys-focus-indicator-outer-offset: 2px;
-  --oem-sys-focus-indicator-inner-offset: -3px;
-  --oem-sys-focus-indicator-color: var(--mat-sys-secondary);
+  --osa-sys-focus-indicator-thickness: 3px;
+  --osa-sys-focus-indicator-outer-offset: 2px;
+  --osa-sys-focus-indicator-inner-offset: -3px;
+  --osa-sys-focus-indicator-color: var(--mat-sys-secondary);
 
   /* Disabled state (Angular Material values) */
-  --oem-sys-disabled-content-opacity: 0.38;
-  --oem-sys-disabled-container-opacity: 0.12;
+  --osa-sys-disabled-content-opacity: 0.38;
+  --osa-sys-disabled-container-opacity: 0.12;
 
   /* Layout (M3 margins and pane widths; the gutter is a project value) */
-  --oem-sys-layout-margin: var(--oem-sys-space200);
-  --oem-sys-layout-gutter: var(--oem-sys-space200);
-  --oem-sys-layout-pane-spacer: var(--oem-sys-space300);
-  --oem-sys-layout-pane-fixed-width: 360px;
+  --osa-sys-layout-margin: var(--osa-sys-space200);
+  --osa-sys-layout-gutter: var(--osa-sys-space200);
+  --osa-sys-layout-pane-spacer: var(--osa-sys-space300);
+  --osa-sys-layout-pane-fixed-width: 360px;
 
   /* Field text on iOS, where a smaller field makes Safari zoom the page */
-  --oem-sys-touch-field-text-size: 1rem;
+  --osa-sys-touch-field-text-size: 1rem;
 
   /* Typeface */
-  --oem-sys-typeface-mono: ui-monospace, 'Roboto Mono', monospace;
+  --osa-sys-typeface-mono: ui-monospace, 'Roboto Mono', monospace;
 
   /* Selection and options (project values) */
-  --oem-sys-selected-container: light-dark(
+  --osa-sys-selected-container: light-dark(
     color-mix(in srgb, var(--mat-sys-secondary-container) 25%, transparent),
     color-mix(in srgb, var(--mat-sys-secondary-container) 40%, transparent)
   );
-  --oem-sys-on-selected-container: var(--mat-sys-on-secondary-container);
-  --oem-sys-option-hover-color: light-dark(
+  --osa-sys-on-selected-container: var(--mat-sys-on-secondary-container);
+  --osa-sys-option-hover-color: light-dark(
     color-mix(in srgb, var(--mat-sys-on-surface) 6%, transparent),
     color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent)
   );
-  --oem-sys-option-focus-color: light-dark(
+  --osa-sys-option-focus-color: light-dark(
     color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent),
     color-mix(in srgb, var(--mat-sys-on-surface) 14%, transparent)
   );
@@ -352,14 +352,14 @@ The total was written as 52 before 2026-12-25, one short of the 53 its rows adde
 
 ### 5.2 Reserved names
 
-Names agreed in advance for tokens that are not defined yet. Do not use them until they are defined and this file is updated. The semantic colors `--oem-sys-success`, `--oem-sys-warning`, and `--oem-sys-info`, each with its `on-`, `-container`, and `on-…-container` roles, were on this list and are now defined: see [color-system.md](./color-system.md#92-in-this-project-project). Their utilities are `bg-success-container`, `text-on-success-container`, and the same pattern for the other roles.
+Names agreed in advance for tokens that are not defined yet. Do not use them until they are defined and this file is updated. The semantic colors `--osa-sys-success`, `--osa-sys-warning`, and `--osa-sys-info`, each with its `on-`, `-container`, and `on-…-container` roles, were on this list and are now defined: see [color-system.md](./color-system.md#92-in-this-project-project). Their utilities are `bg-success-container`, `text-on-success-container`, and the same pattern for the other roles.
 
 | Names | For | Blocked on |
 | --- | --- | --- |
-| `--oem-sys-chart-*` | Categorical chart colors | A charting requirement |
-| `--oem-sys-corner-large-increased`, `--oem-sys-corner-extra-large-increased`, `--oem-sys-corner-extra-extra-large` | M3 Expressive corner steps (20px, 32px, 48px) | A design that needs them |
-| `--oem-sys-spring-<speed>-<type>-easing`, `--oem-sys-spring-<speed>-<type>-duration` | M3 motion physics | Adopting motion physics. See [interaction-and-motion.md](./interaction-and-motion.md#10-motion-physics-recorded-for-later-m3). |
-| `--oem-sys-z-*` | Shared stacking values | A need shared by more than one component |
+| `--osa-sys-chart-*` | Categorical chart colors | A charting requirement |
+| `--osa-sys-corner-large-increased`, `--osa-sys-corner-extra-large-increased`, `--osa-sys-corner-extra-extra-large` | M3 Expressive corner steps (20px, 32px, 48px) | A design that needs them |
+| `--osa-sys-spring-<speed>-<type>-easing`, `--osa-sys-spring-<speed>-<type>-duration` | M3 motion physics | Adopting motion physics. See [interaction-and-motion.md](./interaction-and-motion.md#10-motion-physics-recorded-for-later-m3). |
+| `--osa-sys-z-*` | Shared stacking values | A need shared by more than one component |
 
 ### 5.3 Breakpoints are not tokens
 
@@ -388,10 +388,10 @@ A component built in this project uses the same pattern: its own token first, a 
 
 ```css
 .stat-card {
-  background: var(--oem-stat-card-container-color, var(--mat-sys-surface-container-low));
-  color: var(--oem-stat-card-label-text-color, var(--mat-sys-on-surface));
-  border-radius: var(--oem-stat-card-container-shape, var(--mat-sys-corner-medium));
-  padding: var(--oem-stat-card-container-padding, var(--oem-sys-space200));
+  background: var(--osa-stat-card-container-color, var(--mat-sys-surface-container-low));
+  color: var(--osa-stat-card-label-text-color, var(--mat-sys-on-surface));
+  border-radius: var(--osa-stat-card-container-shape, var(--mat-sys-corner-medium));
+  padding: var(--osa-stat-card-container-padding, var(--osa-sys-space200));
 }
 
 .stat-card__value {
@@ -404,8 +404,8 @@ A context restyles it by setting the token, without touching the component:
 
 ```css
 .dashboard--highlight {
-  --oem-stat-card-container-color: var(--mat-sys-primary-container);
-  --oem-stat-card-label-text-color: var(--mat-sys-on-primary-container);
+  --osa-stat-card-container-color: var(--mat-sys-primary-container);
+  --osa-stat-card-label-text-color: var(--mat-sys-on-primary-container);
 }
 ```
 
@@ -419,7 +419,7 @@ When a custom component gets a token:
 
 Rules:
 
-- The fallback is always a system token (`--mat-sys-*` or `--oem-sys-*`), never a literal, unless no system token can express it, as with a height.
+- The fallback is always a system token (`--mat-sys-*` or `--osa-sys-*`), never a literal, unless no system token can express it, as with a height.
 - Do not declare component tokens with default values at the root. The default lives in the fallback, where it is read. This is how Angular Material works, and it keeps the root free of hundreds of declarations.
 - A token that sets a color has a partner for the content on it. If `container-color` can change, so can `label-text-color`, and they are changed together.
 - Component tokens are part of the component's public interface. List them in [component-guidelines.md](./component-guidelines.md) under the component, and do not rename them casually.
@@ -445,7 +445,7 @@ The role-to-tone mapping that produces the light and dark values is in [color-sy
 
 Rules:
 
-- A token keeps its name in every context. There is no `--mat-sys-primary-dark` and no `--oem-sys-space200-compact`. The same name resolves to a different value.
+- A token keeps its name in every context. There is no `--mat-sys-primary-dark` and no `--osa-sys-space200-compact`. The same name resolves to a different value.
 - Extension color tokens use `light-dark()` like the official ones.
 - A component never checks the context itself. It reads tokens, and the tokens already hold the right value.
 
@@ -466,9 +466,9 @@ Adding a token is a design-system change. Do it deliberately.
 
 | The value is | Layer |
 | --- | --- |
-| A raw option that system tokens choose from, needed at runtime by more than one system token | A reference value. In practice this means regenerating a palette, not adding a variable. `--oem-ref-*` is permitted only in this case and none exists today. |
-| A decision used by several components, with a purpose that has a name | System extension, `--oem-sys-*` |
-| A property of one component | Component token, `--oem-<component>-*` |
+| A raw option that system tokens choose from, needed at runtime by more than one system token | A reference value. In practice this means regenerating a palette, not adding a variable. `--osa-ref-*` is permitted only in this case and none exists today. |
+| A decision used by several components, with a purpose that has a name | System extension, `--osa-sys-*` |
+| A property of one component | Component token, `--osa-<component>-*` |
 | Used once and never themed | Not a token |
 
 ### 8.3 Adding it
@@ -496,10 +496,10 @@ A token that is in the code and not in this documentation does not exist as far 
 A duplicate is two tokens for the same decision. They drift apart, and then nobody knows which is right.
 
 - **One decision, one token.** If two tokens would always hold the same value for the same reason, they are one token.
-- **Same value is not the same decision.** `--oem-sys-layout-margin` and `--oem-sys-space200` are both 16px in a compact window. They are different decisions: one is "the page margin", which changes at a breakpoint, and the other is a step on a scale. The first refers to the second. That is correct, and it is not duplication.
-- **Do not mirror `--mat-sys-*` under another name.** No `--oem-sys-primary` that equals `--mat-sys-primary`. Use the official token.
+- **Same value is not the same decision.** `--osa-sys-layout-margin` and `--osa-sys-space200` are both 16px in a compact window. They are different decisions: one is "the page margin", which changes at a breakpoint, and the other is a step on a scale. The first refers to the second. That is correct, and it is not duplication.
+- **Do not mirror `--mat-sys-*` under another name.** No `--osa-sys-primary` that equals `--mat-sys-primary`. Use the official token.
 - **Do not create a scale beside a scale.** No second spacing scale, no second set of radii, no "small, medium, large" shadows next to the levels.
-- **Do not create a token per use.** `--oem-sys-card-gap`, `--oem-sys-form-gap`, and `--oem-sys-list-gap` that all mean "the default gap between siblings" are one token, and it already exists as a spacing step.
+- **Do not create a token per use.** `--osa-sys-card-gap`, `--osa-sys-form-gap`, and `--osa-sys-list-gap` that all mean "the default gap between siblings" are one token, and it already exists as a spacing step.
 - **Aliases are not tokens.** A utility alias points to a token. Never give an alias its own value, and never read an alias from a component stylesheet in place of the token.
 - **No Sass variables or TypeScript constants that copy token values.** Code that needs a token's value reads the custom property.
 - **Search before adding.** Search the styles for the value you are about to tokenize. If it already has a name, use it.

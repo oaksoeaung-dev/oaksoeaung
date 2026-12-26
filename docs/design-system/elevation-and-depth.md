@@ -238,7 +238,7 @@ Rules:
 - Build menus, popovers, dialogs, and tooltips with the CDK overlay (or native `popover` and `<dialog>`, which use the browser's top layer). Do not position them with a hand-written `z-index`.
 - Give a component that stacks its own children a local stacking context with `isolation: isolate`. Its internal `z-index` values then cannot escape it.
 - Inside a stacking context, use the smallest values that work: `1`, `2`, `3`. A `z-index` of `999` is a sign of a missing stacking context.
-- If shared stacking values are ever needed for the application frame, they become extension tokens under `--oem-sys-z-*` and are recorded here. None are defined today.
+- If shared stacking values are ever needed for the application frame, they become extension tokens under `--osa-sys-z-*` and are recorded here. None are defined today.
 
 ---
 

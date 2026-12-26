@@ -1,16 +1,16 @@
 :host {
-  --oem-toast-accent-color: var(--mat-sys-on-surface-variant);
-  --oem-toast-on-accent-color: var(--mat-sys-on-surface);
-  --oem-toast-action-container-color: color-mix(
+  --osa-toast-accent-color: var(--mat-sys-on-surface-variant);
+  --osa-toast-on-accent-color: var(--mat-sys-on-surface);
+  --osa-toast-action-container-color: color-mix(
     in srgb,
     var(--mat-sys-on-surface) calc(var(--mat-sys-hover-state-layer-opacity) * 100%),
     transparent
   );
-  --oem-toast-shadow-near-color: light-dark(
+  --osa-toast-shadow-near-color: light-dark(
     color-mix(in srgb, var(--mat-sys-shadow) 6%, transparent),
     color-mix(in srgb, var(--mat-sys-shadow) 35%, transparent)
   );
-  --oem-toast-shadow-far-color: light-dark(
+  --osa-toast-shadow-far-color: light-dark(
     color-mix(in srgb, var(--mat-sys-shadow) 8%, transparent),
     color-mix(in srgb, var(--mat-sys-shadow) 35%, transparent)
   );
@@ -20,18 +20,18 @@
   color: var(--mat-sys-on-surface);
   pointer-events: none;
   transform-origin: center bottom;
-  translate: 0 var(--oem-toast-stack-shift, 0);
-  scale: var(--oem-toast-depth-scale, 1);
+  translate: 0 var(--osa-toast-stack-shift, 0);
+  scale: var(--osa-toast-depth-scale, 1);
   transition:
-    scale var(--oem-sys-duration-short4) var(--oem-sys-easing-standard-decelerate),
-    translate var(--oem-sys-duration-short4) var(--oem-sys-easing-standard-decelerate),
-    opacity var(--oem-sys-duration-short4) var(--oem-sys-easing-standard);
+    scale var(--osa-sys-duration-short4) var(--osa-sys-easing-standard-decelerate),
+    translate var(--osa-sys-duration-short4) var(--osa-sys-easing-standard-decelerate),
+    opacity var(--osa-sys-duration-short4) var(--osa-sys-easing-standard);
 }
 
 :host::before {
   content: '';
   position: absolute;
-  inset: calc(var(--oem-sys-space100) * -1) 0 0;
+  inset: calc(var(--osa-sys-space100) * -1) 0 0;
   pointer-events: auto;
 }
 
@@ -53,27 +53,27 @@
 }
 
 :host([data-type='success']) {
-  --oem-toast-accent-color: var(--oem-sys-success);
-  --oem-toast-on-accent-color: var(--oem-sys-on-success);
-  --oem-toast-action-container-color: var(--oem-sys-success);
+  --osa-toast-accent-color: var(--osa-sys-success);
+  --osa-toast-on-accent-color: var(--osa-sys-on-success);
+  --osa-toast-action-container-color: var(--osa-sys-success);
 }
 
 :host([data-type='error']) {
-  --oem-toast-accent-color: var(--mat-sys-error);
-  --oem-toast-on-accent-color: var(--mat-sys-on-error);
-  --oem-toast-action-container-color: var(--mat-sys-error);
+  --osa-toast-accent-color: var(--mat-sys-error);
+  --osa-toast-on-accent-color: var(--mat-sys-on-error);
+  --osa-toast-action-container-color: var(--mat-sys-error);
 }
 
 :host([data-type='warning']) {
-  --oem-toast-accent-color: var(--oem-sys-warning);
-  --oem-toast-on-accent-color: var(--oem-sys-on-warning);
-  --oem-toast-action-container-color: var(--oem-sys-warning);
+  --osa-toast-accent-color: var(--osa-sys-warning);
+  --osa-toast-on-accent-color: var(--osa-sys-on-warning);
+  --osa-toast-action-container-color: var(--osa-sys-warning);
 }
 
 :host([data-type='info']) {
-  --oem-toast-accent-color: var(--oem-sys-info);
-  --oem-toast-on-accent-color: var(--oem-sys-on-info);
-  --oem-toast-action-container-color: var(--oem-sys-info);
+  --osa-toast-accent-color: var(--osa-sys-info);
+  --osa-toast-on-accent-color: var(--osa-sys-on-info);
+  --osa-toast-action-container-color: var(--osa-sys-info);
 }
 
 .frame {
@@ -81,9 +81,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  inline-size: var(--oem-toast-frame-width, max-content);
+  inline-size: var(--osa-toast-frame-width, max-content);
   transform-origin: center bottom;
-  scale: var(--oem-toast-scale-x, 1) var(--oem-toast-scale-y, 1);
+  scale: var(--osa-toast-scale-x, 1) var(--osa-toast-scale-y, 1);
 }
 
 :host(.is-top) .frame {
@@ -103,8 +103,8 @@
   inset-block-start: 0;
   inset-inline-start: 0;
   overflow: visible;
-  filter: drop-shadow(0 1px 0.5px var(--oem-toast-shadow-near-color))
-    drop-shadow(0 6px 4px var(--oem-toast-shadow-far-color));
+  filter: drop-shadow(0 1px 0.5px var(--osa-toast-shadow-near-color))
+    drop-shadow(0 6px 4px var(--osa-toast-shadow-far-color));
 
   @media (forced-colors: active) {
     filter: none;
@@ -116,7 +116,7 @@
 }
 
 .blob {
-  stroke: var(--oem-toast-outline-color, var(--mat-sys-outline-variant));
+  stroke: var(--osa-toast-outline-color, var(--mat-sys-outline-variant));
   stroke-width: 1px;
 
   @media (forced-colors: active) {
@@ -127,7 +127,7 @@
 
 .sheen-start {
   stop-color: var(
-    --oem-toast-container-color,
+    --osa-toast-container-color,
     light-dark(
       var(--mat-sys-surface),
       color-mix(in srgb, var(--mat-sys-surface-container) 96%, var(--mat-sys-on-surface))
@@ -137,7 +137,7 @@
 
 .sheen-end {
   stop-color: var(
-    --oem-toast-container-color,
+    --osa-toast-container-color,
     light-dark(
       color-mix(in srgb, var(--mat-sys-surface) 75%, var(--mat-sys-outline-variant)),
       var(--mat-sys-surface-container)
@@ -150,41 +150,41 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--oem-sys-space100);
+  gap: var(--osa-sys-space100);
   box-sizing: border-box;
   max-inline-size: 100%;
-  min-block-size: var(--oem-sys-space400);
-  padding-inline: var(--oem-sys-space125) var(--oem-sys-space175);
-  color: var(--oem-toast-accent-color);
+  min-block-size: var(--osa-sys-space400);
+  padding-inline: var(--osa-sys-space125) var(--osa-sys-space175);
+  color: var(--osa-toast-accent-color);
   pointer-events: auto;
-  transition: color var(--oem-sys-duration-short4) var(--oem-sys-easing-standard);
+  transition: color var(--osa-sys-duration-short4) var(--osa-sys-easing-standard);
 }
 
 .icon {
   display: block;
   flex: none;
-  inline-size: var(--oem-sys-space200);
-  block-size: var(--oem-sys-space200);
+  inline-size: var(--osa-sys-space200);
+  block-size: var(--osa-sys-space200);
 }
 
 .spinner {
   flex: none;
   box-sizing: border-box;
-  inline-size: var(--oem-sys-space150);
-  block-size: var(--oem-sys-space150);
-  margin: var(--oem-sys-space25);
+  inline-size: var(--osa-sys-space150);
+  block-size: var(--osa-sys-space150);
+  margin: var(--osa-sys-space25);
   border: 2px solid var(--mat-sys-outline-variant);
   border-block-start-color: var(--mat-sys-primary);
   border-radius: var(--mat-sys-corner-full);
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: toast-spin var(--oem-sys-duration-extra-long4) linear infinite;
+    animation: toast-spin var(--osa-sys-duration-extra-long4) linear infinite;
   }
 }
 
 .title {
   min-inline-size: 0;
-  max-inline-size: min(18.75rem, calc(100vw - var(--oem-sys-space900) - var(--oem-sys-space300)));
+  max-inline-size: min(18.75rem, calc(100vw - var(--osa-sys-space900) - var(--osa-sys-space300)));
   overflow: hidden;
   font: var(--mat-sys-label-large);
   letter-spacing: var(--mat-sys-label-large-tracking);
@@ -196,18 +196,18 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--oem-sys-space150);
+  gap: var(--osa-sys-space150);
   box-sizing: border-box;
   inline-size: 100%;
-  padding: var(--oem-sys-space100) var(--oem-sys-space200) var(--oem-sys-space200);
+  padding: var(--osa-sys-space100) var(--osa-sys-space200) var(--osa-sys-space200);
   opacity: 0;
-  transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard-accelerate);
+  transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard-accelerate);
 }
 
 :host(.is-open) .body {
   opacity: 1;
   pointer-events: auto;
-  transition: opacity var(--oem-sys-duration-medium3) var(--oem-sys-easing-standard);
+  transition: opacity var(--osa-sys-duration-medium3) var(--osa-sys-easing-standard);
 }
 
 .description {
@@ -219,13 +219,13 @@
 
 .action {
   position: relative;
-  min-block-size: var(--oem-sys-space350);
-  padding: 0 var(--oem-sys-space250);
+  min-block-size: var(--osa-sys-space350);
+  padding: 0 var(--osa-sys-space250);
   overflow: hidden;
   border: 1px solid transparent;
   border-radius: var(--mat-sys-corner-full);
-  background-color: var(--oem-toast-action-container-color);
-  color: var(--oem-toast-on-accent-color);
+  background-color: var(--osa-toast-action-container-color);
+  color: var(--osa-toast-on-accent-color);
   font: var(--mat-sys-label-large);
   letter-spacing: var(--mat-sys-label-large-tracking);
   cursor: pointer;
@@ -237,7 +237,7 @@
     background-color: currentColor;
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+    transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
   }
 
   @media (hover: hover) {
@@ -251,14 +251,14 @@
   }
 
   &:focus-visible {
-    outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-    outline-offset: var(--oem-sys-focus-indicator-outer-offset);
+    outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+    outline-offset: var(--osa-sys-focus-indicator-outer-offset);
   }
 }
 
 .progress {
   display: block;
-  block-size: var(--oem-sys-space50);
+  block-size: var(--osa-sys-space50);
   overflow: hidden;
   border-radius: var(--mat-sys-corner-full);
   background-color: color-mix(
@@ -272,19 +272,19 @@
   display: block;
   block-size: 100%;
   border-radius: inherit;
-  background-color: var(--oem-toast-accent-color);
+  background-color: var(--osa-toast-accent-color);
   transform-origin: 0 50%;
 }
 
 .close {
   position: absolute;
-  inset-block-start: calc(var(--oem-sys-space100) * -1);
-  inset-inline-start: calc(var(--oem-sys-space100) * -1);
+  inset-block-start: calc(var(--osa-sys-space100) * -1);
+  inset-inline-start: calc(var(--osa-sys-space100) * -1);
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  inline-size: var(--oem-sys-space300);
-  block-size: var(--oem-sys-space300);
+  inline-size: var(--osa-sys-space300);
+  block-size: var(--osa-sys-space300);
   padding: 0;
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--mat-sys-corner-full);
@@ -293,11 +293,11 @@
   color: var(--mat-sys-on-surface-variant);
   opacity: 0;
   cursor: pointer;
-  transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+  transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
 
   &:focus-visible {
-    outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-    outline-offset: var(--oem-sys-focus-indicator-outer-offset);
+    outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+    outline-offset: var(--osa-sys-focus-indicator-outer-offset);
     opacity: 1;
   }
 
@@ -311,18 +311,18 @@
 }
 
 :host(.is-end) .close {
-  inset-inline: auto calc(var(--oem-sys-space100) * -1);
+  inset-inline: auto calc(var(--osa-sys-space100) * -1);
 }
 
 .close-icon {
   display: block;
-  inline-size: var(--oem-sys-space150);
-  block-size: var(--oem-sys-space150);
+  inline-size: var(--osa-sys-space150);
+  block-size: var(--osa-sys-space150);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   :host([data-type='error']) .frame {
-    animation: toast-shake var(--oem-sys-duration-medium4) var(--oem-sys-easing-standard-decelerate);
+    animation: toast-shake var(--osa-sys-duration-medium4) var(--osa-sys-easing-standard-decelerate);
   }
 }
 

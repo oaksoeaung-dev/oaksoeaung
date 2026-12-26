@@ -1,28 +1,28 @@
-@property --oem-scroll-hint-end {
+@property --osa-scroll-hint-end {
   syntax: '<length>';
   inherits: false;
   initial-value: 0;
 }
 
-@keyframes oem-scroll-hint-end {
+@keyframes osa-scroll-hint-end {
   from {
-    --oem-scroll-hint-end: var(--oem-sys-space300);
+    --osa-scroll-hint-end: var(--osa-sys-space300);
   }
 }
 
 @utility scroll-hint-end {
   mask:
     linear-gradient(CanvasText, CanvasText) no-clip subtract,
-    linear-gradient(to right, transparent, CanvasText) 100% 0 / var(--oem-scroll-hint-end) 100%
+    linear-gradient(to right, transparent, CanvasText) 100% 0 / var(--osa-scroll-hint-end) 100%
       no-repeat no-clip;
-  animation: oem-scroll-hint-end linear both;
+  animation: osa-scroll-hint-end linear both;
   animation-timeline: scroll(self inline);
-  animation-range: calc(100% - var(--oem-sys-space300)) 100%;
+  animation-range: calc(100% - var(--osa-sys-space300)) 100%;
 
   &:dir(rtl) {
     mask:
       linear-gradient(CanvasText, CanvasText) no-clip subtract,
-      linear-gradient(to left, transparent, CanvasText) 0 0 / var(--oem-scroll-hint-end) 100%
+      linear-gradient(to left, transparent, CanvasText) 0 0 / var(--osa-scroll-hint-end) 100%
         no-repeat no-clip;
   }
 }

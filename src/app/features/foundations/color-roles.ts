@@ -4,8 +4,8 @@ function mat(name: string): ColorRole {
   return { name, token: `--mat-sys-${name}` };
 }
 
-function oem(name: string): ColorRole {
-  return { name, token: `--oem-sys-${name}` };
+function osa(name: string): ColorRole {
+  return { name, token: `--osa-sys-${name}` };
 }
 
 function pair(
@@ -95,28 +95,28 @@ export const COLOR_GROUPS: ColorGroup[] = [
     description:
       'Colors with a meaning of their own, added by this project in the same four-role shape as the accents. The strong pair is for a small, high-emphasis sign. The container pair is for labels and banners. A status color always comes with text or an icon.',
     swatches: [
-      pair(oem('success'), oem('on-success'), 'A strong sign that something succeeded.', [
+      pair(osa('success'), osa('on-success'), 'A strong sign that something succeeded.', [
         'Success toast',
       ]),
       pair(
-        oem('success-container'),
-        oem('on-success-container'),
+        osa('success-container'),
+        osa('on-success-container'),
         'A soft fill for a positive status.',
         ['Success badge'],
       ),
-      pair(oem('warning'), oem('on-warning'), 'A strong sign that something needs attention.', [
+      pair(osa('warning'), osa('on-warning'), 'A strong sign that something needs attention.', [
         'Warning toast',
       ]),
       pair(
-        oem('warning-container'),
-        oem('on-warning-container'),
+        osa('warning-container'),
+        osa('on-warning-container'),
         'A soft fill for a status that needs attention.',
         ['Warning badge'],
       ),
-      pair(oem('info'), oem('on-info'), 'A strong sign of neutral information.', ['Info toast']),
+      pair(osa('info'), osa('on-info'), 'A strong sign of neutral information.', ['Info toast']),
       pair(
-        oem('info-container'),
-        oem('on-info-container'),
+        osa('info-container'),
+        osa('on-info-container'),
         'A soft fill for a status that only informs.',
         ['Info badge'],
       ),
@@ -128,8 +128,8 @@ export const COLOR_GROUPS: ColorGroup[] = [
       'The chosen item in a list. It is the secondary container mixed into the surface beneath it, so it is softer than a tonal button and still reads as chosen.',
     swatches: [
       pair(
-        oem('selected-container'),
-        oem('on-selected-container'),
+        osa('selected-container'),
+        osa('on-selected-container'),
         'The chosen item among its neighbours.',
         ['Selected option', 'Active sidebar item'],
       ),

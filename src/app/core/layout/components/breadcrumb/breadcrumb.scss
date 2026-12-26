@@ -5,8 +5,8 @@
 .link {
   display: flex;
   align-items: center;
-  margin: calc(var(--oem-sys-space75) * -1);
-  padding: var(--oem-sys-space75);
+  margin: calc(var(--osa-sys-space75) * -1);
+  padding: var(--osa-sys-space75);
   border: 0;
   border-radius: var(--mat-sys-corner-extra-small);
   background: none;
@@ -15,7 +15,7 @@
   letter-spacing: inherit;
   text-decoration: none;
   cursor: pointer;
-  transition: color var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+  transition: color var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
 
   @media (hover: hover) {
     &:hover {
@@ -24,8 +24,8 @@
   }
 
   &:focus-visible {
-    outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-    outline-offset: var(--oem-sys-focus-indicator-outer-offset);
+    outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+    outline-offset: var(--osa-sys-focus-indicator-outer-offset);
   }
 }
 

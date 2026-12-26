@@ -185,7 +185,7 @@ export const FONT_FAMILIES: FontFamily[] = [
   {
     name: 'Mono',
     utility: 'font-mono',
-    token: '--oem-sys-typeface-mono',
+    token: '--osa-sys-typeface-mono',
     usage: 'Code and identifiers. It keeps the size and color of the text around it.',
   },
 ];

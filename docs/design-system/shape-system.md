@@ -77,9 +77,9 @@ Angular Material does not ship the three steps M3 Expressive added: large increa
 
   | Reserved name | Value |
   | --- | --- |
-  | `--oem-sys-corner-large-increased` | `20px` |
-  | `--oem-sys-corner-extra-large-increased` | `32px` |
-  | `--oem-sys-corner-extra-extra-large` | `48px` |
+  | `--osa-sys-corner-large-increased` | `20px` |
+  | `--osa-sys-corner-extra-large-increased` | `32px` |
+  | `--osa-sys-corner-extra-extra-large` | `48px` |
 
   These names are reserved, not defined. Do not use them until the token is added and this file is updated.
 - No radius is written as a literal. The one computed exception is the nested corner in section 4.
@@ -145,14 +145,14 @@ M3's example: 48px outside, 14px of padding, 34px inside.
 
 ```css
 .panel {
-  padding: var(--oem-sys-space100);
+  padding: var(--osa-sys-space100);
   border-radius: var(--mat-sys-corner-large);
 }
 
 .panel__item {
   border-radius: max(
     0px,
-    calc(var(--mat-sys-corner-large) - var(--oem-sys-space100))
+    calc(var(--mat-sys-corner-large) - var(--osa-sys-space100))
   );
 }
 ```

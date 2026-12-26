@@ -4,7 +4,7 @@ html {
   --hot-toast-border-radius: 0;
   --hot-toast-shadow: none;
   --hot-toast-padding: 0;
-  --hot-toast-margin: var(--oem-sys-space200);
+  --hot-toast-margin: var(--osa-sys-space200);
   --hot-toast-max-width: none;
   --hot-toast-width: fit-content;
   --hot-toast-message-margin: 0;

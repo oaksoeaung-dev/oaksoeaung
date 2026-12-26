@@ -32,7 +32,7 @@ As of 2026-12-24 the theme structure in section 2 is in place: the color theme, 
 | `src/theme/base/document.css` | `html` and `body` defaults |
 | `src/theme/base/scrollbar.css`, `selection.css` | The global scrollbar and text selection styles |
 | `src/styles.css` | Imports Tailwind, then the extension tokens and the alias files |
-| `src/theme/system/extensions.css` | The 70 `--oem-sys-*` extension tokens: the 54 foundation tokens, the 12 semantic colors, and the 4 selection and option colors |
+| `src/theme/system/extensions.css` | The 70 `--osa-sys-*` extension tokens: the 54 foundation tokens, the 12 semantic colors, and the 4 selection and option colors |
 | `src/theme/patterns/scroll-hint.css` | The `scroll-hint-end` utility for a region that scrolls sideways |
 | `src/theme/tokens/*.css` | The Tailwind aliases. Tailwind's default colors, type sizes, weights, radii, shadows, easings, and breakpoints are removed. |
 | `src/index.html` | Declares `color-scheme` support in a meta tag. Loads Roboto at 400, 500, 700. No icon font. |
@@ -54,7 +54,7 @@ src/
       components/
         _button.scss              app-wide mat.<component>-overrides, one file per component
     system/
-      extensions.css              the --oem-sys-* extension tokens
+      extensions.css              the --osa-sys-* extension tokens
     tokens/
       colors.css                  Tailwind aliases, one file per foundation
       typography.css
@@ -77,12 +77,12 @@ src/
 | Location | Holds | Never holds |
 | --- | --- | --- |
 | `theme/material/` | The Angular Material theme in Sass. The only place `mat.theme`, `mat.theme-overrides`, and app-wide `mat.<component>-overrides` are called. | Page or component styles |
-| `theme/system/` | Declarations of `--oem-sys-*` tokens | Selectors other than `html`, the breakpoint media queries that redefine layout tokens, and the `prefers-contrast` query that redefines semantic colors |
+| `theme/system/` | Declarations of `--osa-sys-*` tokens | Selectors other than `html`, the breakpoint media queries that redefine layout tokens, and the `prefers-contrast` query that redefines semantic colors |
 | `theme/tokens/` | Tailwind `@theme` blocks that alias system tokens | Values. An alias always points to a token. The breakpoint file is the single exception. |
 | `theme/base/` | Element defaults: `html`, `body`, the scrollbar, text selection | Component styles |
 | `theme/vendor/` | The theme of a third-party component: its own custom properties set from system tokens, and the few rules its properties cannot express | Literal values where a token exists, and styles for the project's own components |
 | `theme/patterns/` | A pattern that restyles the elements of other components under one hook, which no component stylesheet can do. One file per pattern. Today only the skeleton, scoped to `.skeleton[aria-busy='true']`. | Styles that belong to one component, and anything not scoped to the pattern's hook |
-| A component's own stylesheet | That component's styles and its `--oem-<component>-*` tokens | System token declarations, other components' styles |
+| A component's own stylesheet | That component's styles and its `--osa-<component>-*` tokens | System token declarations, other components' styles |
 | `src/styles.css` | Imports only | Rules or variables |
 
 `angular.json` loads a third-party library's own stylesheet first (today `@ngxpert/hot-toast/styles.css`), then `src/theme/material/material-theme.scss`, then `src/theme/patterns/skeleton.scss`, then `src/styles.css`. A change to that list needs the dev server restarted.
@@ -141,11 +141,11 @@ The example shows part of the color file. `src/theme/tokens/colors.css` maps eve
 | Elevation | `--shadow-*` | `--shadow-1: var(--mat-sys-level1)` | `shadow-1` to `shadow-5` |
 | State opacity | `--opacity-*` | `--opacity-hover: calc(var(--mat-sys-hover-state-layer-opacity) * 100%)` | `bg-on-surface/hover`, `/focus`, `/pressed`, `/dragged` |
 | Disabled opacity | `--opacity-*` | `--opacity-disabled-content`, `--opacity-disabled-container`, from the disabled extension tokens | `text-on-surface/disabled-content`, `bg-on-surface/disabled-container` |
-| Easing | `--ease-*` | `--ease-standard: var(--oem-sys-easing-standard)` | `ease-standard`, `ease-standard-decelerate`, `ease-standard-accelerate`, `ease-emphasized`, `ease-emphasized-decelerate`, `ease-emphasized-accelerate`, `ease-linear` |
-| Spacing | `--spacing` | `--spacing: var(--oem-sys-space50)`, so one step is 4px | `p-4`, `gap-2`, `ms-6` |
+| Easing | `--ease-*` | `--ease-standard: var(--osa-sys-easing-standard)` | `ease-standard`, `ease-standard-decelerate`, `ease-standard-accelerate`, `ease-emphasized`, `ease-emphasized-decelerate`, `ease-emphasized-accelerate`, `ease-linear` |
+| Spacing | `--spacing` | `--spacing: var(--osa-sys-space50)`, so one step is 4px | `p-4`, `gap-2`, `ms-6` |
 | Breakpoint | `--breakpoint-*` | Literal rem values (section 6) | `medium:`, `expanded:`, `large:`, `extra-large:` |
 
-One utility is the project's own. `max-h-page`, declared in `src/theme/tokens/spacing.css`, is the height of the window less the top bar (`space600`) and the page's two block margins (`--oem-sys-layout-margin`): the room a page has before it scrolls. Its use is under [Tables](./component-guidelines.md#tables). Change it together with the top bar's height in `src/app/core/layout/components/app-shell/app-shell.scss`.
+One utility is the project's own. `max-h-page`, declared in `src/theme/tokens/spacing.css`, is the height of the window less the top bar (`space600`) and the page's two block margins (`--osa-sys-layout-margin`): the room a page has before it scrolls. Its use is under [Tables](./component-guidelines.md#tables). Change it together with the top bar's height in `src/app/core/layout/components/app-shell/app-shell.scss`.
 
 The size suffixes follow Angular Material's own utility classes: `lg`, `md`, `sm` for type, and `xs` to `xl` for corners.
 
@@ -172,7 +172,7 @@ Tailwind's numeric scale steps in units of `--spacing`. With one step at 4px, ea
 
 ### 3.4 Durations
 
-Tailwind's duration utility takes a number. Only the token values are allowed: `duration-50`, `100`, `150`, `200`, `250`, `300`, `350`, `400`, `450`, `500`, `550`, `600`, `700`, `800`, `900`, `1000`. A bare `transition` utility uses `--oem-sys-duration-short4` and `--oem-sys-easing-standard` by default.
+Tailwind's duration utility takes a number. Only the token values are allowed: `duration-50`, `100`, `150`, `200`, `250`, `300`, `350`, `400`, `450`, `500`, `550`, `600`, `700`, `800`, `900`, `1000`. A bare `transition` utility uses `--osa-sys-duration-short4` and `--osa-sys-easing-standard` by default.
 
 ### 3.5 Utilities or a stylesheet?
 
@@ -203,9 +203,9 @@ Rules:
 | A type style | `font: var(--mat-sys-title-medium); letter-spacing: var(--mat-sys-title-medium-tracking);` | `text-title-md` |
 | A corner | `border-radius: var(--mat-sys-corner-medium);` | `rounded-md` |
 | A shadow | `box-shadow: var(--mat-sys-level2);` | `shadow-2` |
-| Spacing | `gap: var(--oem-sys-space200);` | `gap-4` |
+| Spacing | `gap: var(--osa-sys-space200);` | `gap-4` |
 | A hover state layer | See [interaction-and-motion.md](./interaction-and-motion.md#33-drawing-a-state-layer-project) | `hover:bg-on-surface/hover` on an element with no fill |
-| A transition | `transition: opacity var(--oem-sys-duration-short4) var(--oem-sys-easing-standard);` | `transition-opacity duration-200 ease-standard` |
+| A transition | `transition: opacity var(--osa-sys-duration-short4) var(--osa-sys-easing-standard);` | `transition-opacity duration-200 ease-standard` |
 | Disabled content | `color-mix()` of `on-surface` with the disabled opacity token. See [interaction-and-motion.md](./interaction-and-motion.md#4-disabled-elements). | `text-on-surface/disabled-content`, `bg-on-surface/disabled-container` |
 
 Rules:
@@ -374,7 +374,7 @@ export function injectIsExpanded() {
 
 - Built on the foundations: color roles, type styles, spacing steps, shape steps, levels, state layers, motion tokens.
 - **Match the nearest Angular Material component** in shape, surface role, type, and state behavior, so the two sit together.
-- **Expose component tokens** (`--oem-<component>-*`) for what a parent may need to change, each with a system token fallback ([design-tokens.md](./design-tokens.md#62-custom-components-project)).
+- **Expose component tokens** (`--osa-<component>-*`) for what a parent may need to change, each with a system token fallback ([design-tokens.md](./design-tokens.md#62-custom-components-project)).
 - **No outer margin.** The host fills the space its parent gives it.
 - **All states**: hover, focus-visible, pressed, disabled, and those that apply of selected, error, loading.
 - **Use the CDK** for behavior: overlay, focus trap, listbox, menu, drag and drop, live announcer. Do not hand-write focus management or positioning.
@@ -385,7 +385,7 @@ export function injectIsExpanded() {
 These restate the project's engineering rules where they touch styling.
 
 - Bind classes with `[class.name]` or `[class]`, and styles with `[style.property]`. Do not use `ngClass` or `ngStyle`.
-- Do not use inline `style` attributes or `[style]` bindings for foundation values. A dynamic value that must be set from script (a progress percentage, a measured size) is passed as a custom property: `[style.--oem-progress-value]="value()"`, and read in the stylesheet.
+- Do not use inline `style` attributes or `[style]` bindings for foundation values. A dynamic value that must be set from script (a progress percentage, a measured size) is passed as a custom property: `[style.--osa-progress-value]="value()"`, and read in the stylesheet.
 - Host bindings go in the `host` object, not in `@HostBinding`.
 - Static images use `NgOptimizedImage`, with `width` and `height`.
 - Component styles are encapsulated. Global styles are limited to the theme files.
@@ -443,12 +443,12 @@ The rules are in [accessibility.md](./accessibility.md). The habits that impleme
 
 ```css
 .drawer {
-  transition: opacity var(--oem-sys-duration-short4) var(--oem-sys-easing-standard);
+  transition: opacity var(--osa-sys-duration-short4) var(--osa-sys-easing-standard);
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      opacity var(--oem-sys-duration-short4) var(--oem-sys-easing-standard),
-      translate var(--oem-sys-duration-medium4) var(--oem-sys-easing-emphasized-decelerate);
+      opacity var(--osa-sys-duration-short4) var(--osa-sys-easing-standard),
+      translate var(--osa-sys-duration-medium4) var(--osa-sys-easing-emphasized-decelerate);
   }
 }
 ```
@@ -485,7 +485,7 @@ The rules are in [accessibility.md](./accessibility.md). The habits that impleme
 | `Breakpoints.Small` from the CDK | Material 2 breakpoints | The project's four queries |
 | `max-expanded:hidden`, `@media (max-width: …)` | Desktop first | Mobile first |
 | A new breakpoint, radius, or spacing value for one screen | Erodes the scales | Flexible layout, or a documented token |
-| `--oem-sys-primary: var(--mat-sys-primary)` | A duplicate token | The official token |
+| `--osa-sys-primary: var(--mat-sys-primary)` | A duplicate token | The official token |
 | A token declared in the code and not in the docs | Nobody else knows it exists | Document it in the same change |
 | `@apply` to build component classes from utilities | Hides the design system behind a private vocabulary | A component, or a stylesheet with tokens |
 | `::-webkit-scrollbar` or `::selection` in a component | Global elements styled in two places | `theme/base/scrollbar.css` and `selection.css` |
@@ -542,13 +542,13 @@ export class StatusTile {
 .status-tile {
   position: relative;
   display: grid;
-  gap: var(--oem-sys-space50);
+  gap: var(--osa-sys-space50);
   min-block-size: 36px;
-  padding: var(--oem-status-tile-container-padding, var(--oem-sys-space200));
+  padding: var(--osa-status-tile-container-padding, var(--osa-sys-space200));
   border: 1px solid transparent;
-  border-radius: var(--oem-status-tile-container-shape, var(--mat-sys-corner-medium));
-  background: var(--oem-status-tile-container-color, var(--mat-sys-surface-container-low));
-  color: var(--oem-status-tile-label-text-color, var(--mat-sys-on-surface));
+  border-radius: var(--osa-status-tile-container-shape, var(--mat-sys-corner-medium));
+  background: var(--osa-status-tile-container-color, var(--mat-sys-surface-container-low));
+  color: var(--osa-status-tile-label-text-color, var(--mat-sys-on-surface));
   text-decoration: none;
 
   &::before {
@@ -559,7 +559,7 @@ export class StatusTile {
     background: currentColor;
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+    transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
   }
 
   @media (hover: hover) {
@@ -569,8 +569,8 @@ export class StatusTile {
   }
 
   &:focus-visible {
-    outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-    outline-offset: var(--oem-sys-focus-indicator-outer-offset);
+    outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+    outline-offset: var(--osa-sys-focus-indicator-outer-offset);
 
     &::before {
       opacity: var(--mat-sys-focus-state-layer-opacity);

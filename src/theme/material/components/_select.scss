@@ -24,10 +24,10 @@ $selected-option: '.mat-mdc-option.mdc-list-item--selected:not(.mat-mdc-option-m
 
   @include mat.option-overrides(
     (
-      hover-state-layer-color: var(--oem-sys-option-hover-color),
-      focus-state-layer-color: var(--oem-sys-option-focus-color),
-      selected-state-layer-color: var(--oem-sys-selected-container),
-      selected-state-label-text-color: var(--oem-sys-on-selected-container),
+      hover-state-layer-color: var(--osa-sys-option-hover-color),
+      focus-state-layer-color: var(--osa-sys-option-focus-color),
+      selected-state-layer-color: var(--osa-sys-selected-container),
+      selected-state-label-text-color: var(--osa-sys-on-selected-container),
       label-text-font: var(--mat-sys-body-medium-font),
       label-text-line-height: var(--mat-sys-body-medium-line-height),
       label-text-size: var(--mat-sys-body-medium-size),
@@ -68,8 +68,8 @@ $selected-option: '.mat-mdc-option.mdc-list-item--selected:not(.mat-mdc-option-m
 
 .cdk-overlay-pane div.mat-mdc-select-panel.mat-mdc-select-panel {
   box-sizing: border-box;
-  margin-block: var(--oem-sys-space50);
-  padding: var(--oem-sys-space50);
+  margin-block: var(--osa-sys-space50);
+  padding: var(--osa-sys-space50);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--mat-sys-corner-medium);
 }
@@ -83,58 +83,58 @@ $selected-option: '.mat-mdc-option.mdc-list-item--selected:not(.mat-mdc-option-m
 }
 
 #{$panel} .mat-mdc-option {
-  min-block-size: var(--oem-sys-space350);
-  padding-inline: var(--oem-sys-space100);
+  min-block-size: var(--osa-sys-space350);
+  padding-inline: var(--osa-sys-space100);
   border-radius: var(--mat-sys-corner-small);
 }
 
 #{$panel} .mat-mdc-optgroup .mat-mdc-option:not(.mat-mdc-option-multiple) {
-  padding-inline-start: var(--oem-sys-space100);
+  padding-inline-start: var(--osa-sys-space100);
 }
 
 #{$panel} .mat-mdc-option .mat-pseudo-checkbox-full {
-  margin-inline: 0 var(--oem-sys-space100);
+  margin-inline: 0 var(--osa-sys-space100);
 }
 
 #{$panel} .mat-mdc-optgroup-label {
-  min-block-size: var(--oem-sys-space350);
-  padding-inline: var(--oem-sys-space100);
+  min-block-size: var(--osa-sys-space350);
+  padding-inline: var(--osa-sys-space100);
 }
 
 #{$panel} .mat-mdc-optgroup + .mat-mdc-optgroup {
   display: block;
-  margin-block-start: var(--oem-sys-space50);
-  padding-block-start: var(--oem-sys-space50);
+  margin-block-start: var(--osa-sys-space50);
+  padding-block-start: var(--osa-sys-space50);
   border-block-start: 1px solid var(--mat-sys-outline-variant);
 }
 
 #{$panel} #{$selected-option}.mdc-list-item {
-  background-color: var(--oem-sys-selected-container);
+  background-color: var(--osa-sys-selected-container);
 }
 
 #{$panel} #{$selected-option}.mdc-list-item:hover {
   background-image: linear-gradient(
-    var(--oem-sys-option-hover-color),
-    var(--oem-sys-option-hover-color)
+    var(--osa-sys-option-hover-color),
+    var(--osa-sys-option-hover-color)
   );
 }
 
 #{$panel} #{$selected-option}.mdc-list-item.mat-mdc-option-active {
   background-image: linear-gradient(
-    var(--oem-sys-option-focus-color),
-    var(--oem-sys-option-focus-color)
+    var(--osa-sys-option-focus-color),
+    var(--osa-sys-option-focus-color)
   );
 }
 
 #{$panel} #{$selected-option}.mdc-list-item .mdc-list-item__primary-text {
-  color: var(--oem-sys-on-selected-container);
+  color: var(--osa-sys-on-selected-container);
 }
 
 #{$panel} .mat-mdc-option .mat-pseudo-checkbox-minimal {
   inline-size: $check-size;
   block-size: $check-size;
-  margin-inline: var(--oem-sys-space100) 0;
-  color: var(--oem-sys-on-selected-container);
+  margin-inline: var(--osa-sys-space100) 0;
+  color: var(--osa-sys-on-selected-container);
 }
 
 #{$panel} .mat-mdc-option .mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {

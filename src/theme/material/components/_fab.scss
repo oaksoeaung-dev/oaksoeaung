@@ -7,7 +7,7 @@ $small-icon-size: 0.875rem;
   @include mat.fab-overrides(
     (
       container-shape: var(--mat-sys-corner-medium),
-      extended-container-height: var(--oem-sys-space500),
+      extended-container-height: var(--osa-sys-space500),
       extended-container-shape: var(--mat-sys-corner-medium),
       small-container-shape: var(--mat-sys-corner-small),
     )
@@ -15,13 +15,13 @@ $small-icon-size: 0.875rem;
 }
 
 .mat-mdc-fab:not(.mat-mdc-extended-fab) {
-  inline-size: var(--oem-sys-space500);
-  block-size: var(--oem-sys-space500);
+  inline-size: var(--osa-sys-space500);
+  block-size: var(--osa-sys-space500);
 }
 
 .mat-mdc-mini-fab:not(.mat-mdc-extended-fab) {
-  inline-size: var(--oem-sys-space400);
-  block-size: var(--oem-sys-space400);
+  inline-size: var(--osa-sys-space400);
+  block-size: var(--osa-sys-space400);
 }
 
 .mat-mdc-fab > hugeicons-icon {

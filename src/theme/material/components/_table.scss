@@ -5,9 +5,9 @@ $sort-arrow-size: 0.875rem;
 :root {
   @include mat.table-overrides(
     (
-      footer-container-height: var(--oem-sys-space450),
-      header-container-height: var(--oem-sys-space450),
-      row-item-container-height: var(--oem-sys-space450),
+      footer-container-height: var(--osa-sys-space450),
+      header-container-height: var(--osa-sys-space450),
+      row-item-container-height: var(--osa-sys-space450),
       header-headline-color: var(--mat-sys-on-surface-variant),
       header-headline-font: var(--mat-sys-label-medium-font),
       header-headline-line-height: var(--mat-sys-label-medium-line-height),
@@ -37,7 +37,7 @@ $sort-arrow-size: 0.875rem;
 .mat-mdc-table .mat-mdc-header-cell,
 .mat-mdc-table .mat-mdc-cell,
 .mat-mdc-table .mat-mdc-footer-cell {
-  padding-inline: var(--oem-sys-space150);
+  padding-inline: var(--osa-sys-space150);
 }
 
 .mat-mdc-table .mat-mdc-header-cell,
@@ -54,22 +54,22 @@ $sort-arrow-size: 0.875rem;
   background-color: var(--mat-sys-outline);
   opacity: 0;
   pointer-events: none;
-  animation: oem-table-pinned-edge linear both;
+  animation: osa-table-pinned-edge linear both;
   animation-timeline: scroll(nearest inline);
 }
 
 .mat-mdc-table .mat-mdc-table-sticky-border-elem-left::after {
   inset-inline-end: 0;
-  animation-range: 0 var(--oem-sys-space100);
+  animation-range: 0 var(--osa-sys-space100);
 }
 
 .mat-mdc-table .mat-mdc-table-sticky-border-elem-right::after {
   inset-inline-start: 0;
   animation-direction: reverse;
-  animation-range: calc(100% - var(--oem-sys-space100)) 100%;
+  animation-range: calc(100% - var(--osa-sys-space100)) 100%;
 }
 
-@keyframes oem-table-pinned-edge {
+@keyframes osa-table-pinned-edge {
   to {
     opacity: 1;
   }

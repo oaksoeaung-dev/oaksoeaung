@@ -11,11 +11,11 @@ $outline: light-dark(map.get($neutral, 80), map.get($neutral, 30));
 :root {
   @include mat.radio-overrides(
     (
-      state-layer-size: var(--oem-sys-space350),
+      state-layer-size: var(--osa-sys-space350),
       unselected-icon-color: $outline,
       unselected-hover-icon-color: var(--mat-sys-outline),
       unselected-pressed-icon-color: var(--mat-sys-outline),
-      unselected-focus-icon-color: var(--oem-sys-focus-indicator-color),
+      unselected-focus-icon-color: var(--osa-sys-focus-indicator-color),
     )
   );
 }

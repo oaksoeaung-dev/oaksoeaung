@@ -350,22 +350,22 @@ Breakpoints are constants, not custom properties (section 2.2). The layout value
 
 ```css
 :root {
-  --oem-sys-layout-margin: var(--oem-sys-space200);
-  --oem-sys-layout-gutter: var(--oem-sys-space200);
-  --oem-sys-layout-pane-spacer: var(--oem-sys-space300);
-  --oem-sys-layout-pane-fixed-width: 360px;
+  --osa-sys-layout-margin: var(--osa-sys-space200);
+  --osa-sys-layout-gutter: var(--osa-sys-space200);
+  --osa-sys-layout-pane-spacer: var(--osa-sys-space300);
+  --osa-sys-layout-pane-fixed-width: 360px;
 }
 
 @media (min-width: 37.5rem) {
   :root {
-    --oem-sys-layout-margin: var(--oem-sys-space300);
-    --oem-sys-layout-gutter: var(--oem-sys-space300);
+    --osa-sys-layout-margin: var(--osa-sys-space300);
+    --osa-sys-layout-gutter: var(--osa-sys-space300);
   }
 }
 
 @media (min-width: 75rem) {
   :root {
-    --oem-sys-layout-pane-fixed-width: 412px;
+    --osa-sys-layout-pane-fixed-width: 412px;
   }
 }
 ```
@@ -376,13 +376,13 @@ A fixed-and-flexible layout that is a single pane until the expanded breakpoint:
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--oem-sys-layout-pane-spacer);
-  padding-inline: var(--oem-sys-layout-margin);
+  gap: var(--osa-sys-layout-pane-spacer);
+  padding-inline: var(--osa-sys-layout-margin);
 }
 
 @media (min-width: 52.5rem) {
   .page {
-    grid-template-columns: var(--oem-sys-layout-pane-fixed-width) minmax(0, 1fr);
+    grid-template-columns: var(--osa-sys-layout-pane-fixed-width) minmax(0, 1fr);
   }
 }
 ```
@@ -396,7 +396,7 @@ A component that adapts to its pane:
 
 .record-card {
   display: grid;
-  gap: var(--oem-sys-space200);
+  gap: var(--osa-sys-space200);
 }
 
 @container (min-width: 30rem) {

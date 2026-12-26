@@ -6,12 +6,12 @@
   }
 
   ::-webkit-scrollbar {
-    width: var(--oem-sys-space150);
-    height: var(--oem-sys-space150);
+    width: var(--osa-sys-space150);
+    height: var(--osa-sys-space150);
   }
 
   ::-webkit-scrollbar-thumb {
-    border: var(--oem-sys-space50) solid transparent;
+    border: var(--osa-sys-space50) solid transparent;
     border-radius: var(--mat-sys-corner-full);
     background-color: color-mix(in srgb, var(--mat-sys-on-surface) 20%, transparent);
     background-clip: padding-box;
@@ -19,7 +19,7 @@
 
   ::-webkit-scrollbar-thumb:hover,
   ::-webkit-scrollbar-thumb:active {
-    border-width: var(--oem-sys-space25);
+    border-width: var(--osa-sys-space25);
     background-color: var(--mat-sys-outline);
   }
 

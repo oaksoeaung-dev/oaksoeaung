@@ -9,12 +9,12 @@
 
 @media (hover: hover) {
   .columns:not(.cdk-drop-list-dragging) .column:hover {
-    background-color: var(--oem-sys-option-hover-color);
+    background-color: var(--osa-sys-option-hover-color);
   }
 }
 
 .column.cdk-drag-preview {
-  padding: var(--oem-sys-space50);
+  padding: var(--osa-sys-space50);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--mat-sys-corner-small);
   background-color: light-dark(var(--mat-sys-surface), var(--mat-sys-surface-container));
@@ -33,7 +33,7 @@
 
 .column.cdk-drag-animating,
 .cdk-drop-list-dragging .column:not(.cdk-drag-placeholder) {
-  transition: transform var(--oem-sys-duration-short4) var(--oem-sys-easing-standard);
+  transition: transform var(--osa-sys-duration-short4) var(--osa-sys-easing-standard);
 }
 
 @media (prefers-reduced-motion: reduce) {

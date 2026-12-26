@@ -1,4 +1,4 @@
-# OEM UI Design System
+# Oak Soe Aung Design System
 
 The design-system guideline for this project. It adopts the foundations of Material Design 3 (M3) and uses Angular Material's token names and theming architecture as its vocabulary.
 
@@ -12,7 +12,7 @@ Last verified against the sources on 2026-12-24: m3.material.io (read live) and 
 
 - **A set of foundations, not a component library.** It defines the decisions every screen shares: which color means what, which type style goes where, how layouts adapt, how elements respond. Components are built on those decisions.
 - **Material 3 in principle, not in appearance by obligation.** The project adopts M3's systems (color roles, type scale, shape scale, elevation levels, state layers, window size classes). It does not have to use an M3 component where a different one serves the product better, and it records every place it departs from M3.
-- **One vocabulary.** System tokens carry Angular Material's names (`--mat-sys-primary`, `--mat-sys-body-large`, `--mat-sys-corner-medium`). Where Angular Material has no token, the project extends the same naming under its own prefix (`--oem-sys-*`), so nothing pretends to be an official token.
+- **One vocabulary.** System tokens carry Angular Material's names (`--mat-sys-primary`, `--mat-sys-body-large`, `--mat-sys-corner-medium`). Where Angular Material has no token, the project extends the same naming under its own prefix (`--osa-sys-*`), so nothing pretends to be an official token.
 - **Framework-independent at the foundation level.** Every foundation is expressed as CSS custom properties and plain rules. [implementation-guidelines.md](./implementation-guidelines.md) is the only file that speaks about Angular and Tailwind.
 
 ## Design philosophy
@@ -154,7 +154,7 @@ Seven project decisions affect most files. Each is explained where it is made.
 | --- | --- |
 | **Baseline Material 3, not M3 Expressive.** The project follows the baseline as Angular Material 22 implements it. Expressive specifications are recorded and not adopted. | [design-principles.md](./design-principles.md#12-baseline-not-expressive-project) |
 | **Angular Material's values win where they differ from the M3 site.** State-layer opacities, corner steps, and component defaults are what the library ships. | [design-tokens.md](./design-tokens.md#4-system-tokens) |
-| **Extensions use the `--oem-` prefix.** `--mat-*` is Angular Material's. Nothing the project adds is named as if it were official. | [design-tokens.md](./design-tokens.md#34-naming-rules-for-project-tokens-project) |
+| **Extensions use the `--osa-` prefix.** `--mat-*` is Angular Material's. Nothing the project adds is named as if it were official. | [design-tokens.md](./design-tokens.md#34-naming-rules-for-project-tokens-project) |
 | **Easing and duration for motion, not springs.** | [interaction-and-motion.md](./interaction-and-motion.md#71-the-two-m3-motion-systems-m3) |
 | **Hugeicons as the icon set,** not Material Symbols. | [iconography-and-imagery.md](./iconography-and-imagery.md#22-in-this-project-project) |
 | **Density `-5` everywhere.** The product is compact by default. Targets keep to the WCAG minimum of 24px, not M3's 48px. | [spacing-and-density.md](./spacing-and-density.md#63-density-rules-for-this-project-project) |
@@ -172,7 +172,7 @@ These need an owner's decision. Until then the files state the default they assu
 
 ## Implementation status
 
-The foundations are wired under `src/theme/`: `mat.theme` uses the generated brand palettes and their high-contrast overrides, the `--oem-sys-*` extension tokens are declared, and Tailwind's theme is replaced by aliases of the tokens. The page follows the system's light or dark setting. The sidebar is the first project component. Strong focus indicators are on. The account menu switches between light, dark, and the system setting. Two reference pages under Foundations in the sidebar, Typography and Color, show the type scale and the color roles as the running theme renders them. The setup tasks are listed in [implementation-guidelines.md](./implementation-guidelines.md#12-what-exists-today).
+The foundations are wired under `src/theme/`: `mat.theme` uses the generated brand palettes and their high-contrast overrides, the `--osa-sys-*` extension tokens are declared, and Tailwind's theme is replaced by aliases of the tokens. The page follows the system's light or dark setting. The sidebar is the first project component. Strong focus indicators are on. The account menu switches between light, dark, and the system setting. Two reference pages under Foundations in the sidebar, Typography and Color, show the type scale and the color roles as the running theme renders them. The setup tasks are listed in [implementation-guidelines.md](./implementation-guidelines.md#12-what-exists-today).
 
 ## Known gaps
 

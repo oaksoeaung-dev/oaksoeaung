@@ -99,11 +99,11 @@ html {
 
   @include mat.strong-focus-indicators(
     (
-      border-color: var(--oem-sys-focus-indicator-color),
+      border-color: var(--osa-sys-focus-indicator-color),
       border-style: solid,
-      border-width: var(--oem-sys-focus-indicator-thickness),
+      border-width: var(--osa-sys-focus-indicator-thickness),
       border-radius: calc(
-          var(--mat-sys-corner-small) + var(--oem-sys-focus-indicator-outer-offset)
+          var(--mat-sys-corner-small) + var(--osa-sys-focus-indicator-outer-offset)
         ),
     )
   );

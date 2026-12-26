@@ -17,9 +17,9 @@ const UTILITY_PREFIX: Record<ColorPart, string> = {
 
 @Component({
   host: {
-    '[style.--oem-color-swatch-container-color]': 'fill()',
-    '[style.--oem-color-swatch-label-text-color]': 'content()',
-    '[style.--oem-color-swatch-outline-color]': 'border()',
+    '[style.--osa-color-swatch-container-color]': 'fill()',
+    '[style.--osa-color-swatch-label-text-color]': 'content()',
+    '[style.--osa-color-swatch-outline-color]': 'border()',
   },
   imports: [Badge],
   selector: 'app-color-swatch',

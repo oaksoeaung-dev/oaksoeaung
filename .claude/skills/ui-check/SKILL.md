@@ -1,6 +1,6 @@
 ---
 name: ui-check
-description: Verify a UI change in oem-ui before calling it done. Runs the linters, then screenshots each changed route in Chrome at 320, 840, and 1200px in light and dark, runs axe, checks for sideways page scroll, and lists the tab order. Use after any change to a template, a stylesheet, or the theme, when adding a page or component, and whenever the user asks to check, verify, or review how a screen looks or behaves.
+description: Verify a UI change in oaksoeaung before calling it done. Runs the linters, then screenshots each changed route in Chrome at 320, 840, and 1200px in light and dark, runs axe, checks for sideways page scroll, and lists the tab order. Use after any change to a template, a stylesheet, or the theme, when adding a page or component, and whenever the user asks to check, verify, or review how a screen looks or behaves.
 ---
 
 # UI check

@@ -10,15 +10,15 @@ $last: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
   @include mat.paginator-overrides(
     (
       container-text-color: var(--mat-sys-on-surface-variant),
-      form-field-container-height: var(--oem-sys-space350),
-      form-field-container-vertical-padding: var(--oem-sys-space75),
+      form-field-container-height: var(--osa-sys-space350),
+      form-field-container-vertical-padding: var(--osa-sys-space75),
     )
   );
 }
 
 .mat-mdc-paginator .mat-mdc-paginator-container {
-  row-gap: var(--oem-sys-space50);
-  padding-block: var(--oem-sys-space100);
+  row-gap: var(--osa-sys-space50);
+  padding-block: var(--osa-sys-space100);
 }
 
 .mat-mdc-paginator .mat-mdc-paginator-page-size-select .mat-mdc-select {

@@ -1,8 +1,8 @@
 @use '@angular/material' as mat;
 
 $icon-size: 0.875rem;
-$track-padding: var(--oem-sys-space50);
-$tab-height: var(--oem-sys-space300);
+$track-padding: var(--osa-sys-space50);
+$tab-height: var(--osa-sys-space300);
 $track-shape: var(--mat-sys-corner-medium);
 $tab-shape: calc(#{$track-shape} - #{$track-padding});
 $inactive-color: color-mix(in srgb, var(--mat-sys-on-surface) 70%, transparent);
@@ -53,18 +53,18 @@ $pill-color: light-dark(var(--mat-sys-surface), var(--mat-sys-surface-container-
 }
 
 .mat-mdc-tab-header .mat-mdc-tab-labels {
-  gap: var(--oem-sys-space50);
+  gap: var(--osa-sys-space50);
 }
 
 .mat-mdc-tab-group .mat-mdc-tab-body-wrapper {
-  margin-block-start: var(--oem-sys-space100);
+  margin-block-start: var(--osa-sys-space100);
 }
 
 .mat-mdc-tab-header .mat-mdc-tab.mdc-tab {
   z-index: auto;
   flex-grow: 0;
   min-inline-size: 0;
-  padding-inline: var(--oem-sys-space150);
+  padding-inline: var(--osa-sys-space150);
   border-radius: $tab-shape;
 }
 
@@ -100,7 +100,7 @@ $pill-color: light-dark(var(--mat-sys-surface), var(--mat-sys-surface-container-
 }
 
 .mat-mdc-tab-header .mat-mdc-tab-header-pagination {
-  min-inline-size: var(--oem-sys-space300);
+  min-inline-size: var(--osa-sys-space300);
   padding-inline: 0;
   border-radius: $tab-shape;
   background-color: var(--mat-sys-surface-container-low);
@@ -113,16 +113,16 @@ $pill-color: light-dark(var(--mat-sys-surface), var(--mat-sys-surface-container-
 }
 
 .mat-mdc-tab app-badge {
-  --oem-badge-container-color: color-mix(
+  --osa-badge-container-color: color-mix(
     in srgb,
     var(--mat-sys-on-surface) calc(var(--mat-sys-hover-state-layer-opacity) * 100%),
     transparent
   );
-  --oem-badge-label-text-color: currentColor;
+  --osa-badge-label-text-color: currentColor;
 }
 
 .mat-mdc-tab .mdc-tab__text-label {
-  gap: var(--oem-sys-space75);
+  gap: var(--osa-sys-space75);
 }
 
 .mat-mdc-tab .mdc-tab__text-label hugeicons-icon {

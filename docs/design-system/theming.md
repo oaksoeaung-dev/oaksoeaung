@@ -27,11 +27,11 @@ Reference values      Sass palettes (tones 0–100), font families, font weights
         │             compile time only, not CSS variables            [AM]
         ▼
 System tokens         --mat-sys-*   emitted by mat.theme()            [AM]
-                      --oem-sys-*   project extensions                [Project]
+                      --osa-sys-*   project extensions                [Project]
         │
         ▼
 Component tokens      --mat-<component>-*   Angular Material          [AM]
-                      --oem-<component>-*   project components        [Project]
+                      --osa-<component>-*   project components        [Project]
         │
         ▼
 Usage                 component styles and Tailwind utilities that
@@ -97,7 +97,7 @@ Verified by compiling the mixin with Angular Material 22.3.5:
 | Typography | 92 | `--mat-sys-body-large`, `--mat-sys-body-large-size` |
 | **Total** | **165** | |
 
-`mat.theme` does not emit motion, spacing, breakpoint, focus-ring, or icon-size tokens. Those are project extensions under `--oem-sys-*`. See [design-tokens.md](./design-tokens.md#5-project-extension-tokens).
+`mat.theme` does not emit motion, spacing, breakpoint, focus-ring, or icon-size tokens. Those are project extensions under `--osa-sys-*`. See [design-tokens.md](./design-tokens.md#5-project-extension-tokens).
 
 ### 3.3 Rules [Project]
 
@@ -322,7 +322,7 @@ Every token is a CSS custom property, so all of them can change without a rebuil
 - A runtime color value must cover both schemes, either as `light-dark(a, b)` or by setting the light and dark values according to the active scheme.
 - Runtime values are written as inline custom properties on `html`. Removing them returns to the compiled theme, which stays the fallback.
 - The service is `ThemeStore` in `src/app/core/theme/store/theme-store.ts`. Today it owns one thing: the light, dark, or system choice, which the user makes in the account menu.
-- The choice is stored, in `localStorage` under `oem-theme`, since 2026-12-25. Light and dark are stored. System is the default, so choosing it removes the entry and the inline `color-scheme`, and the compiled `light dark` applies again. A choice made in one tab reaches the others through the `storage` event.
+- The choice is stored, in `localStorage` under `osa-theme`, since 2026-12-25. Light and dark are stored. System is the default, so choosing it removes the entry and the inline `color-scheme`, and the compiled `light dark` applies again. A choice made in one tab reaches the others through the `storage` event.
 - `src/index.html` has a short inline script that reads the same entry and sets `color-scheme` before the first paint. Without it a stored dark choice would show a light page until the application starts. It is the one place besides the service that writes `color-scheme`, and it must use the same key and values.
 - Never accept an arbitrary color for a single role from user input. Accept a source color and generate the scheme.
 
@@ -345,10 +345,10 @@ Setting `--mat-sys-*` by hand is allowed only in that one service, and only for 
 html {
   @include mat.strong-focus-indicators(
     (
-      border-color: var(--oem-sys-focus-indicator-color),
+      border-color: var(--osa-sys-focus-indicator-color),
       border-style: solid,
-      border-width: var(--oem-sys-focus-indicator-thickness),
-      border-radius: calc(var(--mat-sys-corner-small) + var(--oem-sys-focus-indicator-outer-offset)),
+      border-width: var(--osa-sys-focus-indicator-thickness),
+      border-radius: calc(var(--mat-sys-corner-small) + var(--osa-sys-focus-indicator-outer-offset)),
     )
   );
 }

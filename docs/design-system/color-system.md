@@ -359,9 +359,9 @@ Semantic colors are extension tokens with the same four-role shape as the accent
 
 | Meaning | Tokens |
 | --- | --- |
-| Success | `--oem-sys-success`, `--oem-sys-on-success`, `--oem-sys-success-container`, `--oem-sys-on-success-container` |
-| Warning | `--oem-sys-warning`, `--oem-sys-on-warning`, `--oem-sys-warning-container`, `--oem-sys-on-warning-container` |
-| Information | `--oem-sys-info`, `--oem-sys-on-info`, `--oem-sys-info-container`, `--oem-sys-on-info-container` |
+| Success | `--osa-sys-success`, `--osa-sys-on-success`, `--osa-sys-success-container`, `--osa-sys-on-success-container` |
+| Warning | `--osa-sys-warning`, `--osa-sys-on-warning`, `--osa-sys-warning-container`, `--osa-sys-on-warning-container` |
+| Information | `--osa-sys-info`, `--osa-sys-on-info`, `--osa-sys-info-container`, `--osa-sys-on-info-container` |
 
 **Values [Deviation].** The three sets are defined in `src/theme/system/extensions.css`. They are taken from Tailwind's default palette, the colors shadcn/ui's badge uses, and not generated as an M3 tonal palette. This was the product owner's decision on 2026-12-25: the M3 result, a tone 90 container, read as too dark and bold for status labels in a dense table. The four-role shape is kept.
 
@@ -386,7 +386,7 @@ Rules:
 - A semantic color always comes with text or an icon. Success is never only green.
 - Use the container pair for banners, tags, and status chips. Use the strong pair for small, high-emphasis indicators.
 - Error states use the `error` roles, not a semantic extension.
-- Categorical colors for charts are a separate set and are not part of this system yet. When charts are built, their palette is defined as tokens under `--oem-sys-chart-*` and recorded here. They must not reuse the accent or semantic roles, because a chart series is not an error or a success.
+- Categorical colors for charts are a separate set and are not part of this system yet. When charts are built, their palette is defined as tokens under `--osa-sys-chart-*` and recorded here. They must not reuse the accent or semantic roles, because a chart series is not an error or a success.
 
 ### 9.3 Selection and option colors [Project]
 
@@ -394,10 +394,10 @@ Four extension tokens hold the colors of a chosen item and of an option under th
 
 | Token | Utility | Value | Used by |
 | --- | --- | --- | --- |
-| `--oem-sys-selected-container` | `bg-selected-container` | `secondary-container` at 25% in light, 40% in dark, over whatever is beneath | The selected option, the active sidebar item |
-| `--oem-sys-on-selected-container` | `text-on-selected-container` | `on-secondary-container` | Text, icons, and the check mark on it |
-| `--oem-sys-option-hover-color` | `bg-option-hover` | `on-surface` at 6% in light, 10% in dark | The option under the pointer |
-| `--oem-sys-option-focus-color` | `bg-option-focus` | `on-surface` at 10% in light, 14% in dark | The option the arrow keys are on |
+| `--osa-sys-selected-container` | `bg-selected-container` | `secondary-container` at 25% in light, 40% in dark, over whatever is beneath | The selected option, the active sidebar item |
+| `--osa-sys-on-selected-container` | `text-on-selected-container` | `on-secondary-container` | Text, icons, and the check mark on it |
+| `--osa-sys-option-hover-color` | `bg-option-hover` | `on-surface` at 6% in light, 10% in dark | The option under the pointer |
+| `--osa-sys-option-focus-color` | `bg-option-focus` | `on-surface` at 10% in light, 14% in dark | The option the arrow keys are on |
 
 - They are translucent, so each takes the tone of the surface under it. Use them on `surface` and the `surface-container` roles only.
 - Selection is never shown by the fill alone. A selected option also has a check mark, and the active sidebar item has `aria-current` and its place in the list.

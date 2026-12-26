@@ -99,7 +99,7 @@ A state layer is a pseudo-element or a mixed background color. It is never the `
   background: currentColor;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+  transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
 }
 
 .list-row:hover::before {
@@ -153,19 +153,19 @@ The disabled colors are the same whatever the element's enabled colors were. A d
 
 ```css
 :root {
-  --oem-sys-disabled-content-opacity: 0.38;
-  --oem-sys-disabled-container-opacity: 0.12;
+  --osa-sys-disabled-content-opacity: 0.38;
+  --osa-sys-disabled-container-opacity: 0.12;
 }
 
 .action:disabled {
   color: color-mix(
     in srgb,
-    var(--mat-sys-on-surface) calc(var(--oem-sys-disabled-content-opacity) * 100%),
+    var(--mat-sys-on-surface) calc(var(--osa-sys-disabled-content-opacity) * 100%),
     transparent
   );
   background: color-mix(
     in srgb,
-    var(--mat-sys-on-surface) calc(var(--oem-sys-disabled-container-opacity) * 100%),
+    var(--mat-sys-on-surface) calc(var(--osa-sys-disabled-container-opacity) * 100%),
     transparent
   );
   box-shadow: none;
@@ -207,20 +207,20 @@ Extension tokens carry the M3 values:
 
 ```css
 :root {
-  --oem-sys-focus-indicator-thickness: 3px;
-  --oem-sys-focus-indicator-outer-offset: 2px;
-  --oem-sys-focus-indicator-inner-offset: -3px;
-  --oem-sys-focus-indicator-color: var(--mat-sys-secondary);
+  --osa-sys-focus-indicator-thickness: 3px;
+  --osa-sys-focus-indicator-outer-offset: 2px;
+  --osa-sys-focus-indicator-inner-offset: -3px;
+  --osa-sys-focus-indicator-color: var(--mat-sys-secondary);
 }
 
 .action:focus-visible {
-  outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-  outline-offset: var(--oem-sys-focus-indicator-outer-offset);
+  outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+  outline-offset: var(--osa-sys-focus-indicator-outer-offset);
 }
 
 .menu-item:focus-visible {
-  outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-  outline-offset: var(--oem-sys-focus-indicator-inner-offset);
+  outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+  outline-offset: var(--osa-sys-focus-indicator-inner-offset);
 }
 ```
 
@@ -298,15 +298,15 @@ Angular Material defines these values in its Sass source but does not emit them 
 
 | Token | Value | M3 token | Use |
 | --- | --- | --- | --- |
-| `--oem-sys-easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` | `md.sys.motion.easing.standard` | Simple, small, utility transitions that begin and end on screen |
-| `--oem-sys-easing-standard-decelerate` | `cubic-bezier(0, 0, 0, 1)` | `md.sys.motion.easing.standard.decelerate` | Small elements entering |
-| `--oem-sys-easing-standard-accelerate` | `cubic-bezier(0.3, 0, 1, 1)` | `md.sys.motion.easing.standard.accelerate` | Small elements exiting |
-| `--oem-sys-easing-emphasized` | `cubic-bezier(0.2, 0, 0, 1)` | `md.sys.motion.easing.emphasized` | Larger, expressive transitions that begin and end on screen. See the note below. |
-| `--oem-sys-easing-emphasized-decelerate` | `cubic-bezier(0.05, 0.7, 0.1, 1)` | `md.sys.motion.easing.emphasized.decelerate` | Larger elements entering |
-| `--oem-sys-easing-emphasized-accelerate` | `cubic-bezier(0.3, 0, 0.8, 0.15)` | `md.sys.motion.easing.emphasized.accelerate` | Larger elements exiting |
-| `--oem-sys-easing-linear` | `cubic-bezier(0, 0, 1, 1)` | Linear | Continuous motion such as a spinner, and opacity fades shorter than 100ms |
+| `--osa-sys-easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` | `md.sys.motion.easing.standard` | Simple, small, utility transitions that begin and end on screen |
+| `--osa-sys-easing-standard-decelerate` | `cubic-bezier(0, 0, 0, 1)` | `md.sys.motion.easing.standard.decelerate` | Small elements entering |
+| `--osa-sys-easing-standard-accelerate` | `cubic-bezier(0.3, 0, 1, 1)` | `md.sys.motion.easing.standard.accelerate` | Small elements exiting |
+| `--osa-sys-easing-emphasized` | `cubic-bezier(0.2, 0, 0, 1)` | `md.sys.motion.easing.emphasized` | Larger, expressive transitions that begin and end on screen. See the note below. |
+| `--osa-sys-easing-emphasized-decelerate` | `cubic-bezier(0.05, 0.7, 0.1, 1)` | `md.sys.motion.easing.emphasized.decelerate` | Larger elements entering |
+| `--osa-sys-easing-emphasized-accelerate` | `cubic-bezier(0.3, 0, 0.8, 0.15)` | `md.sys.motion.easing.emphasized.accelerate` | Larger elements exiting |
+| `--osa-sys-easing-linear` | `cubic-bezier(0, 0, 1, 1)` | Linear | Continuous motion such as a spinner, and opacity fades shorter than 100ms |
 
-**The emphasized curve has no CSS value.** M3 defines it as a two-segment path and says to use standard as the fallback on the web. `--oem-sys-easing-emphasized` therefore holds the standard curve. It exists so the intent is recorded and the value can change in one place.
+**The emphasized curve has no CSS value.** M3 defines it as a two-segment path and says to use standard as the fallback on the web. `--osa-sys-easing-emphasized` therefore holds the standard curve. It exists so the intent is recorded and the value can change in one place.
 
 M3 also lists legacy curves (`cubic-bezier(0.4, 0, 0.2, 1)` and its accelerate and decelerate forms). They are Material 2 curves and are not used.
 
@@ -314,22 +314,22 @@ M3 also lists legacy curves (`cubic-bezier(0.4, 0, 0.2, 1)` and its accelerate a
 
 | Token | Value | Group and use [M3] |
 | --- | --- | --- |
-| `--oem-sys-duration-short1` | 50ms | **Short.** Small utility transitions. |
-| `--oem-sys-duration-short2` | 100ms | |
-| `--oem-sys-duration-short3` | 150ms | |
-| `--oem-sys-duration-short4` | 200ms | |
-| `--oem-sys-duration-medium1` | 250ms | **Medium.** Transitions that cross a medium area of the screen. |
-| `--oem-sys-duration-medium2` | 300ms | |
-| `--oem-sys-duration-medium3` | 350ms | |
-| `--oem-sys-duration-medium4` | 400ms | |
-| `--oem-sys-duration-long1` | 450ms | **Long.** Large, expressive transitions, often with emphasized easing. |
-| `--oem-sys-duration-long2` | 500ms | |
-| `--oem-sys-duration-long3` | 550ms | |
-| `--oem-sys-duration-long4` | 600ms | |
-| `--oem-sys-duration-extra-long1` | 700ms | **Extra long.** Rare. Ambient motion that no user input starts. |
-| `--oem-sys-duration-extra-long2` | 800ms | |
-| `--oem-sys-duration-extra-long3` | 900ms | |
-| `--oem-sys-duration-extra-long4` | 1000ms | |
+| `--osa-sys-duration-short1` | 50ms | **Short.** Small utility transitions. |
+| `--osa-sys-duration-short2` | 100ms | |
+| `--osa-sys-duration-short3` | 150ms | |
+| `--osa-sys-duration-short4` | 200ms | |
+| `--osa-sys-duration-medium1` | 250ms | **Medium.** Transitions that cross a medium area of the screen. |
+| `--osa-sys-duration-medium2` | 300ms | |
+| `--osa-sys-duration-medium3` | 350ms | |
+| `--osa-sys-duration-medium4` | 400ms | |
+| `--osa-sys-duration-long1` | 450ms | **Long.** Large, expressive transitions, often with emphasized easing. |
+| `--osa-sys-duration-long2` | 500ms | |
+| `--osa-sys-duration-long3` | 550ms | |
+| `--osa-sys-duration-long4` | 600ms | |
+| `--osa-sys-duration-extra-long1` | 700ms | **Extra long.** Rare. Ambient motion that no user input starts. |
+| `--osa-sys-duration-extra-long2` | 800ms | |
+| `--osa-sys-duration-extra-long3` | 900ms | |
+| `--osa-sys-duration-extra-long4` | 1000ms | |
 
 The M3 tokens are `md.sys.motion.duration.short1` and so on.
 
@@ -420,14 +420,14 @@ Enter and exit: direction follows location. A menu at the top expands downward, 
 
 ```css
 .panel {
-  transition: opacity var(--oem-sys-duration-short4) var(--oem-sys-easing-standard);
+  transition: opacity var(--osa-sys-duration-short4) var(--osa-sys-easing-standard);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .panel {
     transition:
-      opacity var(--oem-sys-duration-short4) var(--oem-sys-easing-standard),
-      transform var(--oem-sys-duration-medium4) var(--oem-sys-easing-emphasized-decelerate);
+      opacity var(--osa-sys-duration-short4) var(--osa-sys-easing-standard),
+      transform var(--osa-sys-duration-medium4) var(--osa-sys-easing-emphasized-decelerate);
   }
 }
 ```
@@ -470,7 +470,7 @@ M3 gives web equivalents as a cubic-bezier curve and a duration, for animations 
 | Default effects | `cubic-bezier(0.34, 0.80, 0.34, 1.00)`, 200ms | Same |
 | Slow effects | `cubic-bezier(0.34, 0.88, 0.34, 1.00)`, 300ms | Same |
 
-If the project adopts motion physics, the standard scheme is the likely fit for a utilitarian product, and the tokens would be added as `--oem-sys-spring-<speed>-<type>-easing` and `-duration`. That decision is not made.
+If the project adopts motion physics, the standard scheme is the likely fit for a utilitarian product, and the tokens would be added as `--osa-sys-spring-<speed>-<type>-easing` and `-duration`. That decision is not made.
 
 ---
 

@@ -15,5 +15,5 @@ export const FULL_SCREEN_DIALOG = {
   maxWidth: '100vw',
   height: '100dvh',
   maxHeight: '100dvh',
-  panelClass: 'oem-dialog-full-screen',
+  panelClass: 'osa-dialog-full-screen',
 } as const;

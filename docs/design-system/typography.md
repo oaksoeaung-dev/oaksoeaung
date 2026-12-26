@@ -57,7 +57,7 @@ Angular Material has no semibold weight and no emphasized type tokens beyond the
 - `src/index.html` loads exactly these three weights.
 - Declare the family with a generic fallback so text renders before the font loads and when it fails to: `plain-family: (Roboto, sans-serif)`. Passing the bare string `Roboto` emits no fallback.
 - A brand typeface may replace `brand-family` later. It changes display, headline, and title large only, which is the purpose of the split.
-- Monospace text (code, identifiers) uses the browser's `ui-monospace` stack through one extension token, `--oem-sys-typeface-mono`. It keeps the size, line height, and color of the style around it.
+- Monospace text (code, identifiers) uses the browser's `ui-monospace` stack through one extension token, `--osa-sys-typeface-mono`. It keeps the size, line height, and color of the style around it.
 - Changing a typeface **[M3]**: adjust line height and tracking for the new font, and avoid changing type sizes, because sizes drive how components render and reflow.
 
 ---
@@ -133,7 +133,7 @@ Nine styles are smaller than Material 3's. Weight, tracking, and family are unch
 | Label large | 14px / 20px | 12px (0.75rem) / 16px (1rem) |
 
 - The default text of the interface, body medium, is 12px. Buttons, menu items, and table rows are 12px with it.
-- **[Deviation]** On iOS the text inside a field is 16px (`--oem-sys-touch-field-text-size`), not 12px. Safari zooms the page when a field with smaller text takes focus. The rule is behind `@supports (-webkit-touch-callout: none)`, in `_form-field.scss` and for the search box of `app-select`, so no other browser is affected. Not verified on a device.
+- **[Deviation]** On iOS the text inside a field is 16px (`--osa-sys-touch-field-text-size`), not 12px. Safari zooms the page when a field with smaller text takes focus. The rule is behind `@supports (-webkit-touch-callout: none)`, in `_form-field.scss` and for the search box of `app-select`, so no other browser is affected. Not verified on a device.
 - Five styles now share 12px on a 16px line: body medium, body small, title small, label large, and label medium. They differ by weight only: body small takes the tracking of body medium, and label medium the tracking of label large, in the `$type-tracking` map beside the scale, so that a table header and its cells, or a field and its hint, are not spaced differently at the same size. Tell default text from supporting text by color (`on-surface` and `on-surface-variant`), and a label from a value by weight. Size no longer separates them.
 - Body large and title medium are 13px. Use title medium for a section heading, and body large where a passage is read at length.
 - Every line height is still a multiple of 4px, so the vertical rhythm in [spacing-and-density.md](./spacing-and-density.md#5-vertical-rhythm) holds.
@@ -390,7 +390,7 @@ Angular Material also offers utility classes through `mat.system-classes()`: `ma
 
 A type-driven moment that departs from the scale: a celebration, a large quoted figure, a bespoke feature. M3's rules: create a token for it, match the tone to the task, do not mix clashing styles in one layout, and do not use it in labels or to simply present information.
 
-**[Project]** An editorial size is a component token of the component that owns it, for example `--oem-hero-headline-text-size`. It is never an inline value. See [design-tokens.md](./design-tokens.md#6-component-tokens).
+**[Project]** An editorial size is a component token of the component that owns it, for example `--osa-hero-headline-text-size`. It is never an inline value. See [design-tokens.md](./design-tokens.md#6-component-tokens).
 
 ---
 

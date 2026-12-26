@@ -41,7 +41,7 @@
         replace the larger styles without touching body text.
       </p>
     </div>
-    <ul class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2 large:grid-cols-3">
+    <ul class="grid gap-(--osa-sys-layout-gutter) medium:grid-cols-2 large:grid-cols-3">
       @for (family of families; track family.token) {
         <li class="flex flex-col gap-3 rounded-md border border-outline-variant p-4">
           <div class="flex flex-col gap-1" [class]="family.utility">
@@ -75,7 +75,7 @@
         form, or from strong text inside a passage.
       </p>
     </div>
-    <ul class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-3">
+    <ul class="grid gap-(--osa-sys-layout-gutter) medium:grid-cols-3">
       @for (weight of weights; track weight.token) {
         <li class="flex flex-col gap-3 rounded-md border border-outline-variant p-4">
           <p class="text-headline-sm" [class]="weight.utility" aria-hidden="true">Stock on hand</p>
@@ -102,7 +102,7 @@
         action, or a key number, and works only against the baseline around it.
       </p>
     </div>
-    <div class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2">
+    <div class="grid gap-(--osa-sys-layout-gutter) medium:grid-cols-2">
       <div class="flex flex-col gap-3 rounded-md border border-outline-variant p-4">
         <h3 class="text-title-sm">A key number</h3>
         <dl class="grid grid-cols-2 gap-4">
@@ -217,7 +217,7 @@
         does not shift. Numeric columns align to the end.
       </p>
     </div>
-    <div class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2">
+    <div class="grid gap-(--osa-sys-layout-gutter) medium:grid-cols-2">
       <div class="flex flex-col gap-3 rounded-md border border-outline-variant p-4">
         <div class="flex flex-col gap-1">
           <h3 class="text-title-sm">Tabular</h3>
@@ -264,7 +264,7 @@
         Text wraps by default. It is cut short only where the full text can still be reached.
       </p>
     </div>
-    <ul class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2 extra-large:grid-cols-4">
+    <ul class="grid gap-(--osa-sys-layout-gutter) medium:grid-cols-2 extra-large:grid-cols-4">
       <li class="flex min-w-0 flex-col gap-3 rounded-md border border-outline-variant p-4">
         <div class="flex flex-col gap-1">
           <h3 class="text-title-sm">Wrap</h3>

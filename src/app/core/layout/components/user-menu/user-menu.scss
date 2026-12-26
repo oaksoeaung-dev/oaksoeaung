@@ -1,18 +1,18 @@
 .theme-label {
   display: flex;
   align-items: center;
-  min-block-size: var(--oem-sys-space350);
+  min-block-size: var(--osa-sys-space350);
 }
 
 .account {
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--oem-sys-space100);
+  gap: var(--osa-sys-space100);
   box-sizing: border-box;
   inline-size: 100%;
-  min-block-size: var(--oem-sys-space500);
-  padding: var(--oem-sys-space75) var(--oem-sys-space100);
+  min-block-size: var(--osa-sys-space500);
+  padding: var(--osa-sys-space75) var(--osa-sys-space100);
   overflow: hidden;
   border: 0;
   border-radius: var(--mat-sys-corner-small);
@@ -28,7 +28,7 @@
     background-color: currentColor;
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+    transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
   }
 
   @media (hover: hover) {
@@ -38,8 +38,8 @@
   }
 
   &:focus-visible {
-    outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-    outline-offset: var(--oem-sys-focus-indicator-inner-offset);
+    outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+    outline-offset: var(--osa-sys-focus-indicator-inner-offset);
   }
 }
 
@@ -47,8 +47,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: var(--oem-sys-space350);
-  block-size: var(--oem-sys-space350);
+  inline-size: var(--osa-sys-space350);
+  block-size: var(--osa-sys-space350);
   border-radius: var(--mat-sys-corner-full);
   background-color: var(--mat-sys-primary-container);
   color: var(--mat-sys-on-primary-container);
@@ -62,17 +62,17 @@
   flex-direction: column;
   min-inline-size: 0;
   white-space: nowrap;
-  transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+  transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
 }
 
 .more {
   display: flex;
   flex: none;
-  transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+  transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
 }
 
 :host(.is-collapsed) .account {
-  padding-inline: var(--oem-sys-space25);
+  padding-inline: var(--osa-sys-space25);
 }
 
 :host(.is-collapsed) .who,

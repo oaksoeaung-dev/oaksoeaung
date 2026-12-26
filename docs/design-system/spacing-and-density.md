@@ -61,25 +61,25 @@ The M3 scale is adopted as extension tokens. The name is the M3 token without `m
 
 ```css
 :root {
-  --oem-sys-space0: 0;
-  --oem-sys-space25: 0.125rem;
-  --oem-sys-space50: 0.25rem;
-  --oem-sys-space75: 0.375rem;
-  --oem-sys-space100: 0.5rem;
-  --oem-sys-space125: 0.625rem;
-  --oem-sys-space150: 0.75rem;
-  --oem-sys-space175: 0.875rem;
-  --oem-sys-space200: 1rem;
-  --oem-sys-space250: 1.25rem;
-  --oem-sys-space300: 1.5rem;
-  --oem-sys-space350: 1.75rem;
-  --oem-sys-space400: 2rem;
-  --oem-sys-space450: 2.25rem;
-  --oem-sys-space500: 2.5rem;
-  --oem-sys-space600: 3rem;
-  --oem-sys-space700: 3.5rem;
-  --oem-sys-space800: 4rem;
-  --oem-sys-space900: 4.5rem;
+  --osa-sys-space0: 0;
+  --osa-sys-space25: 0.125rem;
+  --osa-sys-space50: 0.25rem;
+  --osa-sys-space75: 0.375rem;
+  --osa-sys-space100: 0.5rem;
+  --osa-sys-space125: 0.625rem;
+  --osa-sys-space150: 0.75rem;
+  --osa-sys-space175: 0.875rem;
+  --osa-sys-space200: 1rem;
+  --osa-sys-space250: 1.25rem;
+  --osa-sys-space300: 1.5rem;
+  --osa-sys-space350: 1.75rem;
+  --osa-sys-space400: 2rem;
+  --osa-sys-space450: 2.25rem;
+  --osa-sys-space500: 2.5rem;
+  --osa-sys-space600: 3rem;
+  --osa-sys-space700: 3.5rem;
+  --osa-sys-space800: 4rem;
+  --osa-sys-space900: 4.5rem;
 }
 ```
 
@@ -139,9 +139,9 @@ Rules **[Project]**:
 .toolbar {
   display: flex;
   align-items: center;
-  gap: var(--oem-sys-space100);
-  padding-block: var(--oem-sys-space100);
-  padding-inline: var(--oem-sys-space200);
+  gap: var(--osa-sys-space100);
+  padding-block: var(--osa-sys-space100);
+  padding-inline: var(--osa-sys-space200);
 }
 
 .toolbar__trailing-actions {

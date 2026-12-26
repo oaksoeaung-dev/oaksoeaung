@@ -14,12 +14,12 @@
   }
 
   :where(a, [tabindex]):focus-visible {
-    outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-    outline-offset: var(--oem-sys-focus-indicator-outer-offset);
+    outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+    outline-offset: var(--osa-sys-focus-indicator-outer-offset);
   }
 
   :where([tabindex][role='region']):focus-visible {
     border-radius: inherit;
-    outline-offset: var(--oem-sys-focus-indicator-inner-offset);
+    outline-offset: var(--osa-sys-focus-indicator-inner-offset);
   }
 }

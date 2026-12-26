@@ -1,4 +1,4 @@
-@property --oem-loading-bar-value {
+@property --osa-loading-bar-value {
   syntax: '<percentage>';
   inherits: true;
   initial-value: 0%;
@@ -10,22 +10,22 @@
 }
 
 .bar {
-  --oem-loading-bar-value: 100%;
+  --osa-loading-bar-value: 100%;
 
   position: relative;
-  block-size: var(--oem-loading-bar-thickness, var(--oem-sys-space25));
+  block-size: var(--osa-loading-bar-thickness, var(--osa-sys-space25));
   opacity: 0;
   transition:
-    --oem-loading-bar-value var(--oem-sys-duration-short4) var(--oem-sys-easing-standard-decelerate),
-    opacity var(--oem-sys-duration-short4) var(--oem-sys-easing-standard)
-      var(--oem-sys-duration-short4);
+    --osa-loading-bar-value var(--osa-sys-duration-short4) var(--osa-sys-easing-standard-decelerate),
+    opacity var(--osa-sys-duration-short4) var(--osa-sys-easing-standard)
+      var(--osa-sys-duration-short4);
 }
 
 :host([data-state='loading']) .bar {
   opacity: 1;
   transition: none;
-  animation: oem-loading-bar-advance calc(var(--oem-sys-duration-extra-long4) * 12)
-    var(--oem-sys-easing-emphasized-decelerate) forwards;
+  animation: osa-loading-bar-advance calc(var(--osa-sys-duration-extra-long4) * 12)
+    var(--osa-sys-easing-emphasized-decelerate) forwards;
 }
 
 .fill {
@@ -33,12 +33,12 @@
   inset: 0;
   background-image: linear-gradient(
     to right,
-    var(--oem-loading-bar-start-color, var(--mat-sys-inverse-primary)),
-    var(--oem-loading-bar-middle-color, var(--mat-sys-tertiary)) 60%,
-    var(--oem-loading-bar-end-color, var(--mat-sys-primary))
+    var(--osa-loading-bar-start-color, var(--mat-sys-inverse-primary)),
+    var(--osa-loading-bar-middle-color, var(--mat-sys-tertiary)) 60%,
+    var(--osa-loading-bar-end-color, var(--mat-sys-primary))
   );
   clip-path: inset(
-    0 calc(100% - var(--oem-loading-bar-value)) 0 0 round 0 var(--mat-sys-corner-full)
+    0 calc(100% - var(--osa-loading-bar-value)) 0 0 round 0 var(--mat-sys-corner-full)
       var(--mat-sys-corner-full) 0
   );
 }
@@ -46,12 +46,12 @@
 .fill:dir(rtl) {
   background-image: linear-gradient(
     to left,
-    var(--oem-loading-bar-start-color, var(--mat-sys-inverse-primary)),
-    var(--oem-loading-bar-middle-color, var(--mat-sys-tertiary)) 60%,
-    var(--oem-loading-bar-end-color, var(--mat-sys-primary))
+    var(--osa-loading-bar-start-color, var(--mat-sys-inverse-primary)),
+    var(--osa-loading-bar-middle-color, var(--mat-sys-tertiary)) 60%,
+    var(--osa-loading-bar-end-color, var(--mat-sys-primary))
   );
   clip-path: inset(
-    0 0 0 calc(100% - var(--oem-loading-bar-value)) round var(--mat-sys-corner-full) 0 0
+    0 0 0 calc(100% - var(--osa-loading-bar-value)) round var(--mat-sys-corner-full) 0 0
       var(--mat-sys-corner-full)
   );
 }
@@ -71,17 +71,17 @@
   background-position: -25% 0;
 }
 
-@keyframes oem-loading-bar-advance {
+@keyframes osa-loading-bar-advance {
   from {
-    --oem-loading-bar-value: 0%;
+    --osa-loading-bar-value: 0%;
   }
 
   to {
-    --oem-loading-bar-value: 92%;
+    --osa-loading-bar-value: 92%;
   }
 }
 
-@keyframes oem-loading-bar-glint {
+@keyframes osa-loading-bar-glint {
   from {
     background-position: -25% 0;
   }
@@ -93,8 +93,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   :host([data-state='loading']) .fill::after {
-    animation: oem-loading-bar-glint calc(var(--oem-sys-duration-extra-long3) * 2)
-      var(--oem-sys-easing-standard) infinite;
+    animation: osa-loading-bar-glint calc(var(--osa-sys-duration-extra-long3) * 2)
+      var(--osa-sys-easing-standard) infinite;
   }
 }
 

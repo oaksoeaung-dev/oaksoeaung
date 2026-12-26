@@ -336,7 +336,7 @@ Other color pairs are allowed: secondary and tertiary containers, and `primary`,
 
 **[Deviation]** The field's outline at rest is neutral tone 80 (`#c6c6c7`) in light and tone 30 in dark, not `outline`. It is a product decision for a quieter form: softer than `outline`, and one step stronger than the `outline-variant` of cards and dividers, which was too faint to see around an empty field. It has about 1.7:1 against `surface`, which is below the 3:1 that WCAG 1.4.11 asks of a control's boundary, so the project's WCAG AA rule is knowingly not met for this one property. What still identifies the field: the label directly above it, the outline turning to `outline` on hover, and the 2px `primary` outline on focus. Error and disabled outlines are unchanged. Set in `src/theme/material/components/_form-field.scss`.
 
-**[Deviation]** Focus follows the input of shadcn/ui, not Angular Material's 2px `primary` outline. The focused field keeps a 1px outline, in the project's focus indicator color, and gains a ring around it: `--oem-sys-focus-indicator-thickness` (3px) of the same color at 50% opacity. An invalid field has the same ring in `error` at 20%, focused or not, with its `error` outline. The ring is a CSS `outline` on the field's outline element, not a `box-shadow`, so it survives forced-colors mode. Its color fades in over `duration-short3`, and not at all under reduced motion.
+**[Deviation]** Focus follows the input of shadcn/ui, not Angular Material's 2px `primary` outline. The focused field keeps a 1px outline, in the project's focus indicator color, and gains a ring around it: `--osa-sys-focus-indicator-thickness` (3px) of the same color at 50% opacity. An invalid field has the same ring in `error` at 20%, focused or not, with its `error` outline. The ring is a CSS `outline` on the field's outline element, not a `box-shadow`, so it survives forced-colors mode. Its color fades in over `duration-short3`, and not at all under reduced motion.
 
 **[Deviation]** The label sits **above** the field, outside the container. It does not rest inside the field and float, as Material 3 and Angular Material's `mat-label` do. A label above is always in the same place, never covers the value, leaves the placeholder free for an example, and suits the 36px field at the project density, where a floating label has little room. Do not use `mat-label` in a text field. Wrap the field in `app-labeled-field`, from `src/app/shared/components/labeled-field/`:
 
@@ -372,10 +372,10 @@ A select is a text field in every other respect: the same height, outline, corne
 | Panel | Floats `space50` (4px) from the field, as wide as the field. It looks the same whether it opens below the field or, when there is no room, above it. `surface` in light and `surface-container` in dark, a 1px `outline-variant` border, `corner-medium`, level 2, `space50` padding. |
 | Option | 28px high (`space350`), `space100` inline padding, `corner-small`, `body-medium`. The 8px corner is the panel's 12px less its 4px padding. |
 | Hover and keyboard focus | Angular Material's state layers in `on-surface` |
-| Hover | A light fill and nothing else, `--oem-sys-option-hover-color`: `on-surface` at 6% in light and 10% in dark. Angular Material's 8% was found too grey by the product owner on 2026-12-25. |
-| The option the arrow keys are on | A fill and nothing else, `--oem-sys-option-focus-color`: `on-surface` at 10% in light and 14% in dark. |
+| Hover | A light fill and nothing else, `--osa-sys-option-hover-color`: `on-surface` at 6% in light and 10% in dark. Angular Material's 8% was found too grey by the product owner on 2026-12-25. |
+| The option the arrow keys are on | A fill and nothing else, `--osa-sys-option-focus-color`: `on-surface` at 10% in light and 14% in dark. |
 | Hover and keyboard together | As Angular Material does it: the option under the pointer and the option the arrow keys are on are both filled, and the keyboard's option does not follow the pointer. Showing only one of them was tried on 2026-12-25, by hiding the keyboard's option under the pointer, by a grey bar, and by tracking the last input used, and the product owner chose Angular Material's behavior over each. |
-| Selected, single | A soft fill, `--oem-sys-selected-container` (`secondary-container` at 25% in light and 40% in dark), with the label in `on-secondary-container`, and a 14px check mark at the trailing edge in the same color. On hover, and while the arrow keys are on it, the hover or keyboard fill is laid over the soft fill. The check mark is the second cue besides color. For part of 2026-12-25 a 2px `primary` bar at the leading edge stood in place of the check mark; the product owner then asked for the check mark back and the bar removed, in every select, so `hideSingleSelectionIndicator` is no longer set. A tint of `primary` was tried first and looked grey, then `secondary-container` at 50% and 80%, which the product owner found too dark. Dark takes a stronger mix than light because 25% of it could hardly be told from the panel. `secondary-container` is the fill of the selected item in the sidebar too. In forced-colors mode the bar is the system's `Highlight`. Set in `_select.scss`. |
+| Selected, single | A soft fill, `--osa-sys-selected-container` (`secondary-container` at 25% in light and 40% in dark), with the label in `on-secondary-container`, and a 14px check mark at the trailing edge in the same color. On hover, and while the arrow keys are on it, the hover or keyboard fill is laid over the soft fill. The check mark is the second cue besides color. For part of 2026-12-25 a 2px `primary` bar at the leading edge stood in place of the check mark; the product owner then asked for the check mark back and the bar removed, in every select, so `hideSingleSelectionIndicator` is no longer set. A tint of `primary` was tried first and looked grey, then `secondary-container` at 50% and 80%, which the product owner found too dark. Dark takes a stronger mix than light because 25% of it could hardly be told from the panel. `secondary-container` is the fill of the selected item in the sidebar too. In forced-colors mode the bar is the system's `Highlight`. Set in `_select.scss`. |
 | Selected, multiple | A checkbox at the leading edge, `space100` from the label |
 | Group label | `label-medium`, `on-surface-variant`, 28px high. Options are not indented under it. A 1px `outline-variant` divider separates one group from the next. |
 | Disabled option | Angular Material's disabled treatment |
@@ -699,7 +699,7 @@ M3 marks the baseline bar as no longer recommended in favor of the flexible one.
 
 **Accessibility.** A `nav` landmark. The current item has `aria-current="page"`. Tab moves between items, Space or Enter selects **[M3]**. Icons have 3:1 against the container.
 
-**Angular Material [AM].** No navigation bar component exists. **[Project]** It is a custom component, built to the flexible specification (64px), since it is new work and the replacement is fully specified. Its tokens are `--oem-nav-bar-*`.
+**Angular Material [AM].** No navigation bar component exists. **[Project]** It is a custom component, built to the flexible specification (64px), since it is new work and the replacement is fully specified. Its tokens are `--osa-nav-bar-*`.
 
 ### Navigation rail
 
@@ -781,7 +781,7 @@ interface NavGroup {
 
 | Property | Value | Source |
 | --- | --- | --- |
-| Top bar | 48px high (`space600`), over the content column only, `surface` with a 1px `outline-variant` divider beneath. It stays at the top while the page scrolls, in front of the page content: `main` is its own stacking context (`isolation: isolate`), so nothing inside a page, such as the label of an Angular Material button, which has a `z-index` of its own, can show through the bar. Its leading and trailing space follow the page margin, `--oem-sys-layout-margin`, so the breadcrumb starts in line with the page content. Not a `mat-toolbar`. | [Project] |
+| Top bar | 48px high (`space600`), over the content column only, `surface` with a 1px `outline-variant` divider beneath. It stays at the top while the page scrolls, in front of the page content: `main` is its own stacking context (`isolation: isolate`), so nothing inside a page, such as the label of an Angular Material button, which has a `z-index` of its own, can show through the bar. Its leading and trailing space follow the page margin, `--osa-sys-layout-margin`, so the breadcrumb starts in line with the page content. Not a `mat-toolbar`. | [Project] |
 | Sidebar header | 48px high, at the top of the sidebar, the height of the top bar beside it. It has no divider beneath: the sidebar is one column from the top of the window to the bottom, closed by its trailing divider, which runs its full height. Expanded: the brand (the mark and the name, a link to the home page) at the start and the toggle, a 28px icon button, at the end. The mark is a 28px (`space350`) tile, `primary` with `corner-small`, holding the logo glyph at 20px in `on-primary`, so it follows the theme in light and dark. The glyph is `public/images/logo.svg`, a placeholder hexagon drawn for this project on the 24px grid with a 1.5px stroke: replace that one file to change the logo. The name is `title-medium`. Until 2026-12-25 the mark was a 20px tile with the letter O, which the product owner found too small. Both line up with the edges of the menu items below. Collapsed: the name and the toggle are gone and only the mark is left, in the same place. The mark is then the button that expands the sidebar: on hover and on keyboard focus it shows the sidebar icon and a tooltip. This is the product owner's decision of 2026-12-25, after the toggle was tried in several places in the top bar, where it read as unrelated to the sidebar. | [Project] |
 | Top bar content | The breadcrumb. Nothing in it changes when the sidebar is collapsed or expanded. In a window narrow enough for the modal sidebar it starts with an Open menu icon button and a 16px-high `outline-variant` divider, because the sidebar and its header are hidden. The button's icon sits on the page margin. | [Project] |
 | Account | A row pinned to the foot of the sidebar, since 2026-12-25 (it was an avatar at the end of the top bar). Expanded: a 28px circle, `primary-container` with the user's initials in `label-medium`, then the name in `label-large` over the email in `body-small`, and an unfold icon at the end. The row is 40px high (`space500`) with `corner-small` and has `space75` of padding above and below and `space100` at each side, the side padding of a menu item, so its content does not touch the edge of its hover shape. Collapsed: the avatar alone, centered in the rail under the logo, with the name in a tooltip. The row has no divider above it. In the modal sidebar it is inside the drawer. It opens a `mat-menu` to the side of the sidebar, bottom edges level, so the menu does not cover the navigation: `mat-menu` can only open above or below its trigger, so `app-user-menu` shifts the panel by the width of the row plus `space200` when it opens. In the modal sidebar, where there is no room beside the drawer, the menu opens above the row with the name and email, the account items, a Theme group, and Sign out. The Theme group is three `menuitemradio` items, Light, Dark, and System, each with an icon, and a check mark at the end of the one in use. Choosing one closes the menu. | [Project] |
@@ -800,7 +800,7 @@ interface NavGroup {
 | Item shape | `corner-small` (8px), the same as text fields and buttons | [Deviation]. M3's active indicator is fully rounded. |
 | Item label | `label-large`, `on-surface-variant`. The regular weight, `body-medium`, was tried on 2026-12-25 and found too thin. | [M3] |
 | Nested item label | The same as a top-level item: `label-large`, `on-surface-variant`. It was `body-medium` until 2026-12-25, a lighter weight to set the levels apart, which the product owner read as an inconsistency. The indent and the guide line show the level. | [Project] |
-| Active item | A soft fill, `--oem-sys-selected-container` (`secondary-container` at 25% in light and 40% in dark), with `on-secondary-container` content at the weight of the other items. It was bold until 2026-12-25, when the product owner asked for the same weight: the fill and the color already mark it. It is the same fill as the selected option of a [select](#text-fields), by the product owner's request of 2026-12-25, so the product marks "the current one" one way. The full `secondary-container` of M3 was the fill until then and was found too strong. The two values are written in `sidebar-nav.scss` and in `_select.scss`: change them together. | [Project] |
+| Active item | A soft fill, `--osa-sys-selected-container` (`secondary-container` at 25% in light and 40% in dark), with `on-secondary-container` content at the weight of the other items. It was bold until 2026-12-25, when the product owner asked for the same weight: the fill and the color already mark it. It is the same fill as the selected option of a [select](#text-fields), by the product owner's request of 2026-12-25, so the product marks "the current one" one way. The full `secondary-container` of M3 was the fill until then and was found too strong. The two values are written in `sidebar-nav.scss` and in `_select.scss`: change them together. | [Project] |
 | Group label | `label-small` (11px), `on-surface-variant`, 28px high, so it reads as a heading over the 12px items. Collapses to no height in the rail, so the icons start at the top. | [Project] |
 | Nested list | Indented under the parent, with a 1px `outline-variant` guide line at each level | [Project] |
 | Scrolling | Only the menu scrolls, between the header and the footer, which stay in place. The menu always keeps the scrollbar's lane free at its trailing edge (`scrollbar-gutter: stable`), whether it scrolls or not, so the items never shift when a scrollbar appears. The header and the footer leave the same 12px (`space150`, the scrollbar's width) at their trailing edge, so the toggle, the chevrons of the items, and the account's unfold icon stand in one column. | [Project] |
@@ -841,9 +841,9 @@ interface NavGroup {
 
 - Colors, shape, elevation, scrim, and width of the sidenav are set through `mat.sidenav-overrides` in `app-shell.scss`, and the tree's text and background through `mat.tree-overrides` in `sidebar-nav.scss`.
 - Rows inside tree nodes are the project's own markup, styled from the system tokens.
-- **The width animation.** Angular Material measures the sidenav only when it opens, changes mode, or the window resizes, so it does not follow a width that animates. The shell registers the width as a typed custom property, `--oem-sidebar-width`, transitions that property, and calls the container's public `updateContentMargins()` from a `ResizeObserver` so the content tracks the sidenav frame by frame. In inline mode the container carries the `ng-animate-disabled` class, which turns off Angular Material's own 400ms margin transition so the two do not chase each other.
+- **The width animation.** Angular Material measures the sidenav only when it opens, changes mode, or the window resizes, so it does not follow a width that animates. The shell registers the width as a typed custom property, `--osa-sidebar-width`, transitions that property, and calls the container's public `updateContentMargins()` from a `ResizeObserver` so the content tracks the sidenav frame by frame. In inline mode the container carries the `ng-animate-disabled` class, which turns off Angular Material's own 400ms margin transition so the two do not chase each other.
 
-**Tokens.** The shell reads system tokens directly. It defines one custom property of its own, `--oem-sidebar-width`, which holds whichever width applies and is the property that animates. It is internal to the shell.
+**Tokens.** The shell reads system tokens directly. It defines one custom property of its own, `--osa-sidebar-width`, which holds whichever width applies and is the property that animates. It is internal to the shell.
 
 **Not included.** A floating or inset variant, a right-hand side, a drag rail for resizing, open on hover, and remembering the state between visits. Add one only when a screen needs it, and record it here.
 
@@ -1002,7 +1002,7 @@ Keep the bar's container role more than one step away from the role of the surfa
 
 **Accessibility.** A `search` landmark, with a labelled search input. Results appearing are announced. Arrow keys move through suggestions **[M3]**.
 
-**Angular Material [AM].** No search component. **[Project]** Compose it from a `mat-form-field` or a custom input with `mat-autocomplete`, styled to this specification, with tokens `--oem-search-*`.
+**Angular Material [AM].** No search component. **[Project]** Compose it from a `mat-form-field` or a custom input with `mat-autocomplete`, styled to this specification, with tokens `--osa-search-*`.
 
 ---
 
@@ -1099,7 +1099,7 @@ Rules:
 - Content that can scroll is a focusable region with a name, so it can be scrolled with the keyboard.
 - A dialog is never taller than the window less 16px above and below. In a short window its content shrinks and scrolls, and the title and the actions stay in view. Angular Material limits only the content, to 65% of the window height, which left the actions below the edge of a 380px-high window.
 - A control that opens a dialog does nothing while a dialog is open. Focus stays on that control until the opening animation ends, so a second Enter in that moment would otherwise open a second copy.
-- **Full screen.** A dialog with several fields opens full screen when the window is narrower than 600px, and as a wide dialog otherwise. The page decides when it opens the dialog, and passes `FULL_SCREEN_DIALOG` from `src/app/shared/utils/dialog.utils.ts`: the size of the window and the `oem-dialog-full-screen` panel class, which removes the corners and the border. The dialog then shows a 56px bar with the close button, the title in `title-large`, and the confirming action as a text button, in place of the title and the action row.
+- **Full screen.** A dialog with several fields opens full screen when the window is narrower than 600px, and as a wide dialog otherwise. The page decides when it opens the dialog, and passes `FULL_SCREEN_DIALOG` from `src/app/shared/utils/dialog.utils.ts`: the size of the window and the `osa-dialog-full-screen` panel class, which removes the corners and the border. The dialog then shows a 56px bar with the close button, the title in `title-large`, and the confirming action as a text button, in place of the title and the action row.
 - A dialog that can lose what was entered sets `disableClose` and asks before it closes, on Escape, on a click outside, and on its own close and cancel controls. That question is a dialog over the first one, opened with a transparent backdrop, so the screen is not darkened twice.
 
 ### Bottom sheets
@@ -1492,10 +1492,10 @@ Inside a button, the indicator takes the label color and has no track.
 
 | Token | Sets | Fallback |
 | --- | --- | --- |
-| `--oem-loading-bar-thickness` | The thickness of the bar | `space25` |
-| `--oem-loading-bar-start-color` | The tail of the gradient | `inverse-primary` |
-| `--oem-loading-bar-middle-color` | The middle of the gradient | `tertiary` |
-| `--oem-loading-bar-end-color` | The tip of the gradient | `primary` |
+| `--osa-loading-bar-thickness` | The thickness of the bar | `space25` |
+| `--osa-loading-bar-start-color` | The tail of the gradient | `inverse-primary` |
+| `--osa-loading-bar-middle-color` | The middle of the gradient | `tertiary` |
+| `--osa-loading-bar-end-color` | The tip of the gradient | `primary` |
 
 It must never flash. Three delays see to that:
 
@@ -1576,12 +1576,12 @@ Hooks for what the stylesheet cannot infer:
 
 | Token | Sets | Fallback |
 | --- | --- | --- |
-| `--oem-skeleton-container-color` | The fill | `on-surface` at 12% |
-| `--oem-skeleton-highlight-color` | The shimmer band | `surface` at 60% |
-| `--oem-skeleton-line-end` | Where the last bar of an element ends | Depends on the element |
-| `--oem-skeleton-text-size` | The least width of a `data-skeleton="text"` bar | 6em |
-| `--oem-skeleton-cell-inset` | The inline padding of a table cell, where its bar starts | `space150` |
-| `--oem-skeleton-cell-fill` | The share of the cell's width its bar takes | 0.7 |
+| `--osa-skeleton-container-color` | The fill | `on-surface` at 12% |
+| `--osa-skeleton-highlight-color` | The shimmer band | `surface` at 60% |
+| `--osa-skeleton-line-end` | Where the last bar of an element ends | Depends on the element |
+| `--osa-skeleton-text-size` | The least width of a `data-skeleton="text"` bar | 6em |
+| `--osa-skeleton-cell-inset` | The inline padding of a table cell, where its bar starts | `space150` |
+| `--osa-skeleton-cell-fill` | The share of the cell's width its bar takes | 0.7 |
 
 **Behavior.**
 
@@ -1630,7 +1630,7 @@ Hooks for what the stylesheet cannot infer:
 - The label states the meaning. The color only repeats it.
 - It is not interactive and takes no focus. A removable or selectable label is a chip.
 - The 10% and 20% tints of the destructive variant are part of this specification, and are the only place those values are used.
-- Component tokens: `--oem-badge-container-color`, `--oem-badge-label-text-color`, `--oem-badge-outline-color`, `--oem-badge-container-shape`.
+- Component tokens: `--osa-badge-container-color`, `--osa-badge-label-text-color`, `--osa-badge-outline-color`, `--osa-badge-container-shape`.
 - An icon inside is `<hugeicons-icon class="size-3" … aria-hidden="true" />`.
 
 ### Menus
@@ -1750,9 +1750,9 @@ Styles the browser draws for every page. They are defined once, in `src/theme/ba
 
 | Token | Sets | Fallback |
 | --- | --- | --- |
-| `--oem-color-swatch-container-color` | The fill of the tile | `surface` |
-| `--oem-color-swatch-label-text-color` | The sample text on the tile | `on-surface` |
-| `--oem-color-swatch-outline-color` | The border of the sample box | `outline-variant` |
+| `--osa-color-swatch-container-color` | The fill of the tile | `surface` |
+| `--osa-color-swatch-label-text-color` | The sample text on the tile | `on-surface` |
+| `--osa-color-swatch-outline-color` | The border of the sample box | `outline-variant` |
 
 The component sets the three tokens on itself from the role it is given, as [implementation-guidelines.md](./implementation-guidelines.md#73-angular-specifics) requires for a value that comes from script. The values shown are measured: the page resolves each token on a hidden element and prints the result, again whenever the theme, the system color scheme, or the contrast setting changes. A hex value on this page is for reading, never for copying into code.
 

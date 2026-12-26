@@ -34,25 +34,25 @@
   --color-error-container: var(--mat-sys-error-container);
   --color-on-error-container: var(--mat-sys-on-error-container);
 
-  --color-success: var(--oem-sys-success);
-  --color-on-success: var(--oem-sys-on-success);
-  --color-success-container: var(--oem-sys-success-container);
-  --color-on-success-container: var(--oem-sys-on-success-container);
+  --color-success: var(--osa-sys-success);
+  --color-on-success: var(--osa-sys-on-success);
+  --color-success-container: var(--osa-sys-success-container);
+  --color-on-success-container: var(--osa-sys-on-success-container);
 
-  --color-warning: var(--oem-sys-warning);
-  --color-on-warning: var(--oem-sys-on-warning);
-  --color-warning-container: var(--oem-sys-warning-container);
-  --color-on-warning-container: var(--oem-sys-on-warning-container);
+  --color-warning: var(--osa-sys-warning);
+  --color-on-warning: var(--osa-sys-on-warning);
+  --color-warning-container: var(--osa-sys-warning-container);
+  --color-on-warning-container: var(--osa-sys-on-warning-container);
 
-  --color-info: var(--oem-sys-info);
-  --color-on-info: var(--oem-sys-on-info);
-  --color-info-container: var(--oem-sys-info-container);
-  --color-on-info-container: var(--oem-sys-on-info-container);
+  --color-info: var(--osa-sys-info);
+  --color-on-info: var(--osa-sys-on-info);
+  --color-info-container: var(--osa-sys-info-container);
+  --color-on-info-container: var(--osa-sys-on-info-container);
 
-  --color-selected-container: var(--oem-sys-selected-container);
-  --color-on-selected-container: var(--oem-sys-on-selected-container);
-  --color-option-hover: var(--oem-sys-option-hover-color);
-  --color-option-focus: var(--oem-sys-option-focus-color);
+  --color-selected-container: var(--osa-sys-selected-container);
+  --color-on-selected-container: var(--osa-sys-on-selected-container);
+  --color-option-hover: var(--osa-sys-option-hover-color);
+  --color-option-focus: var(--osa-sys-option-focus-color);
 
   --color-surface: var(--mat-sys-surface);
   --color-on-surface: var(--mat-sys-on-surface);

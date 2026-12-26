@@ -169,7 +169,7 @@ Reference: [component-guidelines.md](./component-guidelines.md)
 - [ ] Angular Material components are restyled only through `overrides` mixins, with system tokens as values.
 - [ ] No selectors on `.mat-mdc-*` or `.mdc-*`, no `::ng-deep`, no hand-written `--mat-*` properties.
 - [ ] No scrollbar or `::selection` styles outside `src/theme/base/`. No scrollable region hides its scrollbar, other than the collapsed sidebar rail.
-- [ ] A custom component reads system tokens, exposes `--oem-<component>-*` tokens with system fallbacks, and has no outer margin.
+- [ ] A custom component reads system tokens, exposes `--osa-<component>-*` tokens with system fallbacks, and has no outer margin.
 - [ ] App-wide overrides, density exceptions, and new component tokens are recorded in [component-guidelines.md](./component-guidelines.md#5-recording-a-component-decision).
 
 ## 8. Interaction and motion

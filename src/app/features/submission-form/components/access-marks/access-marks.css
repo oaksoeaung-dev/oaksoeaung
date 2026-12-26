@@ -1,15 +1,15 @@
 :host {
   position: relative;
   display: inline-flex;
-  gap: var(--oem-sys-space50);
+  gap: var(--osa-sys-space50);
 }
 
 .mark {
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  inline-size: var(--oem-sys-space200);
-  block-size: var(--oem-sys-space200);
+  inline-size: var(--osa-sys-space200);
+  block-size: var(--osa-sys-space200);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--mat-sys-corner-extra-small);
   color: var(--mat-sys-on-surface-variant);

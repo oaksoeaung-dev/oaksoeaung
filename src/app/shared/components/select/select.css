@@ -10,26 +10,26 @@
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
-  min-block-size: var(--oem-sys-space300);
-  margin-block: calc(var(--oem-sys-space50) * -1);
+  min-block-size: var(--osa-sys-space300);
+  margin-block: calc(var(--osa-sys-space50) * -1);
 }
 
 @supports (-webkit-touch-callout: none) {
   input {
-    font-size: var(--oem-sys-touch-field-text-size);
+    font-size: var(--osa-sys-touch-field-text-size);
   }
 }
 
 .arrow {
   grid-column: 3;
-  margin-inline-start: var(--oem-sys-space100);
+  margin-inline-start: var(--osa-sys-space100);
 }
 
 .actions {
   grid-row: 1;
   grid-column: 2;
-  margin-block: calc(var(--oem-sys-space50) * -1);
-  margin-inline-start: var(--oem-sys-space100);
+  margin-block: calc(var(--osa-sys-space50) * -1);
+  margin-inline-start: var(--osa-sys-space100);
 }
 
 .panel,
@@ -39,29 +39,29 @@
 
 .option:hover:not([aria-disabled='true']) {
   background-image: linear-gradient(
-    var(--oem-sys-option-hover-color),
-    var(--oem-sys-option-hover-color)
+    var(--osa-sys-option-hover-color),
+    var(--osa-sys-option-hover-color)
   );
 }
 
 .option.cdk-option-active {
   background-image: linear-gradient(
-    var(--oem-sys-option-focus-color),
-    var(--oem-sys-option-focus-color)
+    var(--osa-sys-option-focus-color),
+    var(--osa-sys-option-focus-color)
   );
 }
 
 .option[aria-selected='true'] {
-  color: var(--oem-sys-on-selected-container);
+  color: var(--osa-sys-on-selected-container);
 }
 
 .panel:not(.multiple) .option[aria-selected='true'] {
-  background-color: var(--oem-sys-selected-container);
+  background-color: var(--osa-sys-selected-container);
 }
 
 @media (forced-colors: active) {
   .option {
-    outline-offset: calc(var(--oem-sys-space25) * -1);
+    outline-offset: calc(var(--osa-sys-space25) * -1);
   }
 
   .panel:not(.multiple) .option[aria-selected='true'] {

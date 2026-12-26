@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "oem-ui": {
+    "oaksoeaung": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:class": {
@@ -85,10 +85,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "oem-ui:build:production"
+              "buildTarget": "oaksoeaung:build:production"
             },
             "development": {
-              "buildTarget": "oem-ui:build:development"
+              "buildTarget": "oaksoeaung:build:development"
             }
           },
           "defaultConfiguration": "development"

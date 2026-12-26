@@ -1,13 +1,13 @@
 @theme inline {
   --ease-*: initial;
-  --ease-standard: var(--oem-sys-easing-standard);
-  --ease-standard-decelerate: var(--oem-sys-easing-standard-decelerate);
-  --ease-standard-accelerate: var(--oem-sys-easing-standard-accelerate);
-  --ease-emphasized: var(--oem-sys-easing-emphasized);
-  --ease-emphasized-decelerate: var(--oem-sys-easing-emphasized-decelerate);
-  --ease-emphasized-accelerate: var(--oem-sys-easing-emphasized-accelerate);
-  --ease-linear: var(--oem-sys-easing-linear);
+  --ease-standard: var(--osa-sys-easing-standard);
+  --ease-standard-decelerate: var(--osa-sys-easing-standard-decelerate);
+  --ease-standard-accelerate: var(--osa-sys-easing-standard-accelerate);
+  --ease-emphasized: var(--osa-sys-easing-emphasized);
+  --ease-emphasized-decelerate: var(--osa-sys-easing-emphasized-decelerate);
+  --ease-emphasized-accelerate: var(--osa-sys-easing-emphasized-accelerate);
+  --ease-linear: var(--osa-sys-easing-linear);
 
-  --default-transition-duration: var(--oem-sys-duration-short4);
-  --default-transition-timing-function: var(--oem-sys-easing-standard);
+  --default-transition-duration: var(--osa-sys-duration-short4);
+  --default-transition-timing-function: var(--osa-sys-easing-standard);
 }

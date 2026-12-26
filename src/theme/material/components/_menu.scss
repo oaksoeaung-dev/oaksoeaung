@@ -11,14 +11,14 @@ $chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
       container-elevation-shadow: var(--mat-sys-level2),
       container-shape: var(--mat-sys-corner-medium),
       divider-color: var(--mat-sys-outline-variant),
-      divider-top-spacing: var(--oem-sys-space50),
-      divider-bottom-spacing: var(--oem-sys-space50),
+      divider-top-spacing: var(--osa-sys-space50),
+      divider-bottom-spacing: var(--osa-sys-space50),
       item-icon-size: $icon-size,
-      item-spacing: var(--oem-sys-space100),
-      item-leading-spacing: var(--oem-sys-space100),
-      item-trailing-spacing: var(--oem-sys-space100),
-      item-with-icon-leading-spacing: var(--oem-sys-space100),
-      item-with-icon-trailing-spacing: var(--oem-sys-space100),
+      item-spacing: var(--osa-sys-space100),
+      item-leading-spacing: var(--osa-sys-space100),
+      item-trailing-spacing: var(--osa-sys-space100),
+      item-with-icon-leading-spacing: var(--osa-sys-space100),
+      item-with-icon-trailing-spacing: var(--osa-sys-space100),
       item-label-text-font: var(--mat-sys-body-medium-font),
       item-label-text-line-height: var(--mat-sys-body-medium-line-height),
       item-label-text-size: var(--mat-sys-body-medium-size),
@@ -30,12 +30,12 @@ $chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
 
 .cdk-overlay-pane div.mat-mdc-menu-panel.mat-mdc-menu-panel {
   margin-block: -$border-width;
-  margin-inline: calc(var(--oem-sys-space100) + #{$border-width});
+  margin-inline: calc(var(--osa-sys-space100) + #{$border-width});
   border: $border-width solid var(--mat-sys-outline-variant);
 }
 
 .cdk-overlay-backdrop + .cdk-overlay-pane div.mat-mdc-menu-panel.mat-mdc-menu-panel {
-  margin-block: var(--oem-sys-space50);
+  margin-block: var(--osa-sys-space50);
   margin-inline: 0;
 }
 
@@ -48,23 +48,23 @@ $chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
 }
 
 .mat-mdc-menu-panel .mat-mdc-menu-content {
-  padding: var(--oem-sys-space50);
+  padding: var(--osa-sys-space50);
 }
 
 .mat-mdc-menu-panel .mat-mdc-menu-item {
-  min-block-size: var(--oem-sys-space350);
+  min-block-size: var(--osa-sys-space350);
   border-radius: var(--mat-sys-corner-small);
 }
 
 .mat-mdc-menu-panel .mat-divider {
-  margin-inline: calc(var(--oem-sys-space50) * -1);
+  margin-inline: calc(var(--osa-sys-space50) * -1);
 }
 
 .mat-mdc-menu-item > hugeicons-icon {
   flex: none;
   inline-size: $icon-size;
   block-size: $icon-size;
-  margin-inline-end: var(--oem-sys-space100);
+  margin-inline-end: var(--osa-sys-space100);
   color: var(--mat-sys-on-surface-variant);
 
   > svg {
@@ -78,7 +78,7 @@ $chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
   flex: none;
   inline-size: $icon-size;
   block-size: $icon-size;
-  margin-inline-start: var(--oem-sys-space100);
+  margin-inline-start: var(--osa-sys-space100);
   padding: 0;
   background-color: currentColor;
   mask: $chevron center / contain no-repeat;

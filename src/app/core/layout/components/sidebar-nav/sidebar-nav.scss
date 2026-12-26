@@ -27,7 +27,7 @@
 .tree {
   display: flex;
   flex-direction: column;
-  gap: var(--oem-sys-space25);
+  gap: var(--osa-sys-space25);
 }
 
 .node {
@@ -39,10 +39,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--oem-sys-space100);
+  gap: var(--osa-sys-space100);
   box-sizing: border-box;
-  min-block-size: var(--oem-sys-space350);
-  padding-inline: var(--oem-sys-space100);
+  min-block-size: var(--osa-sys-space350);
+  padding-inline: var(--osa-sys-space100);
   overflow: hidden;
   border-radius: var(--mat-sys-corner-small);
   line-height: var(--mat-sys-label-large-line-height);
@@ -57,7 +57,7 @@
     background-color: currentColor;
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+    transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
   }
 
   @media (hover: hover) {
@@ -71,13 +71,13 @@
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: var(--oem-sys-space200);
-  block-size: var(--oem-sys-space200);
+  inline-size: var(--osa-sys-space200);
+  block-size: var(--osa-sys-space200);
 }
 
 .node:focus-visible > .row {
-  outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
-  outline-offset: var(--oem-sys-focus-indicator-inner-offset);
+  outline: var(--osa-sys-focus-indicator-thickness) solid var(--osa-sys-focus-indicator-color);
+  outline-offset: var(--osa-sys-focus-indicator-inner-offset);
 
   &::before {
     opacity: var(--mat-sys-focus-state-layer-opacity);
@@ -86,8 +86,8 @@
 
 .node[aria-current='page'] > .row,
 :host(.is-collapsed) .node.has-current > .row {
-  background-color: var(--oem-sys-selected-container);
-  color: var(--oem-sys-on-selected-container);
+  background-color: var(--osa-sys-selected-container);
+  color: var(--osa-sys-on-selected-container);
 }
 
 @media (forced-colors: active) {
@@ -104,7 +104,7 @@
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: opacity var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+  transition: opacity var(--osa-sys-duration-short2) var(--osa-sys-easing-standard);
 }
 
 .chevron {
@@ -121,9 +121,9 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  min-inline-size: var(--oem-sys-space200);
-  block-size: var(--oem-sys-space200);
-  padding-inline: var(--oem-sys-space50);
+  min-inline-size: var(--osa-sys-space200);
+  block-size: var(--osa-sys-space200);
+  padding-inline: var(--osa-sys-space50);
   border-radius: var(--mat-sys-corner-full);
   background-color: var(--mat-sys-error);
   color: var(--mat-sys-on-error);
@@ -151,29 +151,29 @@
 .children-list {
   display: flex;
   flex-direction: column;
-  gap: var(--oem-sys-space25);
-  margin-inline-start: var(--oem-sys-space200);
-  padding-block: var(--oem-sys-space50) var(--oem-sys-space25);
-  padding-inline-start: var(--oem-sys-space150);
+  gap: var(--osa-sys-space25);
+  margin-inline-start: var(--osa-sys-space200);
+  padding-block: var(--osa-sys-space50) var(--osa-sys-space25);
+  padding-inline-start: var(--osa-sys-space150);
   border-inline-start: 1px solid var(--mat-sys-outline-variant);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   :host(.is-animated) {
     .chevron {
-      transition: rotate var(--oem-sys-duration-short4) var(--oem-sys-easing-standard);
+      transition: rotate var(--osa-sys-duration-short4) var(--osa-sys-easing-standard);
     }
 
     .children {
       transition:
-        grid-template-rows var(--oem-sys-duration-short4)
-          var(--oem-sys-easing-standard-accelerate),
-        visibility 0s linear var(--oem-sys-duration-short4);
+        grid-template-rows var(--osa-sys-duration-short4)
+          var(--osa-sys-easing-standard-accelerate),
+        visibility 0s linear var(--osa-sys-duration-short4);
     }
 
     .children--open {
-      transition: grid-template-rows var(--oem-sys-duration-medium1)
-        var(--oem-sys-easing-standard-decelerate);
+      transition: grid-template-rows var(--osa-sys-duration-medium1)
+        var(--osa-sys-easing-standard-decelerate);
     }
   }
 }

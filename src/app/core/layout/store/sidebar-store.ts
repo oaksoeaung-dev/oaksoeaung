@@ -1,6 +1,6 @@
 import { DOCUMENT, inject, Service, signal } from '@angular/core';
 
-const STORAGE_KEY = 'oem-sidebar';
+const STORAGE_KEY = 'osa-sidebar';
 const COLLAPSED = 'collapsed';
 
 @Service()

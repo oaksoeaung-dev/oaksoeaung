@@ -92,7 +92,7 @@ export class UserMenu {
     const rtl = this.document.defaultView?.getComputedStyle(button).direction === 'rtl';
     pane.style.setProperty(
       'translate',
-      `calc((${button.offsetWidth}px + var(--oem-sys-space200)) * ${rtl ? -1 : 1})`,
+      `calc((${button.offsetWidth}px + var(--osa-sys-space200)) * ${rtl ? -1 : 1})`,
     );
   }
 }

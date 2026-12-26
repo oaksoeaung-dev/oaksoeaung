@@ -2,7 +2,7 @@ import { inject, Service, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
-const APP_NAME = 'OEM UI';
+const APP_NAME = 'Oak Soe Aung';
 
 @Service()
 export class PageTitle extends TitleStrategy {

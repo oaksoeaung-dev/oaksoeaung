@@ -4,16 +4,16 @@
 $busy: ".skeleton[aria-busy='true']";
 
 $tone: var(
-  --oem-skeleton-container-color,
+  --osa-skeleton-container-color,
   color-mix(
     in oklab,
-    var(--mat-sys-on-surface) calc(var(--oem-sys-disabled-container-opacity) * 100%),
+    var(--mat-sys-on-surface) calc(var(--osa-sys-disabled-container-opacity) * 100%),
     transparent
   )
 );
 
 $highlight: var(
-  --oem-skeleton-highlight-color,
+  --osa-skeleton-highlight-color,
   color-mix(in oklab, var(--mat-sys-surface) 60%, transparent)
 );
 
@@ -25,8 +25,8 @@ $media: 'img, video, canvas';
 $block: "button, input, textarea, select, hugeicons-icon, [data-skeleton='block']";
 
 @function bar($line, $start, $end) {
-  $height: var(--oem-skeleton-bar-height);
-  $radius: var(--oem-skeleton-bar-radius);
+  $height: var(--osa-skeleton-bar-height);
+  $radius: var(--osa-skeleton-bar-radius);
   $top: calc(#{$line} * 1lh + (1lh - #{$height}) / 2);
 
   @return 'move to calc(#{$start} + #{$radius}) #{$top}, ' +
@@ -58,29 +58,29 @@ $block: "button, input, textarea, select, hugeicons-icon, [data-skeleton='block'
 }
 
 @mixin lines($ends) {
-  --oem-skeleton-lines: #{list.length($ends)};
-  --oem-skeleton-bars: #{bars($ends)};
+  --osa-skeleton-lines: #{list.length($ends)};
+  --osa-skeleton-bars: #{bars($ends)};
 
   &:dir(rtl) {
-    --oem-skeleton-bars: #{bars($ends, true)};
+    --osa-skeleton-bars: #{bars($ends, true)};
   }
 }
 
 #{$busy} :is(#{$text}) {
-  --oem-skeleton-bar-height: 1.25cap;
-  --oem-skeleton-bar-radius: min(
+  --osa-skeleton-bar-height: 1.25cap;
+  --osa-skeleton-bar-radius: min(
     var(--mat-sys-corner-extra-small),
-    calc(var(--oem-skeleton-bar-height) / 2)
+    calc(var(--osa-skeleton-bar-height) / 2)
   );
 
   display: block;
   overflow: hidden;
-  block-size: calc(var(--oem-skeleton-lines, 1) * 1lh);
+  block-size: calc(var(--osa-skeleton-lines, 1) * 1lh);
   background-color: $tone;
   color: transparent;
   text-decoration: none;
   user-select: none;
-  clip-path: var(--oem-skeleton-bars);
+  clip-path: var(--osa-skeleton-bars);
 
   > * {
     visibility: hidden;
@@ -88,61 +88,61 @@ $block: "button, input, textarea, select, hugeicons-icon, [data-skeleton='block'
 }
 
 #{$busy} :where(#{$text}) {
-  @include lines(var(--oem-skeleton-line-end, 100%));
+  @include lines(var(--osa-skeleton-line-end, 100%));
 }
 
 #{$busy} :is(#{$inline-text}) {
   display: inline-block;
-  min-inline-size: var(--oem-skeleton-text-size, 6em);
+  min-inline-size: var(--osa-skeleton-text-size, 6em);
   vertical-align: top;
 }
 
 #{$busy} :is(h1, h2, h3, h4) {
-  @include lines(var(--oem-skeleton-line-end, 55%));
+  @include lines(var(--osa-skeleton-line-end, 55%));
 }
 
 #{$busy} :is(li:not(:has(*)), dd:not(:has(*))) {
-  @include lines(var(--oem-skeleton-line-end, 80%));
+  @include lines(var(--osa-skeleton-line-end, 80%));
 }
 
 #{$busy} :is(dt:not(:has(*)), label:not(:has(*))) {
-  @include lines(var(--oem-skeleton-line-end, 45%));
+  @include lines(var(--osa-skeleton-line-end, 45%));
 }
 
 #{$busy} #{$own-link} {
-  @include lines(var(--oem-skeleton-line-end, 42%));
+  @include lines(var(--osa-skeleton-line-end, 42%));
 }
 
 #{$busy} p,
 #{$busy} [data-skeleton-lines='3'] {
-  @include lines(100% 92% var(--oem-skeleton-line-end, 68%));
+  @include lines(100% 92% var(--osa-skeleton-line-end, 68%));
 }
 
 #{$busy} [data-skeleton-lines='1'] {
-  @include lines(var(--oem-skeleton-line-end, 80%));
+  @include lines(var(--osa-skeleton-line-end, 80%));
 }
 
 #{$busy} [data-skeleton-lines='2'] {
-  @include lines(100% var(--oem-skeleton-line-end, 72%));
+  @include lines(100% var(--osa-skeleton-line-end, 72%));
 }
 
 #{$busy} [data-skeleton-lines='4'] {
-  @include lines(100% 96% 90% var(--oem-skeleton-line-end, 60%));
+  @include lines(100% 96% 90% var(--osa-skeleton-line-end, 60%));
 }
 
 #{$busy} :is(li:not(:has(*)), tr):nth-child(3n + 2) {
-  --oem-skeleton-line-end: 62%;
-  --oem-skeleton-cell-fill: 0.5;
+  --osa-skeleton-line-end: 62%;
+  --osa-skeleton-cell-fill: 0.5;
 }
 
 #{$busy} :is(li:not(:has(*)), tr):nth-child(3n) {
-  --oem-skeleton-line-end: 90%;
-  --oem-skeleton-cell-fill: 0.85;
+  --osa-skeleton-line-end: 90%;
+  --osa-skeleton-cell-fill: 0.85;
 }
 
 @supports not (clip-path: shape(from 0 0, close)) {
   #{$busy} :is(#{$text}) {
-    border-radius: var(--oem-skeleton-bar-radius);
+    border-radius: var(--osa-skeleton-bar-radius);
   }
 }
 
@@ -152,18 +152,18 @@ $block: "button, input, textarea, select, hugeicons-icon, [data-skeleton='block'
   user-select: none;
 
   &::before {
-    --oem-skeleton-bar-height: 1.25cap;
+    --osa-skeleton-bar-height: 1.25cap;
 
     content: '';
     position: absolute;
     inset-block-start: 50%;
-    inset-inline-start: var(--oem-skeleton-cell-inset, var(--oem-sys-space150));
+    inset-inline-start: var(--osa-skeleton-cell-inset, var(--osa-sys-space150));
     inline-size: calc(
-      (100% - 2 * var(--oem-skeleton-cell-inset, var(--oem-sys-space150))) *
-        var(--oem-skeleton-cell-fill, 0.7)
+      (100% - 2 * var(--osa-skeleton-cell-inset, var(--osa-sys-space150))) *
+        var(--osa-skeleton-cell-fill, 0.7)
     );
-    block-size: var(--oem-skeleton-bar-height);
-    border-radius: min(var(--mat-sys-corner-extra-small), calc(var(--oem-skeleton-bar-height) / 2));
+    block-size: var(--osa-skeleton-bar-height);
+    border-radius: min(var(--mat-sys-corner-extra-small), calc(var(--osa-skeleton-bar-height) / 2));
     background-color: $tone;
     translate: 0 -50%;
   }
@@ -201,7 +201,7 @@ $block: "button, input, textarea, select, hugeicons-icon, [data-skeleton='block'
   visibility: hidden;
 }
 
-@keyframes oem-skeleton-shimmer {
+@keyframes osa-skeleton-shimmer {
   from {
     background-position: 120% 0;
   }
@@ -218,15 +218,15 @@ $block: "button, input, textarea, select, hugeicons-icon, [data-skeleton='block'
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-size: 200% 100%;
-    animation: oem-skeleton-shimmer calc(var(--oem-sys-duration-extra-long3) * 2)
-      var(--oem-sys-easing-linear) infinite;
+    animation: osa-skeleton-shimmer calc(var(--osa-sys-duration-extra-long3) * 2)
+      var(--osa-sys-easing-linear) infinite;
   }
 }
 
 @media (forced-colors: active) {
   #{$busy} {
-    --oem-skeleton-container-color: GrayText;
-    --oem-skeleton-highlight-color: GrayText;
+    --osa-skeleton-container-color: GrayText;
+    --osa-skeleton-highlight-color: GrayText;
   }
 
   #{$busy} :is(#{$text}, #{$media}, #{$block}),
