@@ -1,0 +1,160 @@
+<header>
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Skeleton</h1>
+</header>
+
+<div class="flex flex-wrap items-center gap-4">
+  <button matButton="outlined" type="button" (click)="reload()">
+    <hugeicons-icon matButtonIcon [icon]="reloadIcon" aria-hidden="true" />
+    Load again
+  </button>
+  <mat-checkbox [checked]="held()" (change)="held.set($event.checked)">
+    Keep the skeleton
+  </mat-checkbox>
+</div>
+
+<div class="flex flex-col gap-6">
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Cards</h2>
+    <ul
+      class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2 large:grid-cols-3"
+      [appSkeleton]="loading()"
+      appSkeletonLabel="Loading examples"
+    >
+      @for (report of reports(); track $index) {
+        <li class="flex min-w-0 flex-col gap-3 rounded-md border border-outline-variant p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span
+              class="flex size-8 flex-none items-center justify-center rounded-sm bg-primary-container text-on-primary-container"
+              data-skeleton="block"
+            >
+              <hugeicons-icon class="size-4" [icon]="report.icon" aria-hidden="true" />
+            </span>
+            <app-badge [variant]="report.variant">{{ report.status }}</app-badge>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="text-title-sm">{{ report.title }}</h3>
+            <p class="text-body-md text-on-surface-variant" data-skeleton-lines="2">
+              {{ report.summary }}
+            </p>
+          </div>
+          <div class="mt-auto flex">
+            <button matButton="tonal" type="button">Open report</button>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">List</h2>
+    <ul
+      class="flex max-w-[60ch] flex-col rounded-md border border-outline-variant"
+      [appSkeleton]="loading()"
+      appSkeletonLabel=""
+    >
+      @for (person of team(); track $index; let first = $first) {
+        <li
+          class="flex items-center gap-3 px-4 py-2"
+          [class.border-t]="!first"
+          [class.border-outline-variant]="!first"
+        >
+          <span
+            class="flex size-8 flex-none items-center justify-center rounded-full bg-primary-container text-label-md text-on-primary-container"
+            data-skeleton="block"
+            aria-hidden="true"
+          >
+            {{ person.initials }}
+          </span>
+          <div class="flex min-w-0 flex-1 flex-col">
+            <p class="text-label-lg" data-skeleton-lines="1">{{ person.name }}</p>
+            <p class="text-body-sm wrap-anywhere text-on-surface-variant" data-skeleton-lines="1">
+              {{ person.email }}
+            </p>
+          </div>
+          <app-badge variant="outline">{{ person.role }}</app-badge>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Table</h2>
+    <div class="overflow-hidden rounded-md border border-outline-variant">
+      <div
+        class="scroll-hint-end overflow-x-auto"
+        tabindex="0"
+        role="region"
+        aria-label="Products table"
+      >
+        <table
+          mat-table
+          fixedLayout
+          aria-label="Products"
+          [dataSource]="products()"
+          [appSkeleton]="loading()"
+          appSkeletonLabel=""
+        >
+          <ng-container matColumnDef="sku">
+            <th mat-header-cell *matHeaderCellDef>SKU</th>
+            <td mat-cell *matCellDef="let product">{{ product.sku }}</td>
+          </ng-container>
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let product">{{ product.name }}</td>
+          </ng-container>
+          <ng-container matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef>Category</th>
+            <td mat-cell *matCellDef="let product">{{ product.category }}</td>
+          </ng-container>
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let product">
+              <app-badge [variant]="variantFor(product.status)">{{ product.status }}</app-badge>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="stock">
+            <th mat-header-cell *matHeaderCellDef>Stock</th>
+            <td mat-cell *matCellDef="let product">{{ loading() ? '' : product.stock }}</td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="columns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: columns"></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Text</h2>
+    <article
+      class="flex max-w-[60ch] flex-col gap-3 rounded-md border border-outline-variant p-4"
+      [appSkeleton]="loading()"
+      appSkeletonLabel=""
+    >
+      <h3 class="font-brand text-headline-sm">{{ loading() ? '' : 'Stock count, week 52' }}</h3>
+      <p class="text-body-lg" data-skeleton-lines="2">
+        {{
+          loading()
+            ? ''
+            : 'Every warehouse finished its count on time, and the totals agree with the system to within half a percent.'
+        }}
+      </p>
+      <p class="text-body-md" data-skeleton-lines="4">
+        {{
+          loading()
+            ? ''
+            : 'Singapore counted 4,210 lines and found 12 differences, all in zone B. Rotterdam counted 3,870 lines and found 9. The differences were corrected the same day, and the two zones with the most errors will be counted again in January.'
+        }}
+      </p>
+      <ul class="flex list-disc flex-col gap-1 ps-5 text-body-md">
+        @for (
+          item of loading()
+            ? ['', '', '']
+            : ['8,080 lines counted', '21 differences found', '2 zones to count again'];
+          track $index
+        ) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </article>
+  </section>
+</div>

@@ -1,41 +1,104 @@
+@use 'sass:map';
 @use '@angular/material' as mat;
+@use '../theme-colors';
+
+$icon-size: 0.875rem;
+$icon-button-size: 1.5rem;
+$neutral: map.get(theme-colors.$primary-palette, neutral);
 
 :root {
-  @include mat.form-field-density(
-    mat.define-theme(
-      (
-        density: (
-          scale: -5,
-        ),
-      )
-    )
-  );
   @include mat.form-field-overrides(
     (
-      container-text-font: var(--mat-sys-body-small-font),
-      container-text-line-height: var(--mat-sys-body-small-line-height),
-      container-text-size: var(--mat-sys-body-small-size),
-      container-text-tracking: var(--mat-sys-body-small-tracking),
-      container-text-weight: var(--mat-sys-body-small-weight),
-      container-vertical-padding: calc(
-          (var(--mat-form-field-container-height) - var(--mat-sys-body-small-line-height)) / 2
-        ),
-      outlined-outline-color: var(--mat-sys-outline-variant),
+      container-text-font: var(--mat-sys-body-medium-font),
+      container-text-line-height: var(--mat-sys-body-medium-line-height),
+      container-text-size: var(--mat-sys-body-medium-size),
+      container-text-tracking: var(--mat-sys-body-medium-tracking),
+      container-text-weight: var(--mat-sys-body-medium-weight),
+      container-height: var(--oem-sys-space350),
+      container-vertical-padding: var(--oem-sys-space75),
+      outlined-container-shape: var(--mat-sys-corner-small),
+      outlined-outline-color: light-dark(map.get($neutral, 80), map.get($neutral, 30)),
       outlined-hover-outline-color: var(--mat-sys-outline),
-      outlined-label-text-font: var(--mat-sys-body-small-font),
-      outlined-label-text-size: var(--mat-sys-body-small-size),
-      outlined-label-text-tracking: var(--mat-sys-body-small-tracking),
-      outlined-label-text-weight: var(--mat-sys-body-small-weight),
-      filled-label-text-font: var(--mat-sys-body-small-font),
-      filled-label-text-size: var(--mat-sys-body-small-size),
-      filled-label-text-tracking: var(--mat-sys-body-small-tracking),
-      filled-label-text-weight: var(--mat-sys-body-small-weight),
+      outlined-focus-outline-color: var(--oem-sys-focus-indicator-color),
+      outlined-focus-outline-width: 1px,
+      outlined-error-focus-outline-color: var(--mat-sys-error),
+      outlined-error-hover-outline-color: var(--mat-sys-error),
     )
   );
 }
 
-@layer base {
-  mat-form-field {
-    width: 100%;
+@supports (-webkit-touch-callout: none) {
+  :root {
+    @include mat.form-field-overrides(
+      (
+        container-text-size: var(--oem-sys-touch-field-text-size),
+      )
+    );
   }
+}
+
+.mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
+  padding-inline: var(--oem-sys-space125);
+}
+
+.mat-mdc-form-field.mat-mdc-form-field-has-icon-prefix .mat-mdc-text-field-wrapper {
+  padding-inline-start: 0;
+}
+
+.mat-mdc-form-field.mat-mdc-form-field-has-icon-suffix .mat-mdc-text-field-wrapper {
+  padding-inline-end: 0;
+}
+
+.mat-mdc-form-field-icon-prefix,
+.mat-mdc-form-field-icon-suffix,
+app-select {
+  @include mat.icon-button-overrides(
+    (
+      icon-size: $icon-size,
+      state-layer-size: $icon-button-size,
+    )
+  );
+}
+
+.mat-mdc-form-field-icon-prefix > hugeicons-icon,
+.mat-mdc-form-field-icon-suffix > hugeicons-icon {
+  box-sizing: content-box;
+  inline-size: $icon-size;
+  block-size: $icon-size;
+}
+
+.mat-mdc-form-field-icon-prefix > hugeicons-icon {
+  padding-inline: var(--oem-sys-space125) var(--oem-sys-space50);
+}
+
+.mat-mdc-form-field-icon-suffix > hugeicons-icon {
+  padding-inline: var(--oem-sys-space50) var(--oem-sys-space125);
+}
+
+.mat-mdc-form-field-icon-prefix > hugeicons-icon > svg,
+.mat-mdc-form-field-icon-suffix > hugeicons-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-hint-wrapper,
+.mat-mdc-form-field .mat-mdc-form-field-error-wrapper {
+  padding-inline: 0;
+}
+
+.mat-mdc-form-field .mdc-notched-outline {
+  border-radius: var(--mat-form-field-outlined-container-shape);
+  outline: var(--oem-sys-focus-indicator-thickness) solid transparent;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: outline-color var(--oem-sys-duration-short3) var(--oem-sys-easing-standard);
+  }
+}
+
+.mat-mdc-form-field.mat-focused .mdc-notched-outline {
+  outline-color: color-mix(in srgb, var(--oem-sys-focus-indicator-color) 50%, transparent);
+}
+
+.mat-mdc-form-field.mat-form-field-invalid .mdc-notched-outline {
+  outline-color: color-mix(in srgb, var(--mat-sys-error) 20%, transparent);
 }

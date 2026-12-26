@@ -1,0 +1,41 @@
+@use '@angular/material' as mat;
+
+:root {
+  @include mat.dialog-overrides(
+    (
+      container-color: light-dark(var(--mat-sys-surface), var(--mat-sys-surface-container)),
+      container-shape: var(--mat-sys-corner-large),
+      container-elevation-shadow: var(--mat-sys-level3),
+      headline-padding: var(--oem-sys-space300) var(--oem-sys-space300) var(--oem-sys-space200),
+      content-padding: var(--oem-sys-space200) var(--oem-sys-space300) var(--oem-sys-space300),
+      with-actions-content-padding: 0 var(--oem-sys-space300),
+      actions-padding: var(--oem-sys-space300),
+    )
+  );
+}
+
+.mat-mdc-dialog-container .mat-mdc-dialog-title.mat-mdc-dialog-title::before {
+  display: none;
+}
+
+.mat-mdc-dialog-container .mat-mdc-dialog-surface.mat-mdc-dialog-surface {
+  max-block-size: calc(100dvh - var(--oem-sys-space400));
+  border: 1px solid var(--mat-sys-outline-variant);
+}
+
+.oem-dialog-full-screen {
+  @include mat.dialog-overrides(
+    (
+      container-shape: var(--mat-sys-corner-none),
+    )
+  );
+}
+
+.oem-dialog-full-screen .mat-mdc-dialog-surface.mat-mdc-dialog-surface {
+  max-block-size: none;
+  border: 0;
+}
+
+.oem-dialog-full-screen .mat-mdc-dialog-content.mat-mdc-dialog-content {
+  max-block-size: none;
+}

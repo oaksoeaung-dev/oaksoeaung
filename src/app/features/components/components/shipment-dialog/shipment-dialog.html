@@ -1,0 +1,63 @@
+<form
+  class="flex min-h-0 flex-col"
+  novalidate
+  [class.h-full]="data.fullScreen"
+  (submit)="save($event)"
+>
+  @if (data.fullScreen) {
+    <header class="flex h-14 flex-none items-center gap-2 border-b border-outline-variant px-2">
+      <button
+        matIconButton
+        type="button"
+        aria-label="Close"
+        matTooltip="Close"
+        (click)="requestClose()"
+      >
+        <hugeicons-icon [icon]="closeIcon" aria-hidden="true" />
+      </button>
+      <h2 class="min-w-0 flex-1 font-brand text-title-lg">New shipment</h2>
+      <button matButton type="submit" [disabled]="fields.destination().invalid()">Create</button>
+    </header>
+  } @else {
+    <h2 mat-dialog-title>New shipment</h2>
+  }
+
+  <mat-dialog-content class="flex flex-col gap-4" [class.flex-1]="data.fullScreen">
+    <app-labeled-field label="Destination">
+      <mat-form-field>
+        <input
+          matInput
+          autocomplete="off"
+          placeholder="Rotterdam"
+          [formField]="fields.destination"
+        />
+        @if (destinationError(); as message) {
+          <mat-error>{{ message }}</mat-error>
+        }
+      </mat-form-field>
+    </app-labeled-field>
+
+    <div class="flex flex-col">
+      <span id="shipment-carrier-label" class="mb-1 text-label-lg text-on-surface">Carrier</span>
+      <mat-radio-group
+        class="flex flex-col"
+        aria-labelledby="shipment-carrier-label"
+        [formField]="fields.carrier"
+      >
+        <mat-radio-button value="road">Road</mat-radio-button>
+        <mat-radio-button value="rail">Rail</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <mat-checkbox [formField]="fields.notify">Email the customer when it leaves</mat-checkbox>
+  </mat-dialog-content>
+
+  @if (!data.fullScreen) {
+    <mat-dialog-actions align="end">
+      <button matButton type="button" (click)="requestClose()">Cancel</button>
+      <button matButton="filled" type="submit" [disabled]="fields.destination().invalid()">
+        Create
+      </button>
+    </mat-dialog-actions>
+  }
+</form>

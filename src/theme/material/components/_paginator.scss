@@ -1,0 +1,57 @@
+@use '@angular/material' as mat;
+
+$icon-size: 0.875rem;
+$previous: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6C15 6 9 10.4188 9 12C9 13.5811 15 18 15 18'/%3E%3C/svg%3E");
+$next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6C9 6 15 10.4188 15 12C15 13.5811 9 18 9 18'/%3E%3C/svg%3E");
+$first: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 6V18'/%3E%3Cpath d='M17 18C17 18 11 13.5811 11 12C11 10.4188 17 6 17 6'/%3E%3C/svg%3E");
+$last: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 6V18'/%3E%3Cpath d='M7 18C7 18 13 13.5811 13 12C13 10.4188 7 6 7 6'/%3E%3C/svg%3E");
+
+:root {
+  @include mat.paginator-overrides(
+    (
+      container-text-color: var(--mat-sys-on-surface-variant),
+      form-field-container-height: var(--oem-sys-space350),
+      form-field-container-vertical-padding: var(--oem-sys-space75),
+    )
+  );
+}
+
+.mat-mdc-paginator .mat-mdc-paginator-container {
+  row-gap: var(--oem-sys-space50);
+  padding-block: var(--oem-sys-space100);
+}
+
+.mat-mdc-paginator .mat-mdc-paginator-page-size-select .mat-mdc-select {
+  line-height: var(--mat-sys-body-medium-line-height);
+}
+
+.mat-mdc-paginator .mat-mdc-paginator-icon {
+  inline-size: $icon-size;
+  block-size: $icon-size;
+  background-color: currentColor;
+  mask: center / contain no-repeat;
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
+
+  path {
+    display: none;
+  }
+}
+
+.mat-mdc-paginator-navigation-first .mat-mdc-paginator-icon {
+  mask-image: $first;
+}
+
+.mat-mdc-paginator-navigation-previous .mat-mdc-paginator-icon {
+  mask-image: $previous;
+}
+
+.mat-mdc-paginator-navigation-next .mat-mdc-paginator-icon {
+  mask-image: $next;
+}
+
+.mat-mdc-paginator-navigation-last .mat-mdc-paginator-icon {
+  mask-image: $last;
+}

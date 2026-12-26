@@ -2,19 +2,19 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "schematicCollections": ["angular-eslint"]
   },
   "newProjectRoot": "projects",
   "projects": {
-    "oaksoeaung": {
+    "oem-ui": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:class": {
           "skipTests": true
         },
         "@schematics/angular:component": {
-          "skipTests": true,
-          "style": "none"
+          "skipTests": true
         },
         "@schematics/angular:directive": {
           "skipTests": true
@@ -50,14 +50,19 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/theme/material/material-theme.scss", "src/styles.css"]
+            "styles": [
+              "@ngxpert/hot-toast/styles.css",
+              "src/theme/material/material-theme.scss",
+              "src/theme/patterns/skeleton.scss",
+              "src/styles.css"
+            ]
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "600kB",
+                  "maximumWarning": "500kB",
                   "maximumError": "1MB"
                 },
                 {
@@ -80,13 +85,19 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "oaksoeaung:build:production"
+              "buildTarget": "oem-ui:build:production"
             },
             "development": {
-              "buildTarget": "oaksoeaung:build:development"
+              "buildTarget": "oem-ui:build:development"
             }
           },
           "defaultConfiguration": "development"
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+          }
         }
       }
     }

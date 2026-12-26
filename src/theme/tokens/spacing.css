@@ -1,0 +1,7 @@
+@theme inline {
+  --spacing: var(--oem-sys-space50);
+}
+
+@utility max-h-page {
+  max-block-size: calc(100dvh - var(--oem-sys-space600) - 2 * var(--oem-sys-layout-margin));
+}

@@ -1,0 +1,23 @@
+@use '@angular/material' as mat;
+
+:root {
+  @include mat.card-overrides(
+    (
+      title-text-font: var(--mat-sys-title-medium-font),
+      title-text-line-height: var(--mat-sys-title-medium-line-height),
+      title-text-size: var(--mat-sys-title-medium-size),
+      title-text-tracking: var(--mat-sys-title-medium-tracking),
+      title-text-weight: var(--mat-sys-title-medium-weight),
+      subtitle-text-color: var(--mat-sys-on-surface-variant),
+      subtitle-text-font: var(--mat-sys-body-medium-font),
+      subtitle-text-line-height: var(--mat-sys-body-medium-line-height),
+      subtitle-text-size: var(--mat-sys-body-medium-size),
+      subtitle-text-tracking: var(--mat-sys-body-medium-tracking),
+      subtitle-text-weight: var(--mat-sys-body-medium-weight),
+    )
+  );
+}
+
+.mat-mdc-card .mat-mdc-card-header-text {
+  min-inline-size: 0;
+}

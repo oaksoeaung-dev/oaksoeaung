@@ -1,0 +1,51 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+@use '../theme-colors';
+
+$icon-size: 1rem;
+$icon-inset: calc((var(--mat-radio-state-layer-size) - #{$icon-size}) / 2);
+$icon-outset: calc((var(--mat-radio-state-layer-size) - #{$icon-size}) / -2);
+$neutral: map.get(theme-colors.$primary-palette, neutral);
+$outline: light-dark(map.get($neutral, 80), map.get($neutral, 30));
+
+:root {
+  @include mat.radio-overrides(
+    (
+      state-layer-size: var(--oem-sys-space350),
+      unselected-icon-color: $outline,
+      unselected-hover-icon-color: var(--mat-sys-outline),
+      unselected-pressed-icon-color: var(--mat-sys-outline),
+      unselected-focus-icon-color: var(--oem-sys-focus-indicator-color),
+    )
+  );
+}
+
+.mat-mdc-radio-button .mdc-form-field .mdc-radio {
+  inline-size: $icon-size;
+  block-size: $icon-size;
+  margin-inline: $icon-outset 0;
+  padding: $icon-inset;
+}
+
+.mat-mdc-radio-button .mdc-form-field--align-end > .mdc-radio {
+  margin-inline: 0 $icon-outset;
+}
+
+.mat-mdc-radio-button .mdc-radio .mdc-radio__background {
+  inline-size: $icon-size;
+  block-size: $icon-size;
+}
+
+.mat-mdc-radio-button .mdc-radio .mdc-radio__background::before {
+  inset-block-start: $icon-outset;
+  inset-inline-start: $icon-outset;
+}
+
+.mat-mdc-radio-button .mdc-radio .mdc-radio__outer-circle {
+  border-width: 1px;
+}
+
+.mat-mdc-radio-button.mat-mdc-radio-button:not(:has(.mdc-radio__native-control:focus-visible))
+  .mat-focus-indicator::before {
+  content: none;
+}

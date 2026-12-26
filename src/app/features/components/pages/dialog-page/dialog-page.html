@@ -1,0 +1,47 @@
+<header>
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Dialog</h1>
+</header>
+
+<div class="flex flex-col gap-6">
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Confirmation</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <button matButton="outlined" type="button" (click)="confirmDelete()">Delete warehouse</button>
+      <p class="text-body-md text-on-surface-variant" aria-live="polite">{{ deleteResult() }}</p>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Acknowledgement</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <button matButton="outlined" type="button" (click)="acknowledge()">Show a notice</button>
+      <p class="text-body-md text-on-surface-variant" aria-live="polite">{{ noticeResult() }}</p>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">With a field</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <button matButton="outlined" type="button" (click)="rename()">Rename warehouse</button>
+      <p class="text-body-md text-on-surface-variant" aria-live="polite">
+        Name: <span class="text-on-surface">{{ warehouse() }}</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Scrolling content</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <button matButton="outlined" type="button" (click)="showTerms()">Read the terms</button>
+      <p class="text-body-md text-on-surface-variant" aria-live="polite">{{ termsResult() }}</p>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Full screen on a phone</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <button matButton="outlined" type="button" (click)="createShipment()">New shipment</button>
+      <p class="text-body-md text-on-surface-variant" aria-live="polite">{{ shipmentResult() }}</p>
+    </div>
+  </section>
+</div>

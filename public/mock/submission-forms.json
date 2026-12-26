@@ -1,0 +1,1427 @@
+{
+  "timeZone": "Asia/Singapore",
+  "metadata": {
+    "contentTypes": [
+      "Information",
+      "DataEntry",
+      "Order",
+      "ContractorNomination"
+    ],
+    "submissionModes": [
+      "SINGLE",
+      "MULTIPLE"
+    ],
+    "categories": [
+      "General",
+      "Operations",
+      "Technical",
+      "Marketing"
+    ],
+    "permissions": [
+      "View",
+      "Submit",
+      "Edit",
+      "Delete"
+    ],
+    "standRoles": [
+      "StandAdmin",
+      "Contractor",
+      "CoExhibitor"
+    ],
+    "billingModes": [
+      "OrderOnly",
+      "OrderWithInvoice"
+    ],
+    "taxOptions": [
+      "Exclusive",
+      "Inclusive",
+      "NoTax"
+    ],
+    "rateTypes": [
+      "Percentage",
+      "Fixed"
+    ],
+    "descriptionPositions": [
+      "SingleColumn",
+      "SeparatedColumn"
+    ],
+    "priceListDisplays": [
+      "EligibleOnly",
+      "AllInSingleColumn",
+      "SeparatedColumns"
+    ],
+    "displayColumnKeys": [
+      "Item",
+      "Description",
+      "Price",
+      "Quantity"
+    ]
+  },
+  "lookups": {
+    "deadlines": [
+      {
+        "id": "dl-1",
+        "name": "Exhibitor forms",
+        "description": "The main window for exhibitor forms.",
+        "openingDatetime": "2026-12-06T00:00:00+08:00",
+        "softClosingDatetime": "2026-12-24T23:59:00+08:00",
+        "closingDatetime": "2026-12-31T23:59:00+08:00"
+      },
+      {
+        "id": "dl-2",
+        "name": "Show manual",
+        "description": "Open from the manual launch to the last show day.",
+        "openingDatetime": "2026-11-16T09:00:00+08:00",
+        "softClosingDatetime": null,
+        "closingDatetime": "2027-03-21T23:59:00+08:00"
+      },
+      {
+        "id": "dl-3",
+        "name": "Early orders",
+        "description": "Early rates for technical orders.",
+        "openingDatetime": "2026-11-02T00:00:00+08:00",
+        "softClosingDatetime": "2026-12-08T23:59:00+08:00",
+        "closingDatetime": "2026-12-15T23:59:00+08:00"
+      },
+      {
+        "id": "dl-4",
+        "name": "Furniture",
+        "description": null,
+        "openingDatetime": "2026-12-01T00:00:00+08:00",
+        "softClosingDatetime": "2027-01-08T23:59:00+08:00",
+        "closingDatetime": "2027-01-15T23:59:00+08:00"
+      },
+      {
+        "id": "dl-5",
+        "name": "Stand design",
+        "description": "Designs are checked before build-up.",
+        "openingDatetime": "2026-11-02T00:00:00+08:00",
+        "softClosingDatetime": null,
+        "closingDatetime": "2026-12-11T23:59:00+08:00"
+      },
+      {
+        "id": "dl-6",
+        "name": "Badges",
+        "description": null,
+        "openingDatetime": "2026-12-14T00:00:00+08:00",
+        "softClosingDatetime": "2027-02-14T23:59:00+08:00",
+        "closingDatetime": "2027-02-28T23:59:00+08:00"
+      },
+      {
+        "id": "dl-7",
+        "name": "Catering",
+        "description": null,
+        "openingDatetime": "2027-01-04T00:00:00+08:00",
+        "softClosingDatetime": "2027-01-24T23:59:00+08:00",
+        "closingDatetime": "2027-01-31T23:59:00+08:00"
+      },
+      {
+        "id": "dl-8",
+        "name": "Late services",
+        "description": "Services ordered after the early window.",
+        "openingDatetime": "2027-01-10T00:00:00+08:00",
+        "softClosingDatetime": null,
+        "closingDatetime": "2027-02-05T23:59:00+08:00"
+      },
+      {
+        "id": "dl-9",
+        "name": "Declarations",
+        "description": null,
+        "openingDatetime": "2026-11-02T00:00:00+08:00",
+        "softClosingDatetime": null,
+        "closingDatetime": "2026-12-18T23:59:00+08:00"
+      }
+    ],
+    "pages": [
+      {
+        "id": "pg-home-1",
+        "name": "Order home",
+        "pageRole": "HomePage"
+      },
+      {
+        "id": "pg-home-2",
+        "name": "Visitor list home",
+        "pageRole": "HomePage"
+      },
+      {
+        "id": "pg-home-3",
+        "name": "Information page",
+        "pageRole": "HomePage"
+      },
+      {
+        "id": "pg-entry-1",
+        "name": "Order entry",
+        "pageRole": "EntryPage"
+      },
+      {
+        "id": "pg-entry-2",
+        "name": "Single form entry",
+        "pageRole": "EntryPage"
+      },
+      {
+        "id": "pg-entry-3",
+        "name": "Contractor nomination entry",
+        "pageRole": "EntryPage"
+      }
+    ],
+    "dataEntryForms": [
+      {
+        "id": "de-1",
+        "name": "VIP visitor details",
+        "formType": "DataEntry"
+      },
+      {
+        "id": "de-2",
+        "name": "Visitor information",
+        "formType": "DataEntry"
+      },
+      {
+        "id": "de-3",
+        "name": "Stand design upload",
+        "formType": "DataEntry"
+      },
+      {
+        "id": "de-4",
+        "name": "Exhibitor badge request",
+        "formType": "DataEntry"
+      },
+      {
+        "id": "de-5",
+        "name": "Contractor details",
+        "formType": "Contractor"
+      },
+      {
+        "id": "de-6",
+        "name": "Delivery and contact details",
+        "formType": "OrderInformation"
+      },
+      {
+        "id": "de-7",
+        "name": "Site access details",
+        "formType": "OrderInformation"
+      },
+      {
+        "id": "de-8",
+        "name": "Order terms and conditions",
+        "formType": "TermsAndCondition"
+      },
+      {
+        "id": "de-9",
+        "name": "Contractor code of conduct",
+        "formType": "TermsAndCondition"
+      }
+    ],
+    "vendorCompanies": [
+      {
+        "id": "vc-1",
+        "name": "Northwind Furnishings"
+      },
+      {
+        "id": "vc-2",
+        "name": "Harbour Electrical"
+      },
+      {
+        "id": "vc-3",
+        "name": "Lumen Catering"
+      }
+    ],
+    "itemSets": [
+      {
+        "id": "is-1",
+        "name": "Glass and display items",
+        "vendorCompanyId": "vc-1"
+      },
+      {
+        "id": "is-2",
+        "name": "Furniture rental 2027",
+        "vendorCompanyId": "vc-1"
+      },
+      {
+        "id": "is-3",
+        "name": "Bathroom showcase fittings",
+        "vendorCompanyId": "vc-1"
+      },
+      {
+        "id": "is-4",
+        "name": "Power and lighting",
+        "vendorCompanyId": "vc-2"
+      },
+      {
+        "id": "is-5",
+        "name": "Rigging points",
+        "vendorCompanyId": "vc-2"
+      },
+      {
+        "id": "is-6",
+        "name": "Stand catering menu",
+        "vendorCompanyId": "vc-3"
+      }
+    ],
+    "invoiceConfigurations": [
+      {
+        "id": "inv-1",
+        "name": "Standard invoice"
+      },
+      {
+        "id": "inv-2",
+        "name": "Invoice with purchase order"
+      }
+    ],
+    "paymentConfigurations": [
+      {
+        "id": "pay-1",
+        "name": "Card and bank transfer"
+      },
+      {
+        "id": "pay-2",
+        "name": "Bank transfer only"
+      }
+    ],
+    "priceTiers": [
+      {
+        "code": "EARLY",
+        "name": "Early bird"
+      },
+      {
+        "code": "STANDARD",
+        "name": "Standard"
+      },
+      {
+        "code": "ONSITE",
+        "name": "On site"
+      }
+    ],
+    "internalUsers": [
+      {
+        "id": "usr-1",
+        "fullName": "Alex Morgan",
+        "email": "alex.morgan@example.com",
+        "department": "Operations"
+      },
+      {
+        "id": "usr-2",
+        "fullName": "Priya Nair",
+        "email": "priya.nair@example.com",
+        "department": "Exhibitor services"
+      },
+      {
+        "id": "usr-3",
+        "fullName": "Tomas Oliveira",
+        "email": "tomas.oliveira@example.com",
+        "department": "Finance"
+      },
+      {
+        "id": "usr-4",
+        "fullName": "Mei Lin Tan",
+        "email": "meilin.tan@example.com",
+        "department": "Operations"
+      }
+    ],
+    "vendorContacts": [
+      {
+        "id": "vct-1",
+        "fullName": "Jonas Becker",
+        "email": "jonas.becker@example.com",
+        "department": "Sales",
+        "vendorCompanyId": "vc-1"
+      },
+      {
+        "id": "vct-2",
+        "fullName": "Sara Lindqvist",
+        "email": "sara.lindqvist@example.com",
+        "department": "Projects",
+        "vendorCompanyId": "vc-1"
+      },
+      {
+        "id": "vct-3",
+        "fullName": "Kenji Watanabe",
+        "email": "kenji.watanabe@example.com",
+        "department": "Technical",
+        "vendorCompanyId": "vc-2"
+      },
+      {
+        "id": "vct-4",
+        "fullName": "Amira Haddad",
+        "email": "amira.haddad@example.com",
+        "department": "Events",
+        "vendorCompanyId": "vc-3"
+      }
+    ],
+    "secondaryCurrency": {
+      "code": "USD",
+      "rate": 0.74,
+      "decimalPlaces": 2
+    },
+    "defaultContractorFormId": "de-5"
+  },
+  "itemSetItems": {
+    "is-1": [
+      {
+        "name": "Square coffee table",
+        "itemGroupName": "Tables",
+        "price": 85,
+        "description": "<p>Square coffee table with a <strong>tempered glass</strong> top.</p>",
+        "specifications": "<ul><li>80 x 80 x 45 cm</li><li>Clear glass, chrome legs</li></ul>"
+      },
+      {
+        "name": "Glass display counter",
+        "itemGroupName": "Display",
+        "price": 240,
+        "description": "<p>Lockable counter with two glass shelves.</p>",
+        "specifications": "<ul><li>100 x 50 x 100 cm</li><li>Lock and two keys</li></ul>"
+      },
+      {
+        "name": "Tall showcase",
+        "itemGroupName": "Display",
+        "price": 310,
+        "description": "<p>Full-height showcase with <em>LED lighting</em>.</p>",
+        "specifications": "<ul><li>50 x 50 x 200 cm</li><li>Four glass shelves</li></ul>"
+      },
+      {
+        "name": "Bar table",
+        "itemGroupName": "Tables",
+        "price": 70,
+        "description": "<p>Round bar table.</p>",
+        "specifications": null
+      }
+    ],
+    "is-2": [
+      {
+        "name": "Lounge armchair",
+        "itemGroupName": "Seating",
+        "price": 95,
+        "description": "<p>Upholstered armchair in grey fabric.</p>",
+        "specifications": "<ul><li>75 x 70 x 80 cm</li></ul>"
+      },
+      {
+        "name": "Folding chair",
+        "itemGroupName": "Seating",
+        "price": 12,
+        "description": "<p>Padded folding chair.</p>",
+        "specifications": null
+      },
+      {
+        "name": "Meeting table",
+        "itemGroupName": "Tables",
+        "price": 110,
+        "description": "<p>Rectangular table for six.</p>",
+        "specifications": "<ul><li>180 x 90 x 74 cm</li></ul>"
+      }
+    ],
+    "is-3": [
+      {
+        "name": "Freestanding bath plinth",
+        "itemGroupName": "Plinths",
+        "price": 180,
+        "description": "<p>Reinforced plinth for a filled bath.</p>",
+        "specifications": "<ul><li>Load up to 600 kg</li></ul>"
+      },
+      {
+        "name": "Water connection",
+        "itemGroupName": "Services",
+        "price": 220,
+        "description": "<p>Water inlet and waste for one display.</p>",
+        "specifications": null
+      }
+    ],
+    "is-4": [
+      {
+        "name": "13 A socket",
+        "itemGroupName": "Power",
+        "price": 60,
+        "description": "<p>Single 13 A socket, 24 hour supply optional.</p>",
+        "specifications": "<ul><li>Maximum 3 kW</li></ul>"
+      },
+      {
+        "name": "LED spotlight",
+        "itemGroupName": "Lighting",
+        "price": 45,
+        "description": "<p>Arm spotlight, warm white.</p>",
+        "specifications": "<ul><li>30 W</li></ul>"
+      },
+      {
+        "name": "Three-phase supply",
+        "itemGroupName": "Power",
+        "price": 480,
+        "description": "<p>32 A three-phase supply with isolator.</p>",
+        "specifications": null
+      }
+    ],
+    "is-5": [
+      {
+        "name": "Rigging point",
+        "itemGroupName": "Rigging",
+        "price": 150,
+        "description": "<p>One point from the hall roof.</p>",
+        "specifications": "<ul><li>Up to 250 kg</li></ul>"
+      },
+      {
+        "name": "Truss per metre",
+        "itemGroupName": "Rigging",
+        "price": 38,
+        "description": "<p>Box truss, installed.</p>",
+        "specifications": null
+      }
+    ],
+    "is-6": [
+      {
+        "name": "Coffee service",
+        "itemGroupName": "Drinks",
+        "price": 90,
+        "description": "<p>Filter coffee for twenty.</p>",
+        "specifications": null
+      },
+      {
+        "name": "Working lunch",
+        "itemGroupName": "Food",
+        "price": 26,
+        "description": "<p>Sandwich lunch, per person.</p>",
+        "specifications": "<ul><li>Vegetarian option on request</li></ul>"
+      }
+    ]
+  },
+  "formsInUse": {
+    "sf-001": "It is part of the submission set \"Stand essentials\". Take it out of the set first."
+  },
+  "forms": [
+    {
+      "id": "sf-001",
+      "category": "Operations",
+      "description": "Glass tables and display units for the stand.",
+      "dataEntryFormId": null,
+      "vendorCompanyId": "vc-1",
+      "itemSetId": "is-1",
+      "orderInformationFormId": "de-6",
+      "termsAndConditionFormId": "de-8",
+      "owners": [
+        {
+          "ownerId": "usr-1",
+          "ownerType": "Internal",
+          "ownerRole": "Main",
+          "accessLevel": "Editor",
+          "receiveNoti": true
+        },
+        {
+          "ownerId": "vct-1",
+          "ownerType": "Vendor",
+          "ownerRole": "Co",
+          "accessLevel": "Reviewer",
+          "receiveNoti": true
+        }
+      ],
+      "homePageId": null,
+      "entryPageId": "pg-entry-1",
+      "billingConfiguration": {
+        "billingMode": "OrderOnly",
+        "taxOption": null,
+        "invoiceConfigurationId": null,
+        "paymentConfigurationId": null,
+        "lateCharges": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": true,
+        "groupItem": false,
+        "priceTierList": [
+          "EARLY",
+          "STANDARD"
+        ],
+        "columnTexts": [
+          {
+            "key": "SrNo",
+            "label": "No."
+          },
+          {
+            "key": "Item",
+            "label": "Item"
+          },
+          {
+            "key": "Description",
+            "label": "Description"
+          },
+          {
+            "key": "Price",
+            "label": "Price"
+          },
+          {
+            "key": "Quantity",
+            "label": "Quantity"
+          }
+        ]
+      },
+      "name": "Glass Item",
+      "formCode": "GI1001",
+      "submissionMode": "SINGLE",
+      "deadlineId": "dl-1",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        },
+        {
+          "standRole": "Contractor",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        }
+      ],
+      "contentType": "Order"
+    },
+    {
+      "id": "sf-002",
+      "category": "Operations",
+      "description": "",
+      "dataEntryFormId": null,
+      "vendorCompanyId": "vc-1",
+      "itemSetId": "is-3",
+      "orderInformationFormId": "de-6",
+      "termsAndConditionFormId": "de-8",
+      "owners": [
+        {
+          "ownerId": "usr-2",
+          "ownerType": "Internal",
+          "ownerRole": "Main",
+          "accessLevel": "Editor",
+          "receiveNoti": true
+        }
+      ],
+      "homePageId": "pg-home-1",
+      "entryPageId": "pg-entry-1",
+      "billingConfiguration": {
+        "billingMode": "OrderOnly",
+        "taxOption": null,
+        "invoiceConfigurationId": null,
+        "paymentConfigurationId": null,
+        "lateCharges": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": true,
+        "groupItem": false,
+        "priceTierList": [
+          "EARLY",
+          "STANDARD"
+        ],
+        "columnTexts": [
+          {
+            "key": "SrNo",
+            "label": "No."
+          },
+          {
+            "key": "Item",
+            "label": "Item"
+          },
+          {
+            "key": "Description",
+            "label": "Description"
+          },
+          {
+            "key": "Price",
+            "label": "Price"
+          },
+          {
+            "key": "Quantity",
+            "label": "Quantity"
+          }
+        ]
+      },
+      "name": "Aqua Bath",
+      "formCode": "AB1001",
+      "submissionMode": "MULTIPLE",
+      "deadlineId": "dl-1",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        },
+        {
+          "standRole": "Contractor",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        }
+      ],
+      "contentType": "Order"
+    },
+    {
+      "id": "sf-003",
+      "category": "Operations",
+      "description": "",
+      "dataEntryFormId": "de-5",
+      "vendorCompanyId": null,
+      "itemSetId": null,
+      "orderInformationFormId": null,
+      "termsAndConditionFormId": "de-9",
+      "owners": [],
+      "homePageId": null,
+      "entryPageId": "pg-entry-3",
+      "billingConfiguration": {
+        "billingMode": null,
+        "taxOption": null,
+        "invoiceConfigurationId": null,
+        "paymentConfigurationId": null,
+        "lateCharges": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": false,
+        "groupItem": false,
+        "priceTierList": [],
+        "columnTexts": []
+      },
+      "name": "Contractor Nomination Form",
+      "formCode": "CNF1001",
+      "contentType": "ContractorNomination",
+      "submissionMode": "SINGLE",
+      "deadlineId": "dl-1",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sf-004",
+      "category": "Marketing",
+      "description": "",
+      "dataEntryFormId": "de-1",
+      "vendorCompanyId": null,
+      "itemSetId": null,
+      "orderInformationFormId": null,
+      "termsAndConditionFormId": null,
+      "owners": [
+        {
+          "ownerId": "usr-4",
+          "ownerType": "Internal",
+          "ownerRole": "Main",
+          "accessLevel": "Reviewer",
+          "receiveNoti": true
+        }
+      ],
+      "homePageId": null,
+      "entryPageId": "pg-entry-2",
+      "billingConfiguration": {
+        "billingMode": null,
+        "taxOption": null,
+        "invoiceConfigurationId": null,
+        "paymentConfigurationId": null,
+        "lateCharges": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": false,
+        "groupItem": false,
+        "priceTierList": [],
+        "columnTexts": []
+      },
+      "name": "VIP Visitor",
+      "formCode": "VV1001",
+      "contentType": "DataEntry",
+      "submissionMode": "SINGLE",
+      "deadlineId": "dl-1",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sf-005",
+      "category": "Marketing",
+      "description": "",
+      "dataEntryFormId": "de-2",
+      "vendorCompanyId": null,
+      "itemSetId": null,
+      "orderInformationFormId": null,
+      "termsAndConditionFormId": null,
+      "owners": [],
+      "homePageId": "pg-home-2",
+      "entryPageId": "pg-entry-2",
+      "billingConfiguration": {
+        "billingMode": null,
+        "taxOption": null,
+        "invoiceConfigurationId": null,
+        "paymentConfigurationId": null,
+        "lateCharges": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": false,
+        "groupItem": false,
+        "priceTierList": [],
+        "columnTexts": []
+      },
+      "name": "Visitor Information Collector",
+      "formCode": "VIC1001",
+      "contentType": "DataEntry",
+      "submissionMode": "MULTIPLE",
+      "deadlineId": "dl-1",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        },
+        {
+          "standRole": "Contractor",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sf-006",
+      "category": "General",
+      "description": "Rules, timings and contacts for the show.",
+      "dataEntryFormId": null,
+      "vendorCompanyId": null,
+      "itemSetId": null,
+      "orderInformationFormId": null,
+      "termsAndConditionFormId": null,
+      "owners": [],
+      "homePageId": "pg-home-3",
+      "entryPageId": null,
+      "billingConfiguration": {
+        "billingMode": null,
+        "taxOption": null,
+        "invoiceConfigurationId": null,
+        "paymentConfigurationId": null,
+        "lateCharges": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": false,
+        "groupItem": false,
+        "priceTierList": [],
+        "columnTexts": []
+      },
+      "name": "Exhibitor Manual",
+      "formCode": "EM1001",
+      "contentType": "Information",
+      "submissionMode": "SINGLE",
+      "deadlineId": "dl-2",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View"
+          ]
+        },
+        {
+          "standRole": "Contractor",
+          "permissions": [
+            "View"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sf-007",
+      "category": "Technical",
+      "description": "",
+      "dataEntryFormId": null,
+      "vendorCompanyId": "vc-2",
+      "itemSetId": "is-4",
+      "orderInformationFormId": "de-6",
+      "termsAndConditionFormId": "de-8",
+      "owners": [
+        {
+          "ownerId": "usr-3",
+          "ownerType": "Internal",
+          "ownerRole": "Main",
+          "accessLevel": "Editor",
+          "receiveNoti": true
+        },
+        {
+          "ownerId": "vct-3",
+          "ownerType": "Vendor",
+          "ownerRole": "Co",
+          "accessLevel": "Viewer",
+          "receiveNoti": false
+        }
+      ],
+      "homePageId": "pg-home-1",
+      "entryPageId": "pg-entry-1",
+      "billingConfiguration": {
+        "billingMode": "OrderWithInvoice",
+        "taxOption": "Exclusive",
+        "invoiceConfigurationId": "inv-1",
+        "paymentConfigurationId": "pay-1",
+        "lateCharges": {
+          "enabled": true,
+          "amount": 10,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": true,
+        "groupItem": false,
+        "priceTierList": [
+          "EARLY",
+          "STANDARD"
+        ],
+        "columnTexts": [
+          {
+            "key": "SrNo",
+            "label": "No."
+          },
+          {
+            "key": "Item",
+            "label": "Item"
+          },
+          {
+            "key": "Description",
+            "label": "Description"
+          },
+          {
+            "key": "Price",
+            "label": "Price"
+          },
+          {
+            "key": "Quantity",
+            "label": "Quantity"
+          }
+        ]
+      },
+      "name": "Electrical Order",
+      "formCode": "EL1001",
+      "submissionMode": "MULTIPLE",
+      "deadlineId": "dl-3",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        },
+        {
+          "standRole": "Contractor",
+          "permissions": [
+            "View",
+            "Submit"
+          ]
+        }
+      ],
+      "contentType": "Order"
+    },
+    {
+      "id": "sf-008",
+      "category": "Operations",
+      "description": "",
+      "dataEntryFormId": null,
+      "vendorCompanyId": "vc-1",
+      "itemSetId": "is-2",
+      "orderInformationFormId": "de-6",
+      "termsAndConditionFormId": "de-8",
+      "owners": [],
+      "homePageId": "pg-home-1",
+      "entryPageId": "pg-entry-1",
+      "billingConfiguration": {
+        "billingMode": "OrderWithInvoice",
+        "taxOption": "Exclusive",
+        "invoiceConfigurationId": "inv-1",
+        "paymentConfigurationId": "pay-1",
+        "lateCharges": {
+          "enabled": true,
+          "amount": 10,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": true,
+        "groupItem": false,
+        "priceTierList": [
+          "EARLY",
+          "STANDARD"
+        ],
+        "columnTexts": [
+          {
+            "key": "SrNo",
+            "label": "No."
+          },
+          {
+            "key": "Item",
+            "label": "Item"
+          },
+          {
+            "key": "Description",
+            "label": "Description"
+          },
+          {
+            "key": "Price",
+            "label": "Price"
+          },
+          {
+            "key": "Quantity",
+            "label": "Quantity"
+          }
+        ]
+      },
+      "name": "Furniture Rental",
+      "formCode": "FR1001",
+      "submissionMode": "MULTIPLE",
+      "deadlineId": "dl-4",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        },
+        {
+          "standRole": "Contractor",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit"
+          ]
+        }
+      ],
+      "contentType": "Order"
+    },
+    {
+      "id": "sf-009",
+      "category": "Technical",
+      "description": "",
+      "dataEntryFormId": "de-3",
+      "vendorCompanyId": null,
+      "itemSetId": null,
+      "orderInformationFormId": null,
+      "termsAndConditionFormId": null,
+      "owners": [],
+      "homePageId": null,
+      "entryPageId": "pg-entry-2",
+      "billingConfiguration": {
+        "billingMode": null,
+        "taxOption": null,
+        "invoiceConfigurationId": null,
+        "paymentConfigurationId": null,
+        "lateCharges": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": false,
+        "groupItem": false,
+        "priceTierList": [],
+        "columnTexts": []
+      },
+      "name": "Stand Design Approval",
+      "formCode": "SD1001",
+      "contentType": "DataEntry",
+      "submissionMode": "SINGLE",
+      "deadlineId": "dl-5",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View",
+            "Submit"
+          ]
+        },
+        {
+          "standRole": "Contractor",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sf-010",
+      "category": "Technical",
+      "description": "",
+      "dataEntryFormId": null,
+      "vendorCompanyId": "vc-2",
+      "itemSetId": "is-5",
+      "orderInformationFormId": "de-6",
+      "termsAndConditionFormId": "de-8",
+      "owners": [],
+      "homePageId": null,
+      "entryPageId": "pg-entry-1",
+      "billingConfiguration": {
+        "billingMode": "OrderOnly",
+        "taxOption": null,
+        "invoiceConfigurationId": null,
+        "paymentConfigurationId": null,
+        "lateCharges": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": true,
+        "groupItem": false,
+        "priceTierList": [
+          "EARLY",
+          "STANDARD"
+        ],
+        "columnTexts": [
+          {
+            "key": "SrNo",
+            "label": "No."
+          },
+          {
+            "key": "Item",
+            "label": "Item"
+          },
+          {
+            "key": "Description",
+            "label": "Description"
+          },
+          {
+            "key": "Price",
+            "label": "Price"
+          },
+          {
+            "key": "Quantity",
+            "label": "Quantity"
+          }
+        ]
+      },
+      "name": "Rigging Request",
+      "formCode": "RR1001",
+      "submissionMode": "SINGLE",
+      "deadlineId": "dl-8",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit"
+          ]
+        }
+      ],
+      "contentType": "Order"
+    },
+    {
+      "id": "sf-011",
+      "category": "Operations",
+      "description": "",
+      "dataEntryFormId": "de-4",
+      "vendorCompanyId": null,
+      "itemSetId": null,
+      "orderInformationFormId": null,
+      "termsAndConditionFormId": null,
+      "owners": [],
+      "homePageId": "pg-home-2",
+      "entryPageId": "pg-entry-2",
+      "billingConfiguration": {
+        "billingMode": null,
+        "taxOption": null,
+        "invoiceConfigurationId": null,
+        "paymentConfigurationId": null,
+        "lateCharges": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": false,
+        "groupItem": false,
+        "priceTierList": [],
+        "columnTexts": []
+      },
+      "name": "Exhibitor Badges",
+      "formCode": "EB1001",
+      "contentType": "DataEntry",
+      "submissionMode": "MULTIPLE",
+      "deadlineId": "dl-6",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sf-012",
+      "category": "Operations",
+      "description": "",
+      "dataEntryFormId": null,
+      "vendorCompanyId": "vc-3",
+      "itemSetId": "is-6",
+      "orderInformationFormId": "de-6",
+      "termsAndConditionFormId": "de-8",
+      "owners": [],
+      "homePageId": "pg-home-1",
+      "entryPageId": "pg-entry-1",
+      "billingConfiguration": {
+        "billingMode": "OrderWithInvoice",
+        "taxOption": "Exclusive",
+        "invoiceConfigurationId": "inv-1",
+        "paymentConfigurationId": "pay-1",
+        "lateCharges": {
+          "enabled": true,
+          "amount": 10,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": true,
+        "groupItem": false,
+        "priceTierList": [
+          "EARLY",
+          "STANDARD"
+        ],
+        "columnTexts": [
+          {
+            "key": "SrNo",
+            "label": "No."
+          },
+          {
+            "key": "Item",
+            "label": "Item"
+          },
+          {
+            "key": "Description",
+            "label": "Description"
+          },
+          {
+            "key": "Price",
+            "label": "Price"
+          },
+          {
+            "key": "Quantity",
+            "label": "Quantity"
+          }
+        ]
+      },
+      "name": "Catering Order",
+      "formCode": "CO1001",
+      "submissionMode": "MULTIPLE",
+      "deadlineId": "dl-7",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View",
+            "Submit",
+            "Edit",
+            "Delete"
+          ]
+        },
+        {
+          "standRole": "Contractor",
+          "permissions": [
+            "View"
+          ]
+        }
+      ],
+      "contentType": "Order"
+    },
+    {
+      "id": "sf-013",
+      "category": "General",
+      "description": "",
+      "dataEntryFormId": null,
+      "vendorCompanyId": null,
+      "itemSetId": null,
+      "orderInformationFormId": null,
+      "termsAndConditionFormId": null,
+      "owners": [],
+      "homePageId": "pg-home-3",
+      "entryPageId": null,
+      "billingConfiguration": {
+        "billingMode": null,
+        "taxOption": null,
+        "invoiceConfigurationId": null,
+        "paymentConfigurationId": null,
+        "lateCharges": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        },
+        "adminFee": {
+          "enabled": false,
+          "amount": null,
+          "rateType": "Percentage"
+        }
+      },
+      "displaySetConfiguration": {
+        "descriptionPosition": "SingleColumn",
+        "priceListDisplay": "EligibleOnly",
+        "showItemSpec": false,
+        "groupItem": false,
+        "priceTierList": [],
+        "columnTexts": []
+      },
+      "name": "Health and Safety Declaration",
+      "formCode": "HS1001",
+      "contentType": "Information",
+      "submissionMode": "SINGLE",
+      "deadlineId": "dl-9",
+      "formPermissions": [
+        {
+          "standRole": "StandAdmin",
+          "permissions": [
+            "View"
+          ]
+        },
+        {
+          "standRole": "Contractor",
+          "permissions": [
+            "View"
+          ]
+        }
+      ]
+    }
+  ]
+}

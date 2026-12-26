@@ -1,0 +1,34 @@
+<div class="grid gap-3 py-4 expanded:grid-cols-[minmax(0,1fr)_20rem] expanded:gap-6">
+  <p class="min-w-0" [class]="style().utility" [class.font-brand]="style().family === 'Brand'">
+    {{ style().sample }}
+  </p>
+
+  <div class="flex min-w-0 flex-col gap-2">
+    <div class="flex flex-col gap-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <h4 class="text-title-sm">{{ style().name }}</h4>
+        @if (style().compact) {
+          <app-badge variant="secondary">Smaller than Material 3</app-badge>
+        }
+      </div>
+      <p class="text-body-md text-on-surface-variant">{{ style().usage }}</p>
+    </div>
+
+    <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-body-sm">
+      <dt class="text-on-surface-variant">Utility</dt>
+      <dd class="font-mono break-all">{{ style().utility }}</dd>
+      <dt class="text-on-surface-variant">Token</dt>
+      <dd class="font-mono break-all">{{ style().token }}</dd>
+      <dt class="text-on-surface-variant">Size</dt>
+      <dd class="tabular-nums">{{ metrics().size }}</dd>
+      <dt class="text-on-surface-variant">Line height</dt>
+      <dd class="tabular-nums">{{ metrics().lineHeight }}</dd>
+      <dt class="text-on-surface-variant">Weight</dt>
+      <dd class="tabular-nums">{{ metrics().weight }}</dd>
+      <dt class="text-on-surface-variant">Tracking</dt>
+      <dd class="tabular-nums">{{ metrics().tracking }}</dd>
+      <dt class="text-on-surface-variant">Family</dt>
+      <dd>{{ style().family }}</dd>
+    </dl>
+  </div>
+</div>

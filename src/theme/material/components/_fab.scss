@@ -1,0 +1,42 @@
+@use '@angular/material' as mat;
+
+$icon-size: 1rem;
+$small-icon-size: 0.875rem;
+
+:root {
+  @include mat.fab-overrides(
+    (
+      container-shape: var(--mat-sys-corner-medium),
+      extended-container-height: var(--oem-sys-space500),
+      extended-container-shape: var(--mat-sys-corner-medium),
+      small-container-shape: var(--mat-sys-corner-small),
+    )
+  );
+}
+
+.mat-mdc-fab:not(.mat-mdc-extended-fab) {
+  inline-size: var(--oem-sys-space500);
+  block-size: var(--oem-sys-space500);
+}
+
+.mat-mdc-mini-fab:not(.mat-mdc-extended-fab) {
+  inline-size: var(--oem-sys-space400);
+  block-size: var(--oem-sys-space400);
+}
+
+.mat-mdc-fab > hugeicons-icon {
+  inline-size: $icon-size;
+  block-size: $icon-size;
+}
+
+.mat-mdc-mini-fab > hugeicons-icon {
+  inline-size: $small-icon-size;
+  block-size: $small-icon-size;
+}
+
+.mat-mdc-fab > hugeicons-icon > svg,
+.mat-mdc-mini-fab > hugeicons-icon > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}

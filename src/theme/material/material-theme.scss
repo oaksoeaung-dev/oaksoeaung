@@ -1,13 +1,65 @@
+@use 'sass:list';
+@use 'sass:map';
 @use '@angular/material' as mat;
 @use './theme-colors';
-@use './elevation';
 @use './components/button';
-@use './components/datepicker';
+@use './components/card';
+@use './components/checkbox';
+@use './components/dialog';
+@use './components/fab';
 @use './components/form-field';
-@use './components/tooltip';
+@use './components/icon-button';
+@use './components/menu';
+@use './components/paginator';
+@use './components/radio';
+@use './components/select';
+@use './components/stepper';
+@use './components/table';
+@use './components/tabs';
+
+$neutral: map.get(theme-colors.$primary-palette, neutral);
+$shadow-soft: color-mix(in srgb, var(--mat-sys-shadow) 10%, transparent);
+$shadow-strong: color-mix(in srgb, var(--mat-sys-shadow) 25%, transparent);
+$type-scale: (
+  headline-large: 1.5rem 2rem,
+  headline-medium: 1.25rem 1.75rem,
+  headline-small: 1.125rem 1.5rem,
+  title-large: 1rem 1.5rem,
+  title-medium: 0.8125rem 1.25rem,
+  title-small: 0.75rem 1rem,
+  body-large: 0.8125rem 1.25rem,
+  body-medium: 0.75rem 1rem,
+  label-large: 0.75rem 1rem,
+);
+$type-tracking: (
+  body-small: var(--mat-sys-body-medium-tracking),
+  label-medium: var(--mat-sys-label-large-tracking),
+);
+
+@function type-overrides($scale) {
+  $overrides: ();
+
+  @each $style, $values in $scale {
+    $size: list.nth($values, 1);
+    $line-height: list.nth($values, 2);
+    $weight: var(--mat-sys-#{$style}-weight);
+    $family: var(--mat-sys-#{$style}-font);
+    $overrides: map.merge(
+      $overrides,
+      (
+        $style: #{$weight} #{$size} / #{$line-height} #{$family},
+        #{$style}-size: $size,
+        #{$style}-line-height: $line-height,
+      )
+    );
+  }
+
+  @return $overrides;
+}
 
 html {
   color-scheme: light dark;
+
   @include mat.theme(
     (
       color: (
@@ -15,8 +67,58 @@ html {
         tertiary: theme-colors.$tertiary-palette,
       ),
       typography: Roboto,
-      density: 0,
+      density: -5,
     )
   );
-  @include elevation.overrides();
+
+  @include mat.theme-overrides(
+    (
+      background: light-dark(map.get($neutral, 100), map.get($neutral, 6)),
+      surface: light-dark(map.get($neutral, 100), map.get($neutral, 6)),
+      surface-bright: light-dark(map.get($neutral, 100), map.get($neutral, 24)),
+      outline-variant: light-dark(#e5e5e5, rgb(255 255 255 / 10%)),
+      level1: (
+        0 1px 3px 0 $shadow-soft,
+        0 1px 2px -1px $shadow-soft,
+      ),
+      level2: (
+        0 4px 6px -1px $shadow-soft,
+        0 2px 4px -2px $shadow-soft,
+      ),
+      level3: (
+        0 10px 15px -3px $shadow-soft,
+        0 4px 6px -4px $shadow-soft,
+      ),
+      level4: (
+        0 20px 25px -5px $shadow-soft,
+        0 8px 10px -6px $shadow-soft,
+      ),
+      level5: 0 25px 50px -12px $shadow-strong,
+    )
+  );
+
+  @include mat.strong-focus-indicators(
+    (
+      border-color: var(--oem-sys-focus-indicator-color),
+      border-style: solid,
+      border-width: var(--oem-sys-focus-indicator-thickness),
+      border-radius: calc(
+          var(--mat-sys-corner-small) + var(--oem-sys-focus-indicator-outer-offset)
+        ),
+    )
+  );
+
+  @include mat.theme-overrides(type-overrides($type-scale));
+
+  @each $style, $tracking in $type-tracking {
+    @include mat.theme-overrides(
+      (
+        #{$style}-tracking: $tracking,
+      )
+    );
+  }
+
+  @media (prefers-contrast: more) {
+    @include theme-colors.high-contrast-overrides(color-scheme);
+  }
 }

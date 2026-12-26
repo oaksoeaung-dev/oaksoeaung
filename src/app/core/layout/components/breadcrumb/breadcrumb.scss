@@ -1,0 +1,58 @@
+:host {
+  container-type: inline-size;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  margin: calc(var(--oem-sys-space75) * -1);
+  padding: var(--oem-sys-space75);
+  border: 0;
+  border-radius: var(--mat-sys-corner-extra-small);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--oem-sys-duration-short2) var(--oem-sys-easing-standard);
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--mat-sys-on-surface);
+    }
+  }
+
+  &:focus-visible {
+    outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
+    outline-offset: var(--oem-sys-focus-indicator-outer-offset);
+  }
+}
+
+.more {
+  display: flex;
+}
+
+.parent {
+  display: none;
+}
+
+@container (min-width: 16rem) {
+  :host(:not(.is-deep)) .more {
+    display: none;
+  }
+
+  :host(:not(.is-deep)) .parent {
+    display: flex;
+  }
+}
+
+@container (min-width: 22rem) {
+  .more {
+    display: none;
+  }
+
+  .parent {
+    display: flex;
+  }
+}

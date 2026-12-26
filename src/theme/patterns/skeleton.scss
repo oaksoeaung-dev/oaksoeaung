@@ -1,0 +1,236 @@
+@use 'sass:list';
+@use 'sass:string';
+
+$busy: ".skeleton[aria-busy='true']";
+
+$tone: var(
+  --oem-skeleton-container-color,
+  color-mix(
+    in oklab,
+    var(--mat-sys-on-surface) calc(var(--oem-sys-disabled-container-opacity) * 100%),
+    transparent
+  )
+);
+
+$highlight: var(
+  --oem-skeleton-highlight-color,
+  color-mix(in oklab, var(--mat-sys-surface) 60%, transparent)
+);
+
+$block-text: 'p, h1, h2, h3, h4, li:not(:has(*)), dt:not(:has(*)), dd:not(:has(*)), label:not(:has(*))';
+$own-link: 'a:where(:not(:is(p, li, h1, h2, h3, h4, dt, dd, td, label) a))';
+$inline-text: "[data-skeleton='text'], td > span:not(:has(*))";
+$text: '#{$block-text}, #{$own-link}, #{$inline-text}';
+$media: 'img, video, canvas';
+$block: "button, input, textarea, select, hugeicons-icon, [data-skeleton='block']";
+
+@function bar($line, $start, $end) {
+  $height: var(--oem-skeleton-bar-height);
+  $radius: var(--oem-skeleton-bar-radius);
+  $top: calc(#{$line} * 1lh + (1lh - #{$height}) / 2);
+
+  @return 'move to calc(#{$start} + #{$radius}) #{$top}, ' +
+    'hline to calc(#{$end} - #{$radius}), ' +
+    'arc to #{$end} calc(#{$top} + #{$radius}) of #{$radius} #{$radius} cw, ' +
+    'vline to calc(#{$top} + #{$height} - #{$radius}), ' +
+    'arc to calc(#{$end} - #{$radius}) calc(#{$top} + #{$height}) of #{$radius} #{$radius} cw, ' +
+    'hline to calc(#{$start} + #{$radius}), ' +
+    'arc to #{$start} calc(#{$top} + #{$height} - #{$radius}) of #{$radius} #{$radius} cw, ' +
+    'vline to calc(#{$top} + #{$radius}), ' +
+    'arc to calc(#{$start} + #{$radius}) #{$top} of #{$radius} #{$radius} cw, ' + 'close';
+}
+
+@function bars($ends, $mirror: false) {
+  $path: 'from 0 0';
+
+  @for $index from 1 through list.length($ends) {
+    $end: list.nth($ends, $index);
+    $bar: bar($index - 1, 0%, $end);
+
+    @if $mirror {
+      $bar: bar($index - 1, calc(100% - #{$end}), 100%);
+    }
+
+    $path: '#{$path}, #{$bar}';
+  }
+
+  @return string.unquote('shape(#{$path})');
+}
+
+@mixin lines($ends) {
+  --oem-skeleton-lines: #{list.length($ends)};
+  --oem-skeleton-bars: #{bars($ends)};
+
+  &:dir(rtl) {
+    --oem-skeleton-bars: #{bars($ends, true)};
+  }
+}
+
+#{$busy} :is(#{$text}) {
+  --oem-skeleton-bar-height: 1.25cap;
+  --oem-skeleton-bar-radius: min(
+    var(--mat-sys-corner-extra-small),
+    calc(var(--oem-skeleton-bar-height) / 2)
+  );
+
+  display: block;
+  overflow: hidden;
+  block-size: calc(var(--oem-skeleton-lines, 1) * 1lh);
+  background-color: $tone;
+  color: transparent;
+  text-decoration: none;
+  user-select: none;
+  clip-path: var(--oem-skeleton-bars);
+
+  > * {
+    visibility: hidden;
+  }
+}
+
+#{$busy} :where(#{$text}) {
+  @include lines(var(--oem-skeleton-line-end, 100%));
+}
+
+#{$busy} :is(#{$inline-text}) {
+  display: inline-block;
+  min-inline-size: var(--oem-skeleton-text-size, 6em);
+  vertical-align: top;
+}
+
+#{$busy} :is(h1, h2, h3, h4) {
+  @include lines(var(--oem-skeleton-line-end, 55%));
+}
+
+#{$busy} :is(li:not(:has(*)), dd:not(:has(*))) {
+  @include lines(var(--oem-skeleton-line-end, 80%));
+}
+
+#{$busy} :is(dt:not(:has(*)), label:not(:has(*))) {
+  @include lines(var(--oem-skeleton-line-end, 45%));
+}
+
+#{$busy} #{$own-link} {
+  @include lines(var(--oem-skeleton-line-end, 42%));
+}
+
+#{$busy} p,
+#{$busy} [data-skeleton-lines='3'] {
+  @include lines(100% 92% var(--oem-skeleton-line-end, 68%));
+}
+
+#{$busy} [data-skeleton-lines='1'] {
+  @include lines(var(--oem-skeleton-line-end, 80%));
+}
+
+#{$busy} [data-skeleton-lines='2'] {
+  @include lines(100% var(--oem-skeleton-line-end, 72%));
+}
+
+#{$busy} [data-skeleton-lines='4'] {
+  @include lines(100% 96% 90% var(--oem-skeleton-line-end, 60%));
+}
+
+#{$busy} :is(li:not(:has(*)), tr):nth-child(3n + 2) {
+  --oem-skeleton-line-end: 62%;
+  --oem-skeleton-cell-fill: 0.5;
+}
+
+#{$busy} :is(li:not(:has(*)), tr):nth-child(3n) {
+  --oem-skeleton-line-end: 90%;
+  --oem-skeleton-cell-fill: 0.85;
+}
+
+@supports not (clip-path: shape(from 0 0, close)) {
+  #{$busy} :is(#{$text}) {
+    border-radius: var(--oem-skeleton-bar-radius);
+  }
+}
+
+#{$busy} td:not(:has(*)) {
+  position: relative;
+  color: transparent;
+  user-select: none;
+
+  &::before {
+    --oem-skeleton-bar-height: 1.25cap;
+
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: var(--oem-skeleton-cell-inset, var(--oem-sys-space150));
+    inline-size: calc(
+      (100% - 2 * var(--oem-skeleton-cell-inset, var(--oem-sys-space150))) *
+        var(--oem-skeleton-cell-fill, 0.7)
+    );
+    block-size: var(--oem-skeleton-bar-height);
+    border-radius: min(var(--mat-sys-corner-extra-small), calc(var(--oem-skeleton-bar-height) / 2));
+    background-color: $tone;
+    translate: 0 -50%;
+  }
+}
+
+#{$busy} :is(#{$media}) {
+  background-color: $tone;
+  color: transparent;
+  object-position: -9999px 0;
+}
+
+#{$busy} :is(#{$block}) {
+  border-color: transparent;
+  background-color: $tone;
+  background-image: none;
+  box-shadow: none;
+  color: transparent;
+  caret-color: transparent;
+  user-select: none;
+
+  > * {
+    visibility: hidden;
+  }
+}
+
+#{$busy} hugeicons-icon {
+  border-radius: var(--mat-sys-corner-extra-small);
+}
+
+#{$busy} :is(input, textarea)::placeholder {
+  color: transparent;
+}
+
+#{$busy} [data-skeleton='hidden'] {
+  visibility: hidden;
+}
+
+@keyframes oem-skeleton-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+
+  to {
+    background-position: -20% 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #{$busy} :is(#{$text}, #{$media}, #{$block}),
+  #{$busy} td:not(:has(*))::before {
+    background-image: linear-gradient(110deg, transparent 40%, $highlight 50%, transparent 60%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: 200% 100%;
+    animation: oem-skeleton-shimmer calc(var(--oem-sys-duration-extra-long3) * 2)
+      var(--oem-sys-easing-linear) infinite;
+  }
+}
+
+@media (forced-colors: active) {
+  #{$busy} {
+    --oem-skeleton-container-color: GrayText;
+    --oem-skeleton-highlight-color: GrayText;
+  }
+
+  #{$busy} :is(#{$text}, #{$media}, #{$block}),
+  #{$busy} td:not(:has(*))::before {
+    forced-color-adjust: none;
+  }
+}

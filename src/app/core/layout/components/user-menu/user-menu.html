@@ -1,0 +1,67 @@
+<button
+  #trigger
+  class="account"
+  type="button"
+  matRipple
+  [matMenuTriggerFor]="menu"
+  [matTooltip]="account().name"
+  [matTooltipDisabled]="!collapsed()"
+  matTooltipPosition="after"
+  (menuOpened)="place(menu)"
+>
+  <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+  <span class="who">
+    <span class="sr-only">Account:</span>
+    <span class="truncate text-label-lg text-on-surface">{{ account().name }}</span>
+    <span class="truncate text-body-sm text-on-surface-variant">{{ account().email }}</span>
+  </span>
+  <span class="more">
+    <hugeicons-icon class="block size-3.5" [icon]="moreIcon" aria-hidden="true" />
+  </span>
+</button>
+
+<mat-menu #menu="matMenu" xPosition="after" yPosition="above" [overlapTrigger]="!modal()">
+  <div class="flex flex-col px-2 py-1.5">
+    <span class="truncate text-label-lg text-on-surface">{{ account().name }}</span>
+    <span class="truncate text-body-sm text-on-surface-variant">{{ account().email }}</span>
+  </div>
+  <mat-divider />
+  @for (item of items(); track item.label) {
+    <button mat-menu-item type="button" (click)="activated.emit(item)">
+      @if (item.icon) {
+        <hugeicons-icon matMenuItemIcon [icon]="item.icon" aria-hidden="true" />
+      }
+      {{ item.label }}
+    </button>
+  }
+  <mat-divider />
+  <div role="group" aria-labelledby="user-menu-theme">
+    <div id="user-menu-theme" class="theme-label px-2 text-label-md text-on-surface-variant">
+      Theme
+    </div>
+    @for (option of themes; track option.mode) {
+      <button
+        mat-menu-item
+        type="button"
+        role="menuitemradio"
+        [attr.aria-checked]="theme() === option.mode"
+        (click)="theme.set(option.mode)"
+      >
+        <hugeicons-icon matMenuItemIcon [icon]="option.icon" aria-hidden="true" />
+        <span class="flex items-center gap-4">
+          {{ option.label }}
+          @if (theme() === option.mode) {
+            <span class="ms-auto flex text-on-surface">
+              <hugeicons-icon class="block size-3.5" [icon]="checkIcon" aria-hidden="true" />
+            </span>
+          }
+        </span>
+      </button>
+    }
+  </div>
+  <mat-divider />
+  <button mat-menu-item type="button" (click)="signedOut.emit()">
+    <hugeicons-icon matMenuItemIcon [icon]="signOutIcon" aria-hidden="true" />
+    Sign out
+  </button>
+</mat-menu>

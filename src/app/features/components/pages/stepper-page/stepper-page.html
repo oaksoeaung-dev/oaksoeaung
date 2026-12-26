@@ -1,0 +1,157 @@
+<header>
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Stepper</h1>
+</header>
+
+<div class="flex flex-col gap-6">
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">In order</h2>
+    <div class="max-w-200 overflow-hidden rounded-md border border-outline-variant">
+      <mat-stepper #order linear [orientation]="orientation()">
+        <ng-template matStepperIcon="edit">
+          <hugeicons-icon class="size-3.5" [icon]="doneIcon" aria-hidden="true" />
+        </ng-template>
+        <ng-template matStepperIcon="done">
+          <hugeicons-icon class="size-3.5" [icon]="doneIcon" aria-hidden="true" />
+        </ng-template>
+        <ng-template matStepperIcon="error">
+          <hugeicons-icon class="size-3.5" [icon]="errorIcon" aria-hidden="true" />
+        </ng-template>
+
+        <mat-step
+          errorMessage="Name and email are needed"
+          [completed]="contactValid()"
+          [hasError]="contactError()"
+        >
+          <ng-template matStepLabel>Contact</ng-template>
+          <div class="flex max-w-80 flex-col gap-2 pt-2">
+            <app-labeled-field label="Full name">
+              <mat-form-field>
+                <input matInput autocomplete="off" [formField]="fields.name" />
+                @if (fields.name().errors()[0]; as error) {
+                  <mat-error>{{ error.message }}</mat-error>
+                }
+              </mat-form-field>
+            </app-labeled-field>
+            <app-labeled-field label="Email">
+              <mat-form-field>
+                <input matInput type="email" autocomplete="off" [formField]="fields.email" />
+                @if (fields.email().errors()[0]; as error) {
+                  <mat-error>{{ error.message }}</mat-error>
+                }
+              </mat-form-field>
+            </app-labeled-field>
+            <div class="flex gap-2">
+              <button matButton="filled" matStepperNext type="button" (click)="checkContact()">
+                Next
+              </button>
+            </div>
+          </div>
+        </mat-step>
+
+        <mat-step
+          errorMessage="An address is needed"
+          [completed]="deliveryValid()"
+          [hasError]="deliveryError()"
+        >
+          <ng-template matStepLabel>Delivery</ng-template>
+          <div class="flex max-w-80 flex-col gap-2 pt-2">
+            <app-labeled-field label="Address">
+              <mat-form-field>
+                <input matInput autocomplete="off" [formField]="fields.address" />
+                @if (fields.address().errors()[0]; as error) {
+                  <mat-error>{{ error.message }}</mat-error>
+                }
+              </mat-form-field>
+            </app-labeled-field>
+            <div class="flex flex-col">
+              <span id="stepper-speed-label" class="mb-1 text-label-lg">Speed</span>
+              <mat-radio-group
+                class="flex flex-col"
+                aria-labelledby="stepper-speed-label"
+                [formField]="fields.speed"
+              >
+                <mat-radio-button value="standard">Standard</mat-radio-button>
+                <mat-radio-button value="express">Express</mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <div class="flex gap-2">
+              <button matButton matStepperPrevious type="button">Back</button>
+              <button matButton="filled" matStepperNext type="button" (click)="checkDelivery()">
+                Next
+              </button>
+            </div>
+          </div>
+        </mat-step>
+
+        <mat-step [completed]="placed()">
+          <ng-template matStepLabel>Review</ng-template>
+          <div class="flex max-w-80 flex-col gap-2 pt-2">
+            <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-body-md">
+              <dt class="text-on-surface-variant">Name</dt>
+              <dd class="wrap-anywhere">{{ model().name }}</dd>
+              <dt class="text-on-surface-variant">Email</dt>
+              <dd class="wrap-anywhere">{{ model().email }}</dd>
+              <dt class="text-on-surface-variant">Address</dt>
+              <dd class="wrap-anywhere">{{ model().address }}</dd>
+              <dt class="text-on-surface-variant">Speed</dt>
+              <dd>{{ model().speed === 'express' ? 'Express' : 'Standard' }}</dd>
+            </dl>
+            @if (placed()) {
+              <p class="text-body-md">The order was placed.</p>
+              <div class="flex gap-2">
+                <button matButton="outlined" type="button" (click)="restart(order)">
+                  Start again
+                </button>
+              </div>
+            } @else {
+              <div class="flex gap-2">
+                <button matButton matStepperPrevious type="button">Back</button>
+                <button matButton="filled" type="button" (click)="placed.set(true)">
+                  Place order
+                </button>
+              </div>
+            }
+          </div>
+        </mat-step>
+      </mat-stepper>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">In any order</h2>
+    <div class="max-w-[60ch] overflow-hidden rounded-md border border-outline-variant">
+      <mat-stepper orientation="vertical">
+        <ng-template matStepperIcon="edit">
+          <hugeicons-icon class="size-3.5" [icon]="doneIcon" aria-hidden="true" />
+        </ng-template>
+        <ng-template matStepperIcon="done">
+          <hugeicons-icon class="size-3.5" [icon]="doneIcon" aria-hidden="true" />
+        </ng-template>
+        <ng-template matStepperIcon="error">
+          <hugeicons-icon class="size-3.5" [icon]="errorIcon" aria-hidden="true" />
+        </ng-template>
+
+        <mat-step completed>
+          <ng-template matStepLabel>Name the warehouse</ng-template>
+          <p class="text-body-md">Singapore central. The name appears on labels and reports.</p>
+        </mat-step>
+        <mat-step optional>
+          <ng-template matStepLabel>Add zones</ng-template>
+          <p class="text-body-md">
+            Zones split a warehouse into areas that are counted separately. Add them now or later.
+          </p>
+        </mat-step>
+        <mat-step hasError errorMessage="2 invitations could not be sent">
+          <ng-template matStepLabel>Invite the team</ng-template>
+          <p class="text-body-md">
+            Two of the five addresses were rejected. Correct them and send the invitations again.
+          </p>
+        </mat-step>
+        <mat-step>
+          <ng-template matStepLabel>Import stock</ng-template>
+          <p class="text-body-md">Upload a file of stock lines, or enter them by hand.</p>
+        </mat-step>
+      </mat-stepper>
+    </div>
+  </section>
+</div>

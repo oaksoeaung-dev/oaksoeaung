@@ -1,0 +1,48 @@
+<form
+  class="flex min-h-0 flex-col"
+  novalidate
+  [class.h-full]="data.fullScreen"
+  (submit)="save($event)"
+>
+  @if (data.fullScreen) {
+    <header class="flex h-14 flex-none items-center gap-2 border-b border-outline-variant px-2">
+      <button
+        matIconButton
+        type="button"
+        aria-label="Close"
+        matTooltip="Close"
+        (click)="requestClose()"
+      >
+        <hugeicons-icon aria-hidden="true" [icon]="closeIcon" />
+      </button>
+      <h2 class="min-w-0 flex-1 truncate font-brand text-title-lg">{{ title }}</h2>
+      <button matButton type="submit" [disabled]="saving() || !changed()">
+        {{ saving() ? 'Saving' : 'Save' }}
+      </button>
+    </header>
+  } @else {
+    <h2 mat-dialog-title>{{ title }}</h2>
+  }
+
+  <mat-dialog-content [class.flex-1]="data.fullScreen">
+    <div class="flex flex-col gap-3">
+      <app-form-permissions
+        [permissionTypes]="data.permissionTypes"
+        [standRoles]="data.standRoles"
+        [(value)]="permissions"
+      />
+    </div>
+  </mat-dialog-content>
+
+  @if (!data.fullScreen) {
+    <mat-dialog-actions align="end">
+      <button matButton type="button" [disabled]="saving()" (click)="requestClose()">Cancel</button>
+      <button matButton="filled" type="submit" [disabled]="saving() || !changed()">
+        @if (saving()) {
+          <mat-spinner matButtonIcon diameter="14" aria-hidden="true" />
+        }
+        {{ saving() ? 'Saving' : 'Save' }}
+      </button>
+    </mat-dialog-actions>
+  }
+</form>

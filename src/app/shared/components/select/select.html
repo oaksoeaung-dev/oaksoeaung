@@ -1,0 +1,212 @@
+<button
+  #trigger
+  class="trigger group cursor-pointer text-start outline-hidden disabled:cursor-default disabled:text-on-surface/disabled-content"
+  role="combobox"
+  type="button"
+  aria-haspopup="listbox"
+  [id]="id"
+  [disabled]="disabled()"
+  [attr.aria-controls]="open() ? listboxId : null"
+  [attr.aria-describedby]="describedBy()"
+  [attr.aria-expanded]="open()"
+  [attr.aria-readonly]="readonly() || null"
+  [attr.aria-required]="required() || null"
+  [attr.aria-invalid]="errorState() || null"
+  (click)="toggle()"
+  (keydown.arrowdown)="openFromKeyboard($event)"
+  (keydown.arrowup)="openFromKeyboard($event)"
+>
+  <span class="min-w-0">
+    @if (selectedOptions().length) {
+      @if (valueTemplate(); as custom) {
+        @if (multiple()) {
+          <span class="block truncate">
+            @for (option of selectedOptions(); track option; let last = $last) {
+              <span class="inline-flex align-middle">
+                <ng-container
+                  [ngTemplateOutlet]="custom.template"
+                  [ngTemplateOutletContext]="{ $implicit: option, selected: true, disabled: false }"
+                />
+              </span>
+              @if (!last) {
+                <span class="me-1">,</span>
+              }
+            }
+          </span>
+        } @else {
+          <ng-container
+            [ngTemplateOutlet]="custom.template"
+            [ngTemplateOutletContext]="{
+              $implicit: selectedOptions()[0],
+              selected: true,
+              disabled: false,
+            }"
+          />
+        }
+      } @else {
+        <span class="block truncate">{{ selectedLabel() }}</span>
+      }
+    } @else {
+      <span class="block truncate text-on-surface-variant">{{ placeholder() }}</span>
+    }
+  </span>
+  <hugeicons-icon
+    class="arrow size-3.5 text-on-surface-variant transition-transform motion-reduce:transition-none group-disabled:text-on-surface/disabled-content"
+    aria-hidden="true"
+    [class.rotate-180]="open()"
+    [icon]="arrowIcon"
+  />
+</button>
+
+@if (actions().length) {
+  <div #actionBar class="actions flex gap-0.5">
+    @for (action of actions(); track action.id) {
+      <button
+        matIconButton
+        type="button"
+        [attr.aria-label]="action.label"
+        [disabled]="disabled() || !!action.disabled"
+        [disabledInteractive]="!disabled()"
+        [matTooltip]="action.label"
+        (click)="activate(action)"
+      >
+        <hugeicons-icon aria-hidden="true" [icon]="action.icon" />
+      </button>
+    }
+  </div>
+}
+
+<ng-template
+  cdkConnectedOverlay
+  cdkConnectedOverlayUsePopover="inline"
+  [cdkConnectedOverlayFlexibleDimensions]="true"
+  [cdkConnectedOverlayViewportMargin]="8"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayOrigin]="origin()"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayWidth]="panelWidth()"
+  (attach)="focusPanel()"
+  (detach)="close()"
+  (overlayKeydown)="onPanelKeydown($event)"
+  (overlayOutsideClick)="close(false)"
+>
+  <div
+    #panel
+    [class.multiple]="multiple()"
+    class="panel flex max-h-full min-h-0 w-full origin-top flex-col rounded-md border border-outline-variant p-1 text-on-surface shadow-2 transition-[opacity,scale] ease-standard-decelerate motion-reduce:transition-none starting:scale-95 starting:opacity-0"
+  >
+    @if (filter()) {
+      <label class="sr-only" [for]="filterId">Search options</label>
+      <div
+        class="-mx-1 mb-1 flex h-7 flex-none items-center gap-2 border-b border-outline-variant px-3 pb-1 text-on-surface-variant"
+      >
+        <hugeicons-icon class="size-3.5 flex-none" aria-hidden="true" [icon]="searchIcon" />
+        <input
+          #filterInput
+          class="min-w-0 flex-1 bg-transparent text-body-md text-on-surface outline-hidden placeholder:text-on-surface-variant [&::-webkit-search-cancel-button]:appearance-none"
+          type="search"
+          autocomplete="off"
+          [id]="filterId"
+          [placeholder]="filterPlaceholder()"
+          [value]="query()"
+          (input)="query.set(filterInput.value)"
+          (keydown.arrowdown)="focusOptions($event)"
+          (keydown.enter)="chooseFirst($event)"
+        />
+      </div>
+    }
+
+    @if (filteredOptions().length) {
+      <div
+        cdkListbox
+        class="flex max-h-64 min-h-0 flex-col overflow-y-auto outline-hidden"
+        [id]="listboxId"
+        [cdkListboxMultiple]="multiple()"
+        [cdkListboxValue]="selectedValues()"
+        [attr.aria-labelledby]="panelLabelledBy()"
+        (cdkListboxValueChange)="onListboxChange($event.value)"
+      >
+        @for (optionGroup of filteredGroups(); track $index; let groupIndex = $index) {
+          <div
+            class="flex flex-col"
+            [class.mt-1]="group() && groupIndex > 0"
+            [class.border-t]="group() && groupIndex > 0"
+            [class.border-outline-variant]="group() && groupIndex > 0"
+            [class.pt-1]="group() && groupIndex > 0"
+            [attr.role]="group() ? 'group' : null"
+            [attr.aria-labelledby]="group() ? listboxId + '-group-' + groupIndex : null"
+          >
+            @if (group()) {
+              <div
+                class="group-label sticky top-0 z-1 flex min-h-7 flex-none items-center px-2 text-label-md text-on-surface-variant"
+                [id]="listboxId + '-group-' + groupIndex"
+              >
+                @if (groupTemplate(); as custom) {
+                  <ng-container
+                    [ngTemplateOutlet]="custom.template"
+                    [ngTemplateOutletContext]="{
+                      $implicit: optionGroup.source,
+                      label: optionGroup.label,
+                      count: optionGroup.options.length,
+                    }"
+                  />
+                } @else {
+                  {{ optionGroup.label }}
+                }
+              </div>
+            }
+            @for (option of optionGroup.options; track option) {
+              @let selected = isSelected(option);
+              @let disabled = isDisabled(option);
+              <div
+                class="option relative flex min-h-7 flex-none cursor-pointer items-center gap-2 rounded-sm px-2 text-body-md outline-hidden aria-disabled:cursor-default aria-disabled:text-on-surface/disabled-content"
+                [class.scroll-mt-7]="group()"
+                [cdkOption]="valueOf(option)"
+                [cdkOptionDisabled]="disabled"
+                [cdkOptionTypeaheadLabel]="labelOf(option)"
+              >
+                @if (multiple()) {
+                  <mat-pseudo-checkbox
+                    aria-hidden="true"
+                    [disabled]="disabled"
+                    [state]="selected ? 'checked' : 'unchecked'"
+                  />
+                }
+                <div class="min-w-0 flex-1">
+                  @if (itemTemplate(); as custom) {
+                    <ng-container
+                      [ngTemplateOutlet]="custom.template"
+                      [ngTemplateOutletContext]="{ $implicit: option, selected, disabled }"
+                    />
+                  } @else {
+                    <span class="block truncate">{{ labelOf(option) }}</span>
+                  }
+                </div>
+                @if (selected && !multiple()) {
+                  <hugeicons-icon
+                    class="size-3.5 flex-none"
+                    aria-hidden="true"
+                    [icon]="checkIcon"
+                  />
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="flex min-h-7 items-center px-2 text-body-md text-on-surface-variant" role="status">
+        {{ emptyMessage() }}
+      </p>
+    }
+
+    @if (footerTemplate(); as footer) {
+      <div class="-mx-1 mt-1 flex-none border-t border-outline-variant px-1 pt-1">
+        <ng-container
+          [ngTemplateOutlet]="footer.template"
+          [ngTemplateOutletContext]="{ $implicit: query(), close: closePanel }"
+        />
+      </div>
+    }
+  </div>
+</ng-template>

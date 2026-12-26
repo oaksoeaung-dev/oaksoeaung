@@ -1,30 +1,5 @@
-import { IconSvgObject } from '@hugeicons/angular';
+export type ThemeMode = 'system' | 'light' | 'dark';
 
-export type ThemeMode = 'light' | 'dark' | 'system';
+export const THEME_MODES: readonly ThemeMode[] = ['light', 'dark', 'system'];
 
-export interface ThemeOption {
-  mode: ThemeMode;
-  label: string;
-  icon: IconSvgObject;
-}
-
-export interface ThemeColors {
-  primary: string;
-  secondary: string;
-  tertiary: string;
-  neutral: string;
-  neutralVariant: string;
-  error: string;
-}
-
-export type ThemeVariables = Record<string, string>;
-
-export interface ThemeColorScheme {
-  colors: ThemeColors;
-  variables: ThemeVariables;
-}
-
-export interface ThemeColorOption {
-  key: keyof ThemeColors;
-  label: string;
-}
+export const THEME_STORAGE_KEY = 'oem-theme';

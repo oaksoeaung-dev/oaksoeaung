@@ -1,0 +1,150 @@
+<header>
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Input</h1>
+</header>
+
+<div class="flex flex-col gap-6">
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Basic</h2>
+    <div class="flex flex-wrap items-start gap-4">
+      <app-labeled-field class="w-72" label="Full name">
+        <mat-form-field>
+          <input matInput autocomplete="off" />
+        </mat-form-field>
+      </app-labeled-field>
+      <app-labeled-field class="w-72" label="Phone">
+        <mat-form-field>
+          <input matInput type="tel" placeholder="555 0100" autocomplete="off" />
+        </mat-form-field>
+      </app-labeled-field>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Supporting text</h2>
+    <div class="flex flex-wrap items-start gap-4">
+      <app-labeled-field class="w-72" label="Company">
+        <mat-form-field>
+          <input matInput autocomplete="off" />
+          <mat-hint>As it appears on your invoice</mat-hint>
+        </mat-form-field>
+      </app-labeled-field>
+      <app-labeled-field class="w-72" label="Nickname">
+        <mat-form-field>
+          <input matInput autocomplete="off" [formField]="fields.nickname" />
+          <mat-hint>Shown to your team</mat-hint>
+          <mat-hint align="end"
+            >{{ fields.nickname().value().length }} / {{ nicknameMaxLength }}</mat-hint
+          >
+        </mat-form-field>
+      </app-labeled-field>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Prefix and suffix</h2>
+    <div class="flex flex-wrap items-start gap-4">
+      <app-labeled-field class="w-72" label="Amount">
+        <mat-form-field>
+          <span matTextPrefix>$&nbsp;</span>
+          <input matInput type="number" placeholder="0" autocomplete="off" />
+          <span matTextSuffix>.00</span>
+        </mat-form-field>
+      </app-labeled-field>
+      <app-labeled-field class="w-72" label="Search">
+        <mat-form-field>
+          <hugeicons-icon matIconPrefix [icon]="searchIcon" aria-hidden="true" />
+          <input
+            matInput
+            type="search"
+            autocomplete="off"
+            [formField]="fields.search"
+          />
+          @if (fields.search().value()) {
+            <button
+              matIconButton
+              matIconSuffix
+              class="me-1"
+              type="button"
+              aria-label="Clear search"
+              (click)="clearSearch()"
+            >
+              <hugeicons-icon [icon]="clearIcon" aria-hidden="true" />
+            </button>
+          }
+        </mat-form-field>
+      </app-labeled-field>
+      <app-labeled-field class="w-72" label="Password">
+        <mat-form-field>
+          <input
+            matInput
+            autocomplete="new-password"
+            [type]="passwordVisible() ? 'text' : 'password'"
+            [formField]="fields.password"
+          />
+          <button
+            matIconButton
+            matIconSuffix
+            class="me-1"
+            type="button"
+            [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="passwordVisible()"
+            (click)="togglePassword()"
+          >
+            <hugeicons-icon [icon]="passwordVisible() ? hideIcon : showIcon" aria-hidden="true" />
+          </button>
+        </mat-form-field>
+      </app-labeled-field>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Validation</h2>
+    <div class="flex flex-wrap items-start gap-4">
+      <app-labeled-field class="w-72" label="Email">
+        <mat-form-field>
+          <input
+            matInput
+            type="email"
+            autocomplete="off"
+            [formField]="fields.email"
+          />
+          <mat-hint>Required</mat-hint>
+          @if (fields.email().errors()[0]; as error) {
+            <mat-error>{{ error.message }}</mat-error>
+          }
+        </mat-form-field>
+      </app-labeled-field>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">States</h2>
+    <div class="flex flex-wrap items-start gap-4">
+      <app-labeled-field class="w-72" label="Disabled">
+        <mat-form-field>
+          <input matInput value="Not available" disabled />
+        </mat-form-field>
+      </app-labeled-field>
+      <app-labeled-field class="w-72" label="Account ID">
+        <mat-form-field>
+          <input matInput value="ACC-00412" readonly />
+          <mat-hint>Read-only</mat-hint>
+        </mat-form-field>
+      </app-labeled-field>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Text area</h2>
+    <app-labeled-field class="w-full max-w-146" label="Notes">
+      <mat-form-field>
+        <textarea
+          matInput
+          cdkTextareaAutosize
+          cdkAutosizeMinRows="2"
+          cdkAutosizeMaxRows="6"
+        ></textarea>
+      </mat-form-field>
+    </app-labeled-field>
+  </section>
+</div>

@@ -1,0 +1,25 @@
+html {
+  --hot-toast-bg: transparent;
+  --hot-toast-color: var(--mat-sys-on-surface);
+  --hot-toast-border-radius: 0;
+  --hot-toast-shadow: none;
+  --hot-toast-padding: 0;
+  --hot-toast-margin: var(--oem-sys-space200);
+  --hot-toast-max-width: none;
+  --hot-toast-width: fit-content;
+  --hot-toast-message-margin: 0;
+  --hot-toast-message-justify-content: flex-start;
+  --hot-toast-pointer-events: none;
+}
+
+.hot-toast-bar-base-container {
+  transform: translateY(var(--hot-toast-translate-y)) !important;
+}
+
+.hot-toast-bar-base-wrapper {
+  pointer-events: none;
+}
+
+.hot-toast-icon {
+  display: none;
+}

@@ -1,22 +1,26 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'home' },
+  { path: '', pathMatch: 'full', redirectTo: 'components/button' },
   {
-    path: 'typography',
-    loadChildren: () => import('./features/typography/typography.routes').then((m) => m.typographyRoutes),
-  },
-  {
-    path: 'color',
-    loadChildren: () => import('./features/color/color.routes').then((m) => m.colorRoutes),
-  },
-  {
-    path: 'component-deep-dive',
+    path: 'foundations',
     loadChildren: () =>
-      import('./features/component-deep-dive/component-deep-dive.routes').then((m) => m.componentDeepDiveRoutes),
+      import('./features/foundations/foundations.routes').then((m) => m.foundationsRoutes),
+  },
+  {
+    path: 'components',
+    loadChildren: () =>
+      import('./features/components/components.routes').then((m) => m.componentsRoutes),
+  },
+  {
+    path: 'submission-forms',
+    loadChildren: () =>
+      import('./features/submission-form/submission-form.routes').then(
+        (m) => m.submissionFormRoutes,
+      ),
   },
   {
     path: '**',
-    loadChildren: () => import('./core/coming-soon/coming-soon.routes').then((m) => m.comingSoonRoutes),
+    loadChildren: () => import('./core/layout/layout.routes').then((m) => m.layoutRoutes),
   },
 ];

@@ -1,0 +1,137 @@
+<header>
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Data table</h1>
+</header>
+
+<div class="flex flex-col gap-6">
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Sorting, filtering, and paging</h2>
+
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <app-labeled-field class="w-80" label="Filter">
+        <mat-form-field subscriptSizing="dynamic">
+          <hugeicons-icon matIconPrefix [icon]="searchIcon" aria-hidden="true" />
+          <input
+            matInput
+            type="search"
+            placeholder="SKU, name, category, or status"
+            autocomplete="off"
+            [formField]="fields.query"
+          />
+          @if (fields.query().value()) {
+            <button
+              matIconButton
+              matIconSuffix
+              class="me-1"
+              type="button"
+              aria-label="Clear filter"
+              (click)="clearQuery()"
+            >
+              <hugeicons-icon [icon]="clearIcon" aria-hidden="true" />
+            </button>
+          }
+        </mat-form-field>
+      </app-labeled-field>
+      <p class="sr-only" aria-live="polite">
+        {{ filtered().length }} of {{ products.length }} products
+      </p>
+    </div>
+
+    <div class="overflow-hidden rounded-md border border-outline-variant">
+      <div
+        class="@container scroll-hint-end overflow-x-auto"
+        tabindex="0"
+        role="region"
+        aria-label="Products table"
+      >
+        <table
+          mat-table
+          matSort
+          aria-label="Products"
+          [dataSource]="rows()"
+          (matSortChange)="onSort($event)"
+        >
+          <ng-container matColumnDef="sku" sticky>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>SKU</th>
+            <td mat-cell *matCellDef="let product">
+              <span class="text-on-surface-variant tabular-nums">{{ product.sku }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+            <td mat-cell *matCellDef="let product">
+              <span class="text-label-lg">{{ product.name }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Category</th>
+            <td mat-cell *matCellDef="let product">
+              <span class="text-on-surface-variant">{{ product.category }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+            <td mat-cell *matCellDef="let product">
+              <app-badge [variant]="variantOf(product)">{{ product.status }}</app-badge>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="stock">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              mat-sort-header
+              class="numeric"
+              arrowPosition="before"
+            >
+              Stock
+            </th>
+            <td mat-cell *matCellDef="let product" class="numeric">{{ product.stock }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="price">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              mat-sort-header
+              class="numeric"
+              arrowPosition="before"
+            >
+              Price
+            </th>
+            <td mat-cell *matCellDef="let product" class="numeric">
+              {{ product.price | currency }}
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="columns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let product; columns: columns"></tr>
+
+          <tr class="mat-mdc-row" *matNoDataRow>
+            <td class="mat-mdc-cell" [attr.colspan]="columns.length">
+              <div class="-mx-3 w-[100cqi] px-3 py-8 text-center">
+                <span class="block text-title-sm text-on-surface">No products found</span>
+                <span class="block text-body-md text-on-surface-variant"
+                  >Nothing matches "{{ model().query }}". Try a shorter or different filter.</span
+                >
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <mat-paginator
+        class="border-t border-outline-variant"
+        aria-label="Products pages"
+        showFirstLastButtons
+        [length]="filtered().length"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="onPage($event)"
+      />
+    </div>
+  </section>
+</div>

@@ -1,12 +1,25 @@
 @layer base {
   html,
   body {
-    height: 100%;
+    block-size: 100%;
   }
 
   body {
+    margin: 0;
     background-color: var(--mat-sys-surface);
     color: var(--mat-sys-on-surface);
     font: var(--mat-sys-body-medium);
+    letter-spacing: var(--mat-sys-body-medium-tracking);
+    overflow-wrap: break-word;
+  }
+
+  :where(a, [tabindex]):focus-visible {
+    outline: var(--oem-sys-focus-indicator-thickness) solid var(--oem-sys-focus-indicator-color);
+    outline-offset: var(--oem-sys-focus-indicator-outer-offset);
+  }
+
+  :where([tabindex][role='region']):focus-visible {
+    border-radius: inherit;
+    outline-offset: var(--oem-sys-focus-indicator-inner-offset);
   }
 }

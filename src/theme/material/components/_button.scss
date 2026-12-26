@@ -1,22 +1,107 @@
+@use 'sass:map';
 @use '@angular/material' as mat;
+@use '../theme-colors';
+
+$icon-size: 0.875rem;
+$neutral: map.get(theme-colors.$primary-palette, neutral);
+$variants: (
+  '.mat-mdc-button': 'text',
+  '.mat-mdc-unelevated-button': 'filled',
+  '.mat-mdc-raised-button': 'protected',
+  '.mat-mdc-outlined-button': 'outlined',
+  '.mat-tonal-button': 'tonal',
+);
 
 :root {
-  @include mat.button-density(
-    mat.define-theme(
-      (
-        density: (
-          scale: -2,
-        ),
-      )
-    )
-  );
   @include mat.button-overrides(
     (
+      filled-container-height: var(--oem-sys-space350),
       filled-container-shape: var(--mat-sys-corner-small),
+      filled-horizontal-padding: var(--oem-sys-space150),
+      filled-icon-offset: calc(var(--oem-sys-space25) * -1),
+      filled-icon-spacing: var(--oem-sys-space75),
+      outlined-container-height: var(--oem-sys-space350),
       outlined-container-shape: var(--mat-sys-corner-small),
+      outlined-horizontal-padding: var(--oem-sys-space150),
+      outlined-icon-offset: calc(var(--oem-sys-space25) * -1),
+      outlined-icon-spacing: var(--oem-sys-space75),
+      outlined-outline-color: light-dark(map.get($neutral, 80), map.get($neutral, 30)),
+      protected-container-height: var(--oem-sys-space350),
       protected-container-shape: var(--mat-sys-corner-small),
+      protected-horizontal-padding: var(--oem-sys-space150),
+      protected-icon-offset: calc(var(--oem-sys-space25) * -1),
+      protected-icon-spacing: var(--oem-sys-space75),
+      text-container-height: var(--oem-sys-space350),
       text-container-shape: var(--mat-sys-corner-small),
+      text-horizontal-padding: var(--oem-sys-space100),
+      text-icon-offset: 0,
+      text-icon-spacing: var(--oem-sys-space75),
+      tonal-container-height: var(--oem-sys-space350),
       tonal-container-shape: var(--mat-sys-corner-small),
+      tonal-horizontal-padding: var(--oem-sys-space150),
+      tonal-icon-offset: calc(var(--oem-sys-space25) * -1),
+      tonal-icon-spacing: var(--oem-sys-space75),
+    )
+  );
+}
+
+@each $selector, $variant in $variants {
+  $spacing: var(--mat-button-#{$variant}-icon-spacing, var(--oem-sys-space100));
+  $offset: var(--mat-button-#{$variant}-icon-offset, calc(var(--oem-sys-space100) * -1));
+
+  @if $variant == 'text' {
+    $offset: var(--mat-button-#{$variant}-icon-offset, calc(var(--oem-sys-space50) * -1));
+  }
+
+  .mat-mdc-button-base#{$selector} {
+    block-size: auto;
+    min-block-size: var(--mat-button-#{$variant}-container-height);
+    padding-block: var(--oem-sys-space50);
+  }
+
+  #{$selector} > hugeicons-icon {
+    flex-shrink: 0;
+    inline-size: $icon-size;
+    block-size: $icon-size;
+    margin-inline: $offset $spacing;
+  }
+
+  #{$selector} > hugeicons-icon > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  #{$selector} > .mdc-button__label + hugeicons-icon {
+    margin-inline: $spacing $offset;
+  }
+}
+
+.mat-mdc-button-base > .mdc-button__label {
+  min-inline-size: 0;
+}
+
+.mat-mdc-extended-fab > hugeicons-icon {
+  flex-shrink: 0;
+  margin-inline: calc(var(--oem-sys-space100) * -1) var(--oem-sys-space150);
+}
+
+.mat-mdc-extended-fab > .mdc-button__label + hugeicons-icon {
+  margin-inline: var(--oem-sys-space150) calc(var(--oem-sys-space100) * -1);
+}
+
+.mat-mdc-unelevated-button.destructive {
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--mat-sys-error),
+      filled-label-text-color: var(--mat-sys-on-error),
+    )
+  );
+}
+
+.mat-mdc-button-base .mat-mdc-progress-spinner {
+  @include mat.progress-spinner-overrides(
+    (
+      active-indicator-color: currentColor,
     )
   );
 }

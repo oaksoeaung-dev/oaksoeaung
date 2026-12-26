@@ -1,0 +1,16 @@
+.is-disabled {
+  color: color-mix(
+    in srgb,
+    var(--mat-sys-on-surface) calc(var(--oem-sys-disabled-content-opacity) * 100%),
+    transparent
+  );
+}
+
+.is-error {
+  color: var(--mat-sys-error);
+}
+
+.required {
+  margin-inline-start: var(--oem-sys-space25);
+  color: var(--mat-sys-error);
+}

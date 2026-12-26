@@ -5,22 +5,6 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use strict type checking
 - Prefer type inference when the type is obvious
 - Avoid the `any` type; use `unknown` when type is uncertain
-- Declare private fields and methods with `#` (`readonly #router = inject(Router)`, `#scrollBehavior()`), not the `private` keyword. Signal queries (`viewChild`, `viewChildren`, `contentChild`, `contentChildren`) are the exception: Angular rejects `#` on them (NG1053), so they keep `private`
-
-## Comments
-
-- Do NOT add comments to code. This covers TypeScript, HTML templates, and CSS.
-
-## Git Commits
-
-- A commit message is a single subject line. Do NOT add a description or body.
-- Do NOT mention Claude or any AI agent in a commit message. No `Co-Authored-By` line and no "Generated with" line.
-
-## Browser
-
-- Do NOT open the app or any page in a browser without asking first and getting a yes. This covers Claude in Chrome, headless Chrome or Edge, DevTools scripts, and any other browser automation.
-- Ask each time. A yes for one check does not cover the next.
-- Without a yes, check changes with the build, the type checker, and the dev server logs instead.
 
 ## Angular Best Practices
 
@@ -32,50 +16,6 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Do NOT use the `@HostBinding` and `@HostListener` decorators. Put host bindings inside the `host` object of the `@Component` or `@Directive` decorator instead
 - Use `NgOptimizedImage` for all static images.
   - `NgOptimizedImage` does not work for inline base64 images.
-
-## File and Class Naming
-
-- Do NOT use the `Component`, `Directive`, or `Service` suffixes in class names or file names. Write `UserList` in `user-list.ts`, not `UserListComponent` in `user-list.component.ts`.
-- Name a file after what it does, not after its Angular artifact type. Dropping the suffix makes lazy names collide (`UserComponent`, `UserService`, and the `User` type would all become `User`), so the name must carry the role.
-- File names are the kebab-case form of the class name, and a component's template and style files share that base name: `UserPage` lives in `user-page.ts`, `user-page.html`, `user-page.css`.
-- Always create components, services, directives, pipes, guards, resolvers, and interceptors with the Angular CLI (`ng generate`). Do NOT hand-write these files. Fill in the generated files afterwards.
-- Generate into the feature folder: `ng generate component features/user/components/user-list-filters`, `ng generate service features/user/user-api`.
-- Every component, page components included, gets its own folder named exactly like its files, which is what the CLI creates by default. `ng generate component features/auth/pages/login-page` creates `pages/login-page/login-page.ts`, and `.../components/user-list-filters` creates `components/user-list-filters/user-list-filters.ts`. Do NOT use `--flat` for components, and do NOT put several components flat in one folder.
-
-### Types and interfaces
-
-- The plain domain name belongs to the type: `User`, `Product`, `Order`.
-- Do NOT prefix with `I` (`IUser`) or suffix with `Model` or `Data` (`UserModel`, `UserData`).
-- `Dto` is allowed only for types that mirror a backend request or response payload.
-
-### Components
-
-- Name a component by what it shows: `UserList`, `UserTable`.
-- Sub-components extend the parent's base name: `UserListFilters`, `UserListPagination`, `UserTableFilters`.
-- A component that composes several of these gets its own descriptive name, such as `UserExplorer` wrapping `UserList` and `UserListFilters`.
-- Forms: `UserCreateForm` for creation, `UserEditForm` for editing, `UserForm` when one form does both.
-- Routed, full-screen components take the `Page` suffix: `UserListPage`, `UserDetailsPage`, `UserProfilePage`, `DashboardPage`.
-- Routed components that fill only part of the screen (a nested `router-outlet`) take a specific name such as `ProductFormEditor`, or the `Panel` suffix when several of them share a purpose.
-
-### Services
-
-- HTTP / backend access takes the `Api` suffix: `UserApi` in `user-api.ts`. Do NOT write `UserApiService`, and do not mix in `Client` or `Gateway` for the same role.
-- State takes the `Store` suffix, with its scope in the name: `UserStore` for global state, `UserPageStore` for state owned by one page.
-
-### Directives
-
-- No suffix: `Highlight` in `highlight.ts`, not `HighlightDirective`.
-
-### Pipes, guards, resolvers, interceptors
-
-- These KEEP their type suffix, joined with a hyphen, not a dot: `date-pipe.ts`, `auth-guard.ts`, `api-interceptor.ts`. Do NOT write `auth.guard.ts`.
-
-### Other files
-
-- Types for a feature live in `<name>.model.ts` inside a `models` folder (`auth/models/auth.model.ts`), even when there is only one model file. The `.model` part is only the file name; the types inside still follow the rules above (`User`, not `UserModel`).
-- Stores live in a `store` folder (`auth/store/auth-store.ts`), even when there is only one store.
-- Helper functions live in `<name>.utils.ts` inside a `utils` folder (`checkout/utils/price.utils.ts`, `shared/utils/array.utils.ts`), even when there is only one utils file.
-- Routes live in `<name>.routes.ts` (`checkout.routes.ts`).
 
 ## Folder Structure
 
@@ -89,10 +29,30 @@ src/app
 ├── app.routes.ts
 ├── core
 │   ├── layout
-│   │   └── components
-│   │       └── app-shell
-│   │           ├── app-shell.ts
-│   │           └── app-shell.html
+│   │   ├── nav-items.ts
+│   │   ├── components
+│   │   │   ├── app-shell
+│   │   │   │   ├── app-shell.ts
+│   │   │   │   ├── app-shell.html
+│   │   │   │   └── app-shell.scss
+│   │   │   ├── breadcrumb
+│   │   │   │   ├── breadcrumb.ts
+│   │   │   │   ├── breadcrumb.html
+│   │   │   │   └── breadcrumb.scss
+│   │   │   ├── sidebar-nav
+│   │   │   │   ├── sidebar-nav.ts
+│   │   │   │   ├── sidebar-nav.html
+│   │   │   │   └── sidebar-nav.scss
+│   │   │   └── user-menu
+│   │   │       ├── user-menu.ts
+│   │   │       ├── user-menu.html
+│   │   │       └── user-menu.scss
+│   │   ├── models
+│   │   │   └── layout.model.ts
+│   │   ├── store
+│   │   │   └── loading-store.ts
+│   │   └── utils
+│   │       └── breadcrumb.utils.ts
 │   ├── auth
 │   │   ├── auth-guard.ts
 │   │   ├── auth.routes.ts
@@ -151,8 +111,11 @@ src/app
     ├── pipes
     │   └── date-pipe.ts
     └── utils
-        └── array.utils.ts
+        ├── array.utils.ts
+        └── breakpoints.utils.ts
 ```
+
+`core/layout` (with `layout.routes.ts`, `page-title.ts`, `pages/not-found-page`, and `store/sidebar-store.ts`), `core/notifications` (with `toaster.ts`, `components/toast`, `store/toast-store.ts`, `models/toast.model.ts`, and `utils`), `core/theme` (with `store/theme-store.ts` and `models/theme.model.ts`), `features/components` (with `components.routes.ts`, `pages/button-page`, `pages/card-page`, `pages/data-table-page`, `pages/dialog-page`, `pages/input-page`, `pages/select-page`, `pages/advance-select-page`, `pages/checkbox-page`, `pages/radio-page`, `pages/menu-page`, `pages/badge-page`, `pages/loading-bar-page`, `pages/skeleton-page`, `pages/stepper-page`, `pages/tabs-page`, `pages/toast-page`, `components/nested-menu`, `components/rename-dialog`, `components/terms-dialog`, `components/shipment-dialog`, `models/product.model.ts`, `models/menu.model.ts`, `models/dialog.model.ts`, `models/radio-option.model.ts`, `models/skeleton-demo.model.ts`, `models/advance-select.model.ts`, and `utils/product.utils.ts`), `features/foundations` (with `foundations.routes.ts`, `type-scale.ts`, `color-roles.ts`, `pages/typography-page`, `pages/color-page`, `components/type-specimen`, `components/color-swatch`, `models/type-style.model.ts`, `models/color-role.model.ts`, `utils/type.utils.ts`, and `utils/color.utils.ts`), `features/submission-form` (with `submission-form.routes.ts`, `submission-forms-api.ts`, `unsaved-changes-guard.ts`, `pages/submission-forms-page`, `pages/submission-form-page`, `store/submission-form-editor-store.ts`, the editor's sections and dialogs in `components`, `models/submission-form.model.ts`, `models/submission-form-editor.model.ts`, and three files in `utils`), `shared/components/labeled-field`, `shared/components/badge`, `shared/components/confirm-dialog`, `shared/components/loading-bar`, `shared/components/select` (with its template directives in `directives` and `models/select.model.ts`), `shared/models/confirm-dialog.model.ts`, `shared/utils/dialog.utils.ts`, `shared/utils/option.utils.ts`, `shared/utils/focus.utils.ts`, `shared/utils/mock.utils.ts`, `shared/directives/skeleton.ts`, `shared/directives/overflow-tooltip.ts`, and `shared/utils/breakpoints.utils.ts` exist today. The `auth`, the other `features`, and the other `shared` entries show where future code goes.
 
 How each file gets there:
 
@@ -169,7 +132,7 @@ How each file gets there:
 | Routes | written by hand | `checkout/checkout.routes.ts` |
 | Utils | written by hand | `checkout/utils/price.utils.ts` |
 
-- The CLI writes no spec and no stylesheet by default (`angular.json` schematics). A `.css` file exists only when a component has styles, as `login-page.css` does above, or a `.scss` file when those styles need Sass.
+- The CLI writes no spec by default (`angular.json` schematics). A `.css` file is kept only when a component has styles, or a `.scss` file when those styles need Sass.
 
 ### `core`
 
@@ -197,29 +160,39 @@ How each file gets there:
 - Non-routed components go in the feature's `components` folder, each in its own folder, even when only one page uses them: `features/checkout/components/address-form/address-form.ts`.
 - All other feature code (store, utils, API, guard, directive, pipe) sits at the feature level, whether one page or several use it.
 - Models, stores, and utils always go in their own folder, even a single file: `models/checkout.model.ts`, `store/checkout-store.ts`, `utils/price.utils.ts`.
-- For other kinds, start flat at the feature root and create per-kind folders (`guards`, `services`) as soon as more than one file of that kind is expected. Do not add those for a single file.
-- Every feature declares its routes in its own `<feature>.routes.ts` at the feature root, even when it has only one route. The file exports `<feature>Routes` (`typographyRoutes` in `typography.routes.ts`), and each route lazy-loads its page with `loadComponent`.
+- For other kinds, start flat at the feature root and create per-kind folders (`guards`, `services`, `directives`) as soon as more than one file of that kind is expected. Do not add those for a single file.
+- Every feature declares its routes in its own `<feature>.routes.ts` at the feature root, even when it has only one route. The file exports `<feature>Routes` (`checkoutRoutes` in `checkout.routes.ts`), and each route lazy-loads its page with `loadComponent`.
 - `src/app/app.routes.ts` holds no page routes. It mounts each feature with `loadChildren` pointing at that feature's routes file, plus app-level redirects.
 - A spec file, when one is written, sits next to the file it tests.
 
+## Comments
+
+- Do NOT add comments to code. This covers TypeScript, HTML templates, CSS, and Sass.
+
 ## Design System
 
-The design system is `DESIGN.md` at the repository root. It follows Material Design 3 and is loaded into context by the import at the end of this section.
+The design system is `docs/design-system/`. It follows Material Design 3 and uses Angular Material's token names. Start at `docs/design-system/README.md`, which maps each question to the file that answers it.
 
-- Follow `DESIGN.md` for every template, style, and theme change. Its rules are as binding as the rules in this file.
-- Use only the classes and tokens `DESIGN.md` lists. If it has nothing for the job, ask. Do NOT invent a value.
-- Do NOT add, rename, or remove a variable in `src/theme/` unless asked.
-- A design rule lives only in `DESIGN.md`. Change it there, and do NOT restate it in this file.
-- The front matter of `DESIGN.md` records what each token resolves to. Keep it in step with `src/theme/` when the theme changes.
-
-@DESIGN.md
+- Read the relevant files in `docs/design-system/` before any template, style, or theme change. Their rules are as binding as the rules in this file.
+- Take every color, type style, corner radius, shadow, spacing step, duration, and easing from a documented token. Do NOT hard-code a value where a token or rule exists.
+- Follow `docs/design-system/implementation-guidelines.md` for how the rules are written in code.
+- If the documentation does not cover a requirement, check https://m3.material.io, decide what serves usability and the product, and record the decision in the relevant file in the same change. Do NOT invent a value silently.
+- Add a token only by the rules in `docs/design-system/design-tokens.md`. Project tokens use the `--oem-` prefix. Do NOT create a name under `--mat-`.
+- Do NOT follow Material 3 where it conflicts with usability, accessibility, or the product. Record the deviation and its reason in the relevant file.
+- Design mobile first. Design and build the smallest window (320px, one column) first and complete, then add to it for each larger breakpoint in turn, with `min-width` only. Do NOT start from the desktop layout and shrink it. The steps are in `docs/design-system/responsive-layout.md`, section 1.1.
+- A design rule lives only in `docs/design-system/`. Change it there, and do NOT restate it in this file.
+- Run `docs/design-system/design-review-checklist.md` before finishing UI work.
 
 ## Accessibility Requirements
 
 - It MUST pass all AXE checks.
-- It MUST follow all WCAG AA minimums, including focus management and color contrast.
-- Do NOT add ARIA attributes (`aria-*`, `role`). Get semantics and accessible names from native HTML instead: the right element (`button`, `nav`, `label`), `alt` text, and visible or visually hidden text.
-- If an AXE check cannot pass without an ARIA attribute, ask before adding one.
+- It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
+
+## Verification
+
+- Run `npm run lint` and `npx ng build --configuration development` after changing code. Both MUST pass. Lint does not type-check templates or compile Sass; the build does.
+- Do NOT add a lint disable comment. When a rule is wrong for one file, add a file-scoped override in `eslint.config.js` or `stylelint.config.mjs` and record it in `docs/design-system/implementation-guidelines.md`, section 12.
+- Run the `ui-check` skill before finishing any change to a template, a stylesheet, or the theme. Fix what it finds, and say what was not checked.
 
 ## Components
 
@@ -228,14 +201,14 @@ The design system is `DESIGN.md` at the repository root. It follows Material Des
 - Use `model()` for two-way bound properties with `[(prop)]` syntax instead of pairing `input()` with `output()`
 - Use `computed()` for derived state
 - Use `linkedSignal()` for state derived from multiple reactive sources that must stay synchronized
-- Never mix a template or styles into the `.ts` file, however small the component. Do NOT use `template` or `styles` in the decorator. The template goes in `<name>.html` with `templateUrl`, and styles, when the component has any, go in `<name>.css` with `styleUrl`
-- Use `<name>.scss` instead of `<name>.css` only when the component's styles need Sass, such as Angular Material's `mat.<component>-overrides` mixins under `:host`. A component has one stylesheet, never both. `sidebar.scss` is the example
+- Create every component with the Angular CLI (`ng g c`), never by hand.
+- Do NOT mix template, class, and styles in one file. Do NOT use inline `template` or `styles`, however small the component. The template goes in the `.html` file and the styles in the `.css` or `.scss` file, referenced with `templateUrl` and `styleUrl`.
 - Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation
 - When not using Signal Forms, prefer Reactive forms instead of Template-driven ones
 - Do NOT use `ngClass`, use `class` bindings instead
 - Do NOT use `ngStyle`, use `style` bindings instead
 - Do NOT import `CommonModule`, import only the directives and pipes the template uses, such as `AsyncPipe` or `DatePipe`
-- Template and style paths are relative to the component TS file.
+- When using external templates/styles, use paths relative to the component TS file.
 
 ## State Management
 

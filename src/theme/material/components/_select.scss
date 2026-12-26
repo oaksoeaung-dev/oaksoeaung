@@ -1,0 +1,153 @@
+@use '@angular/material' as mat;
+
+$arrow-size: 0.875rem;
+$chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M18 9C18 9 13.5811 15 12 15C10.4188 15 6 9 6 9' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+$check-size: 0.875rem;
+$check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 14L8.5 17.5L19 6.5' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+$panel: '.mat-mdc-select-panel';
+$selected-option: '.mat-mdc-option.mdc-list-item--selected:not(.mat-mdc-option-multiple)';
+
+:root {
+  @include mat.select-overrides(
+    (
+      container-elevation-shadow: var(--mat-sys-level2),
+      panel-background-color: light-dark(var(--mat-sys-surface), var(--mat-sys-surface-container)),
+      enabled-arrow-color: var(--mat-sys-on-surface-variant),
+      focused-arrow-color: var(--mat-sys-on-surface),
+      trigger-text-font: var(--mat-sys-body-medium-font),
+      trigger-text-line-height: var(--mat-sys-body-medium-line-height),
+      trigger-text-size: var(--mat-sys-body-medium-size),
+      trigger-text-tracking: var(--mat-sys-body-medium-tracking),
+      trigger-text-weight: var(--mat-sys-body-medium-weight),
+    )
+  );
+
+  @include mat.option-overrides(
+    (
+      hover-state-layer-color: var(--oem-sys-option-hover-color),
+      focus-state-layer-color: var(--oem-sys-option-focus-color),
+      selected-state-layer-color: var(--oem-sys-selected-container),
+      selected-state-label-text-color: var(--oem-sys-on-selected-container),
+      label-text-font: var(--mat-sys-body-medium-font),
+      label-text-line-height: var(--mat-sys-body-medium-line-height),
+      label-text-size: var(--mat-sys-body-medium-size),
+      label-text-tracking: var(--mat-sys-body-medium-tracking),
+      label-text-weight: var(--mat-sys-body-medium-weight),
+    )
+  );
+
+  @include mat.optgroup-overrides(
+    (
+      label-text-font: var(--mat-sys-label-medium-font),
+      label-text-line-height: var(--mat-sys-label-medium-line-height),
+      label-text-size: var(--mat-sys-label-medium-size),
+      label-text-tracking: var(--mat-sys-label-medium-tracking),
+      label-text-weight: var(--mat-sys-label-medium-weight),
+    )
+  );
+}
+
+.mat-mdc-form-field .mat-mdc-select-arrow-wrapper {
+  block-size: var(--mat-sys-body-medium-line-height);
+}
+
+.mat-mdc-form-field .mat-mdc-select-arrow {
+  inline-size: $arrow-size;
+  block-size: $arrow-size;
+  background-color: currentColor;
+  mask: $chevron center / contain no-repeat;
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
+
+  svg {
+    display: none;
+  }
+}
+
+.cdk-overlay-pane div.mat-mdc-select-panel.mat-mdc-select-panel {
+  box-sizing: border-box;
+  margin-block: var(--oem-sys-space50);
+  padding: var(--oem-sys-space50);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--mat-sys-corner-medium);
+}
+
+.mat-mdc-select-panel {
+  @include mat.strong-focus-indicators(
+    (
+      display: none,
+    )
+  );
+}
+
+#{$panel} .mat-mdc-option {
+  min-block-size: var(--oem-sys-space350);
+  padding-inline: var(--oem-sys-space100);
+  border-radius: var(--mat-sys-corner-small);
+}
+
+#{$panel} .mat-mdc-optgroup .mat-mdc-option:not(.mat-mdc-option-multiple) {
+  padding-inline-start: var(--oem-sys-space100);
+}
+
+#{$panel} .mat-mdc-option .mat-pseudo-checkbox-full {
+  margin-inline: 0 var(--oem-sys-space100);
+}
+
+#{$panel} .mat-mdc-optgroup-label {
+  min-block-size: var(--oem-sys-space350);
+  padding-inline: var(--oem-sys-space100);
+}
+
+#{$panel} .mat-mdc-optgroup + .mat-mdc-optgroup {
+  display: block;
+  margin-block-start: var(--oem-sys-space50);
+  padding-block-start: var(--oem-sys-space50);
+  border-block-start: 1px solid var(--mat-sys-outline-variant);
+}
+
+#{$panel} #{$selected-option}.mdc-list-item {
+  background-color: var(--oem-sys-selected-container);
+}
+
+#{$panel} #{$selected-option}.mdc-list-item:hover {
+  background-image: linear-gradient(
+    var(--oem-sys-option-hover-color),
+    var(--oem-sys-option-hover-color)
+  );
+}
+
+#{$panel} #{$selected-option}.mdc-list-item.mat-mdc-option-active {
+  background-image: linear-gradient(
+    var(--oem-sys-option-focus-color),
+    var(--oem-sys-option-focus-color)
+  );
+}
+
+#{$panel} #{$selected-option}.mdc-list-item .mdc-list-item__primary-text {
+  color: var(--oem-sys-on-selected-container);
+}
+
+#{$panel} .mat-mdc-option .mat-pseudo-checkbox-minimal {
+  inline-size: $check-size;
+  block-size: $check-size;
+  margin-inline: var(--oem-sys-space100) 0;
+  color: var(--oem-sys-on-selected-container);
+}
+
+#{$panel} .mat-mdc-option .mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
+  inset: 0;
+  inline-size: auto;
+  block-size: auto;
+  margin: 0;
+  border: 0;
+  background-color: currentColor;
+  transform: none;
+  mask: $check center / contain no-repeat;
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
+}

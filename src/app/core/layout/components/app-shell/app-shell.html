@@ -1,70 +1,112 @@
-<ng-template #page>
-  <div class="z-10 pe-2 pt-2" [class]="isWide() ? 'sticky top-0' : 'fixed inset-x-0 top-0 ps-2'">
-    <header class="bg-surface-container-low flex h-12 items-center justify-between gap-2 rounded-sm px-2">
-      <div class="flex items-center gap-2">
-        <button mat-icon-button matTooltip="Toggle sidebar (Ctrl+B)" (click)="toggleSidebar()">
-          <hugeicons-icon [icon]="toggleIcon" />
-          <span class="sr-only">Toggle sidebar</span>
-        </button>
-        @if (!isWide()) {
-          <span class="text-title-sm text-on-surface font-bold">Oak Soe Aung</span>
+<a class="skip-link" href="#main-content" (click)="skipToContent($event)">Skip to content</a>
+
+<mat-sidenav-container class="frame" [class.ng-animate-disabled]="!modal()">
+  <mat-sidenav
+    [mode]="modal() ? 'over' : 'side'"
+    [opened]="modal() ? modalOpen() : true"
+    [disableClose]="!modal()"
+    (openedChange)="onOpenedChange($event)"
+  >
+    <nav id="app-sidebar" class="flex h-full flex-col overflow-hidden" aria-label="Main">
+      <div #head class="side-head">
+        @if (collapsed()) {
+          <button
+            class="expand"
+            type="button"
+            aria-label="Expand sidebar"
+            aria-controls="app-sidebar"
+            aria-expanded="false"
+            matTooltip="Expand sidebar (Ctrl+B)"
+            matTooltipPosition="after"
+            (click)="toggle()"
+          >
+            <span class="expand-mark logo" aria-hidden="true"></span>
+            <span class="expand-icon">
+              <hugeicons-icon class="block size-3.5" [icon]="toggleIcon" aria-hidden="true" />
+            </span>
+          </button>
+        } @else {
+          <a class="brand-link" routerLink="/">
+            <span class="logo" aria-hidden="true"></span>
+            <span class="text-title-md">OEM UI</span>
+          </a>
+          <button
+            matIconButton
+            type="button"
+            [attr.aria-label]="modal() ? 'Close menu' : 'Collapse sidebar'"
+            aria-controls="app-sidebar"
+            aria-expanded="true"
+            [matTooltip]="modal() ? 'Close menu' : 'Collapse sidebar (Ctrl+B)'"
+            matTooltipPosition="after"
+            (click)="toggle()"
+          >
+            <hugeicons-icon [icon]="toggleIcon" aria-hidden="true" />
+          </button>
         }
       </div>
-      <div class="flex items-center gap-2">
-        <app-theme-customizer />
-        <app-theme-switcher />
-      </div>
-    </header>
-  </div>
-  @if (!isWide()) {
-    <div class="h-14"></div>
-  }
-  <main class="px-4 pt-6 pb-6 medium:px-6">
-    <ng-content />
-  </main>
-</ng-template>
-
-@if (isWide()) {
-  <div class="flex min-h-full">
-    <div
-      class="ease-standard shrink-0 transition-[width] duration-300 motion-reduce:transition-none"
-      [class.w-16]="rail()"
-      [class.w-68]="!rail()"
-    >
       <div
-        class="ease-standard fixed inset-y-0 inset-s-0 p-2 transition-[width] duration-300 motion-reduce:transition-none"
-        [class.w-16]="rail()"
-        [class.w-68]="!rail()"
-        (transitionend)="showRailContent($event)"
-        (transitioncancel)="showRailContent($event)"
+        class="side-body flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain"
+        [class.scrollbar-hidden]="collapsed()"
       >
-        <div class="bg-surface-container h-full overflow-hidden rounded-sm">
-          <app-sidebar
-            [groups]="groups()"
-            [footerGroups]="footerGroups()"
-            [rail]="railContent()"
-            (expandRequested)="collapsed.set(false)"
-          />
-        </div>
+        @for (group of groups; track group.label) {
+          <div class="nav-group flex flex-col">
+            <div class="group-label truncate px-2 text-label-sm text-on-surface-variant">
+              {{ group.label }}
+            </div>
+            <app-sidebar-nav
+              [label]="group.label"
+              [items]="group.items"
+              [collapsed]="collapsed()"
+              [activeUrl]="url()"
+              (expandSidebar)="expandSidebar()"
+              (activated)="onActivated($event)"
+            />
+          </div>
+        }
       </div>
-    </div>
-    <div class="min-w-0 flex-1">
-      <ng-container [ngTemplateOutlet]="page" />
-    </div>
-  </div>
-} @else {
-  <mat-sidenav-container class="min-h-full">
-    <mat-sidenav
-      fixedInViewport
-      mode="over"
-      class="w-64!"
-      [opened]="mobileOpen()"
-      (closedStart)="mobileOpen.set(false)"
+      <div class="side-foot">
+        <app-user-menu
+          [account]="account"
+          [items]="accountItems"
+          [collapsed]="collapsed()"
+          [modal]="modal()"
+          [theme]="theme.mode()"
+          (themeChange)="theme.select($event)"
+          (activated)="onActivated($event)"
+          (signedOut)="onSignedOut()"
+        />
+      </div>
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content">
+    <header class="topbar">
+      @if (modal()) {
+        <button
+          matIconButton
+          type="button"
+          aria-label="Open menu"
+          aria-controls="app-sidebar"
+          [attr.aria-expanded]="open()"
+          matTooltip="Open menu"
+          (click)="toggle()"
+        >
+          <hugeicons-icon [icon]="toggleIcon" aria-hidden="true" />
+        </button>
+        <span class="h-4 shrink-0 border-s border-outline-variant" aria-hidden="true"></span>
+      }
+      <app-breadcrumb class="min-w-0 flex-1" [class.ps-2]="modal()" [items]="breadcrumbs()" />
+    </header>
+    <main
+      #main
+      id="main-content"
+      class="main flex-1 p-4 medium:p-6"
+      tabindex="0"
+      [attr.aria-busy]="loading() ? 'true' : null"
     >
-      <app-sidebar [groups]="groups()" [footerGroups]="footerGroups()" (itemSelected)="mobileOpen.set(false)" />
-    </mat-sidenav>
-    <mat-sidenav-content>
-      <ng-container [ngTemplateOutlet]="page" />
-    </mat-sidenav-content>
-  </mat-sidenav-container>
-}
+      <ng-content />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+<app-loading-bar class="page-loading" label="Loading page" [active]="loading()" />

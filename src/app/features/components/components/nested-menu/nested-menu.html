@@ -1,0 +1,17 @@
+<mat-menu>
+  @for (node of nodes(); track node.label) {
+    @if (node.children; as children) {
+      <button
+        mat-menu-item
+        type="button"
+        [disabled]="node.disabled"
+        [matMenuTriggerFor]="submenu.menu()"
+      >
+        {{ node.label }}
+      </button>
+      <app-nested-menu #submenu [nodes]="children" />
+    } @else {
+      <button mat-menu-item type="button" [disabled]="node.disabled">{{ node.label }}</button>
+    }
+  }
+</mat-menu>

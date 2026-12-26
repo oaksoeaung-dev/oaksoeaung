@@ -1,0 +1,42 @@
+<section class="flex flex-col gap-2" aria-label="Deadline">
+  <app-labeled-field class="max-w-96" label="Deadline">
+    <mat-form-field>
+      <app-select
+        filter
+        optionLabel="name"
+        optionValue="id"
+        placeholder="Choose a deadline"
+        [options]="deadlines()"
+        [emptyMessage]="emptyMessage()"
+        [actions]="deadlineActions"
+        [formField]="form.deadlineId"
+        (actionActivated)="store.runLookupAction($event)"
+      />
+      @if (form.deadlineId().errors()[0]; as error) {
+        <mat-error>{{ error.message }}</mat-error>
+      }
+    </mat-form-field>
+  </app-labeled-field>
+  @if (selected(); as deadline) {
+    <div class="flex flex-col gap-2 rounded-md border border-outline-variant p-3">
+      <dl class="grid gap-x-6 gap-y-2 medium:grid-cols-3">
+        @for (date of deadline.dates; track date.label) {
+          <div class="flex flex-col">
+            <dt class="text-body-sm text-on-surface-variant">{{ date.label }}</dt>
+            <dd class="text-label-lg tabular-nums">{{ date.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  }
+</section>
+
+<section class="flex flex-col gap-2" aria-labelledby="permissions-heading">
+  <h2 id="permissions-heading" class="text-title-sm">Permissions</h2>
+  <app-form-permissions
+    [error]="permissionsError()"
+    [permissionTypes]="permissionTypes()"
+    [standRoles]="standRoles()"
+    [formField]="form.formPermissions"
+  />
+</section>

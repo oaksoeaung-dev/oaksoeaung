@@ -1,0 +1,176 @@
+<div class="grid max-w-200 gap-x-4 gap-y-3 expanded:grid-cols-2">
+  <app-labeled-field label="Description">
+    <mat-form-field>
+      <app-select
+        optionLabel="label"
+        optionValue="value"
+        [options]="descriptionPositions()"
+        [emptyMessage]="emptyMessage()"
+        [formField]="display.descriptionPosition"
+      />
+      @if (display.descriptionPosition().errors()[0]; as error) {
+        <mat-error>{{ error.message }}</mat-error>
+      }
+    </mat-form-field>
+  </app-labeled-field>
+
+  <app-labeled-field label="Price lists shown">
+    <mat-form-field>
+      <app-select
+        optionLabel="label"
+        optionValue="value"
+        [options]="priceListDisplays()"
+        [emptyMessage]="emptyMessage()"
+        [formField]="display.priceListDisplay"
+      />
+      @if (display.priceListDisplay().errors()[0]; as error) {
+        <mat-error>{{ error.message }}</mat-error>
+      }
+    </mat-form-field>
+  </app-labeled-field>
+
+  <app-labeled-field label="Price tiers">
+    <mat-form-field>
+      <app-select
+        multiple
+        optionLabel="name"
+        optionValue="code"
+        placeholder="None"
+        [options]="priceTiers()"
+        [emptyMessage]="emptyMessage()"
+        [actions]="reloadAction"
+        [formField]="display.priceTierList"
+        (actionActivated)="store.runLookupAction($event)"
+      />
+    </mat-form-field>
+  </app-labeled-field>
+
+  <div class="flex flex-col">
+    <mat-checkbox [formField]="display.showItemSpec">Show the item specification</mat-checkbox>
+    <mat-checkbox [formField]="display.groupItem">Group items under their group name</mat-checkbox>
+  </div>
+</div>
+
+<section class="flex max-w-200 flex-col gap-2" aria-labelledby="columns-heading">
+  <h2 id="columns-heading" class="text-title-sm">Column headings</h2>
+  <ol
+    class="columns flex max-w-160 flex-col rounded-md border border-outline-variant p-1"
+    aria-labelledby="columns-heading"
+    cdkDropList
+    (cdkDropListDropped)="onDrop($event)"
+  >
+    @for (column of columns(); track column.key; let index = $index) {
+      <li
+        cdkDrag
+        cdkDragLockAxis="y"
+        class="column flex items-start gap-1 rounded-sm border border-transparent p-1"
+      >
+        <button
+          matIconButton
+          cdkDragHandle
+          class="handle"
+          type="button"
+          [attr.aria-label]="'Reorder ' + column.name"
+          [matMenuTriggerData]="{ index }"
+          [matMenuTriggerFor]="moveMenu"
+          [matTooltip]="'Reorder ' + column.name"
+        >
+          <hugeicons-icon aria-hidden="true" [icon]="dragIcon" />
+        </button>
+        <div
+          class="flex min-w-0 flex-1 flex-col gap-1 medium:flex-row medium:items-start medium:gap-2"
+        >
+          <span
+            class="flex-none truncate text-body-md text-on-surface-variant medium:w-28 medium:py-1.5"
+            [id]="'column-heading-' + column.key"
+            >{{ column.name }}</span
+          >
+          <mat-form-field class="min-w-0 flex-1" subscriptSizing="dynamic">
+            <input
+              matInput
+              autocomplete="off"
+              [attr.aria-labelledby]="'column-heading-' + column.key"
+              [formField]="display.columnTexts[index].label"
+            />
+            @if (display.columnTexts[index].label().errors()[0]; as error) {
+              <mat-error>{{ error.message }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        @if (column.removable) {
+          <button
+            matIconButton
+            type="button"
+            [attr.aria-label]="'Remove the ' + column.name + ' column'"
+            [matTooltip]="'Remove the ' + column.name + ' column'"
+            (click)="store.removeColumn(column.key)"
+          >
+            <hugeicons-icon aria-hidden="true" [icon]="removeIcon" />
+          </button>
+        } @else {
+          <span class="size-7 flex-none"></span>
+        }
+      </li>
+    }
+  </ol>
+  <mat-menu #moveMenu="matMenu">
+    <ng-template matMenuContent let-index="index">
+      <button
+        mat-menu-item
+        type="button"
+        [disabled]="index === 0"
+        (click)="move(index, index - 1)"
+      >
+        Move up
+      </button>
+      <button
+        mat-menu-item
+        type="button"
+        [disabled]="index === columns().length - 1"
+        (click)="move(index, index + 1)"
+      >
+        Move down
+      </button>
+    </ng-template>
+  </mat-menu>
+  @if (addable().length) {
+    <div class="flex flex-wrap items-center gap-2">
+      @for (column of addable(); track column.key) {
+        <button matButton="outlined" type="button" (click)="store.addColumn(column.key)">
+          <hugeicons-icon matButtonIcon aria-hidden="true" [icon]="addIcon" />
+          Add {{ column.name }}
+        </button>
+      }
+    </div>
+  }
+</section>
+
+<section class="flex flex-col gap-2" aria-labelledby="preview-heading">
+  <h2 id="preview-heading" class="text-title-sm">Preview</h2>
+  @if (!hasItemSet()) {
+    <p class="rounded-md border border-outline-variant p-3 text-body-md text-on-surface-variant">
+      Choose an item set in Basic details to see its items here.
+    </p>
+  } @else if (previewFailed()) {
+    <div
+      class="flex flex-wrap items-center gap-3 rounded-md border border-outline-variant p-3"
+      role="alert"
+    >
+      <span class="text-body-md">The items could not be loaded.</span>
+      <button matButton="outlined" type="button" (click)="reloadPreview()">Try again</button>
+    </div>
+  } @else if (!previewItems().length) {
+    <p class="rounded-md border border-outline-variant p-3 text-body-md text-on-surface-variant">
+      The chosen item set has no items yet.
+    </p>
+  } @else {
+    <app-item-display-preview
+      appSkeletonLabel="Loading the items"
+      [appSkeleton]="previewLoading()"
+      [configuration]="configuration()"
+      [items]="previewItems()"
+      [priceTiers]="priceTiers()"
+      [secondaryCurrency]="secondaryCurrency()"
+    />
+  }
+</section>

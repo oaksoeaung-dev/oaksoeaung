@@ -1,0 +1,48 @@
+<nav aria-label="Breadcrumb">
+  <ol class="flex items-center gap-2 text-body-md text-on-surface-variant">
+    <li class="flex shrink-0">
+      <a class="link" routerLink="/" aria-label="Home">
+        <hugeicons-icon class="block size-3.5" [icon]="homeIcon" aria-hidden="true" />
+      </a>
+    </li>
+    @if (parents().length > 0) {
+      <li class="more shrink-0 text-outline" aria-hidden="true">
+        <hugeicons-icon class="block size-3.5 rtl:-scale-x-100" [icon]="separatorIcon" />
+      </li>
+      <li class="more shrink-0">
+        <button
+          #levels="matTooltip"
+          class="link"
+          type="button"
+          [attr.aria-label]="parentLabels()"
+          [matTooltip]="parentLabels()"
+          (click)="levels.toggle()"
+        >
+          <hugeicons-icon class="block size-3.5" [icon]="moreIcon" aria-hidden="true" />
+        </button>
+      </li>
+    }
+    @for (item of parents(); track $index) {
+      <li class="parent shrink-0 text-outline" aria-hidden="true">
+        <hugeicons-icon class="block size-3.5 rtl:-scale-x-100" [icon]="separatorIcon" />
+      </li>
+      <li class="parent min-w-8 shrink-4">
+        @if (item.path) {
+          <a class="link min-w-0" [routerLink]="item.path">
+            <span class="truncate">{{ item.label }}</span>
+          </a>
+        } @else {
+          <span class="truncate">{{ item.label }}</span>
+        }
+      </li>
+    }
+    @if (current(); as page) {
+      <li class="flex shrink-0 text-outline" aria-hidden="true">
+        <hugeicons-icon class="block size-3.5 rtl:-scale-x-100" [icon]="separatorIcon" />
+      </li>
+      <li class="flex min-w-0">
+        <span class="truncate text-on-surface" aria-current="page">{{ page.label }}</span>
+      </li>
+    }
+  </ol>
+</nav>

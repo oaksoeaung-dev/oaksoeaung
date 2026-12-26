@@ -1,0 +1,134 @@
+<header>
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Menu</h1>
+</header>
+
+<div class="flex flex-col gap-6">
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Basic</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <button matButton="outlined" type="button" [matMenuTriggerFor]="basicMenu">Actions</button>
+      <mat-menu #basicMenu="matMenu">
+        <button mat-menu-item type="button">Edit</button>
+        <button mat-menu-item type="button">Duplicate</button>
+        <button mat-menu-item type="button">Archive</button>
+      </mat-menu>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">With icons</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <button
+        matIconButton
+        type="button"
+        aria-label="More actions"
+        matTooltip="More actions"
+        [matMenuTriggerFor]="iconMenu"
+      >
+        <hugeicons-icon [icon]="moreIcon" aria-hidden="true" />
+      </button>
+      <mat-menu #iconMenu="matMenu">
+        @for (action of itemActions; track action.label) {
+          <button mat-menu-item type="button" [disabled]="action.disabled">
+            @if (action.icon; as icon) {
+              <hugeicons-icon matMenuItemIcon [icon]="icon" aria-hidden="true" />
+            }
+            {{ action.label }}
+          </button>
+        }
+      </mat-menu>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Position</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      @for (placement of placements; track placement.label) {
+        <button matButton="outlined" type="button" [matMenuTriggerFor]="placedMenu">
+          {{ placement.label }}
+        </button>
+        <mat-menu #placedMenu="matMenu" [xPosition]="placement.x" [yPosition]="placement.y">
+          <button mat-menu-item type="button">Rename</button>
+          <button mat-menu-item type="button">Move</button>
+        </mat-menu>
+      }
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Nested</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <button matButton="outlined" type="button" [matMenuTriggerFor]="fileMenu">File</button>
+      <mat-menu #fileMenu="matMenu">
+        <button mat-menu-item type="button" [matMenuTriggerFor]="newMenu">New</button>
+        <button mat-menu-item type="button">Open</button>
+        <button mat-menu-item type="button" [matMenuTriggerFor]="shareMenu">Share</button>
+        <button mat-menu-item type="button">Print</button>
+      </mat-menu>
+      <mat-menu #newMenu="matMenu">
+        <button mat-menu-item type="button">Document</button>
+        <button mat-menu-item type="button">Spreadsheet</button>
+        <button mat-menu-item type="button" [matMenuTriggerFor]="templateMenu">
+          From template
+        </button>
+      </mat-menu>
+      <mat-menu #templateMenu="matMenu">
+        <button mat-menu-item type="button">Invoice</button>
+        <button mat-menu-item type="button">Report</button>
+        <button mat-menu-item type="button">Meeting notes</button>
+      </mat-menu>
+      <mat-menu #shareMenu="matMenu">
+        <button mat-menu-item type="button">Email</button>
+        <button mat-menu-item type="button">Copy link</button>
+        <button mat-menu-item type="button" disabled>Invite people</button>
+      </mat-menu>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Nested from data</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <button matButton="outlined" type="button" [matMenuTriggerFor]="categoryMenu.menu()">
+        Categories
+      </button>
+      <app-nested-menu #categoryMenu [nodes]="categories" />
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Context menu</h2>
+    <div
+      class="flex max-w-80 items-center gap-3 rounded-md border border-outline-variant bg-surface-container-low py-2 ps-4 pe-2 text-on-surface"
+      [matContextMenuTriggerFor]="contextMenu"
+    >
+      <hugeicons-icon
+        class="size-5 shrink-0 text-on-surface-variant"
+        [icon]="fileIcon"
+        aria-hidden="true"
+      />
+      <div class="flex min-w-0 flex-1 flex-col">
+        <span class="text-label-lg">Quarterly report.pdf</span>
+        <span class="text-body-sm text-on-surface-variant">2.4 MB</span>
+      </div>
+      <button
+        matIconButton
+        type="button"
+        aria-label="File actions"
+        matTooltip="File actions"
+        [matMenuTriggerFor]="contextMenu"
+      >
+        <hugeicons-icon [icon]="moreIcon" aria-hidden="true" />
+      </button>
+    </div>
+    <mat-menu #contextMenu="matMenu">
+      @for (action of fileActions; track action.label) {
+        <button mat-menu-item type="button">
+          @if (action.icon; as icon) {
+            <hugeicons-icon matMenuItemIcon [icon]="icon" aria-hidden="true" />
+          }
+          {{ action.label }}
+        </button>
+      }
+    </mat-menu>
+  </section>
+</div>

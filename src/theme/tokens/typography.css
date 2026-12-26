@@ -1,34 +1,21 @@
 @theme inline {
   --font-*: initial;
-  --font-brand: var(--mat-sys-display-large-font);
   --font-plain: var(--mat-sys-body-large-font);
-  --font-display-lg: var(--mat-sys-display-large-font);
-  --font-display-md: var(--mat-sys-display-medium-font);
-  --font-display-sm: var(--mat-sys-display-small-font);
-  --font-headline-lg: var(--mat-sys-headline-large-font);
-  --font-headline-md: var(--mat-sys-headline-medium-font);
-  --font-headline-sm: var(--mat-sys-headline-small-font);
-  --font-title-lg: var(--mat-sys-title-large-font);
-  --font-title-md: var(--mat-sys-title-medium-font);
-  --font-title-sm: var(--mat-sys-title-small-font);
-  --font-body-lg: var(--mat-sys-body-large-font);
-  --font-body-md: var(--mat-sys-body-medium-font);
-  --font-body-sm: var(--mat-sys-body-small-font);
-  --font-label-lg: var(--mat-sys-label-large-font);
-  --font-label-md: var(--mat-sys-label-medium-font);
-  --font-label-sm: var(--mat-sys-label-small-font);
+  --font-brand: var(--mat-sys-display-large-font);
+  --font-mono: var(--oem-sys-typeface-mono);
   --default-font-family: var(--mat-sys-body-large-font);
+  --default-mono-font-family: var(--oem-sys-typeface-mono);
 
   --font-weight-*: initial;
   --font-weight-regular: var(--mat-sys-body-large-weight);
   --font-weight-medium: var(--mat-sys-label-large-weight);
   --font-weight-bold: var(--mat-sys-label-large-weight-prominent);
-  --font-weight-label-lg-prominent: var(--mat-sys-label-large-weight-prominent);
-  --font-weight-label-md-prominent: var(--mat-sys-label-medium-weight-prominent);
+
   --tracking-*: initial;
   --leading-*: initial;
 
   --text-*: initial;
+
   --text-display-lg: var(--mat-sys-display-large-size);
   --text-display-lg--line-height: var(--mat-sys-display-large-line-height);
   --text-display-lg--letter-spacing: var(--mat-sys-display-large-tracking);
@@ -41,6 +28,7 @@
   --text-display-sm--line-height: var(--mat-sys-display-small-line-height);
   --text-display-sm--letter-spacing: var(--mat-sys-display-small-tracking);
   --text-display-sm--font-weight: var(--mat-sys-display-small-weight);
+
   --text-headline-lg: var(--mat-sys-headline-large-size);
   --text-headline-lg--line-height: var(--mat-sys-headline-large-line-height);
   --text-headline-lg--letter-spacing: var(--mat-sys-headline-large-tracking);
@@ -53,6 +41,7 @@
   --text-headline-sm--line-height: var(--mat-sys-headline-small-line-height);
   --text-headline-sm--letter-spacing: var(--mat-sys-headline-small-tracking);
   --text-headline-sm--font-weight: var(--mat-sys-headline-small-weight);
+
   --text-title-lg: var(--mat-sys-title-large-size);
   --text-title-lg--line-height: var(--mat-sys-title-large-line-height);
   --text-title-lg--letter-spacing: var(--mat-sys-title-large-tracking);
@@ -65,6 +54,7 @@
   --text-title-sm--line-height: var(--mat-sys-title-small-line-height);
   --text-title-sm--letter-spacing: var(--mat-sys-title-small-tracking);
   --text-title-sm--font-weight: var(--mat-sys-title-small-weight);
+
   --text-body-lg: var(--mat-sys-body-large-size);
   --text-body-lg--line-height: var(--mat-sys-body-large-line-height);
   --text-body-lg--letter-spacing: var(--mat-sys-body-large-tracking);
@@ -77,6 +67,7 @@
   --text-body-sm--line-height: var(--mat-sys-body-small-line-height);
   --text-body-sm--letter-spacing: var(--mat-sys-body-small-tracking);
   --text-body-sm--font-weight: var(--mat-sys-body-small-weight);
+
   --text-label-lg: var(--mat-sys-label-large-size);
   --text-label-lg--line-height: var(--mat-sys-label-large-line-height);
   --text-label-lg--letter-spacing: var(--mat-sys-label-large-tracking);

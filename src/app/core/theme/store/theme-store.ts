@@ -1,41 +1,59 @@
-import { computed, DOCUMENT, effect, inject, Service, signal } from '@angular/core';
-import { ThemeColors, ThemeColorScheme, ThemeMode } from '../models/theme.model';
-import { DEFAULT_THEME_COLORS, isSameThemeColors } from '../utils/theme-colors.utils';
-
-const COLOR_VARIABLE_PREFIX = '--mat-sys-';
+import { DOCUMENT, inject, Service, signal } from '@angular/core';
+import { THEME_MODES, THEME_STORAGE_KEY, ThemeMode } from '../models/theme.model';
 
 @Service()
 export class ThemeStore {
-  readonly #document = inject(DOCUMENT);
+  private readonly document = inject(DOCUMENT);
+  private readonly selected = signal<ThemeMode>(this.read());
 
-  readonly #modeState = signal<ThemeMode>('system');
-  readonly mode = this.#modeState.asReadonly();
-
-  readonly #colorSchemeState = signal<ThemeColorScheme | null>(null);
-  readonly colors = computed<ThemeColors>(() => this.#colorSchemeState()?.colors ?? DEFAULT_THEME_COLORS);
+  readonly mode = this.selected.asReadonly();
 
   constructor() {
-    effect(() => {
-      const mode = this.mode();
-      this.#document.documentElement.style.colorScheme = mode === 'system' ? 'light dark' : mode;
+    this.apply(this.selected());
+    this.write(this.selected());
+    this.document.defaultView?.addEventListener('storage', (event) => {
+      if (event.key === THEME_STORAGE_KEY) {
+        const mode = this.read();
+        this.selected.set(mode);
+        this.apply(mode);
+      }
     });
-
-    effect(() => this.#applyColorScheme(this.#colorSchemeState()));
   }
 
-  setMode(mode: ThemeMode): void {
-    this.#modeState.set(mode);
+  select(mode: ThemeMode): void {
+    this.selected.set(mode);
+    this.apply(mode);
+    this.write(mode);
   }
 
-  setColorScheme(scheme: ThemeColorScheme): void {
-    this.#colorSchemeState.set(isSameThemeColors(scheme.colors, DEFAULT_THEME_COLORS) ? null : scheme);
+  private apply(mode: ThemeMode): void {
+    const root = this.document.documentElement;
+    if (mode === 'system') {
+      root.style.removeProperty('color-scheme');
+    } else {
+      root.style.setProperty('color-scheme', mode);
+    }
   }
 
-  #applyColorScheme(scheme: ThemeColorScheme | null): void {
-    const { style } = this.#document.documentElement;
-    Array.from(style)
-      .filter((name) => name.startsWith(COLOR_VARIABLE_PREFIX))
-      .forEach((name) => style.removeProperty(name));
-    Object.entries(scheme?.variables ?? {}).forEach(([name, value]) => style.setProperty(name, value));
+  private read(): ThemeMode {
+    try {
+      const stored = this.document.defaultView?.localStorage.getItem(THEME_STORAGE_KEY);
+      return THEME_MODES.find((mode) => mode === stored) ?? 'system';
+    } catch {
+      return 'system';
+    }
+  }
+
+  private write(mode: ThemeMode): void {
+    try {
+      const storage = this.document.defaultView?.localStorage;
+      if (mode === 'system') {
+        storage?.removeItem(THEME_STORAGE_KEY);
+      } else {
+        storage?.setItem(THEME_STORAGE_KEY, mode);
+      }
+    } catch {
+      return;
+    }
   }
 }

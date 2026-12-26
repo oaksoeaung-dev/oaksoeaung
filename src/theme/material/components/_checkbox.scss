@@ -1,0 +1,63 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+@use '../theme-colors';
+
+$mark-scale: 0.8;
+$box-size: 1rem;
+$box-inset: calc((var(--mat-checkbox-state-layer-size) - #{$box-size}) / 2);
+$box-outset: calc((var(--mat-checkbox-state-layer-size) - #{$box-size}) / -2);
+$neutral: map.get(theme-colors.$primary-palette, neutral);
+$outline: light-dark(map.get($neutral, 80), map.get($neutral, 30));
+
+:root {
+  @include mat.checkbox-overrides(
+    (
+      state-layer-size: var(--oem-sys-space350),
+      unselected-icon-color: $outline,
+      unselected-hover-icon-color: var(--mat-sys-outline),
+      unselected-focus-icon-color: var(--oem-sys-focus-indicator-color),
+    )
+  );
+
+  @include mat.pseudo-checkbox-overrides(
+    (
+      full-unselected-icon-color: $outline,
+    )
+  );
+}
+
+.mat-mdc-checkbox .mdc-checkbox {
+  flex-basis: $box-size;
+  inline-size: $box-size;
+  block-size: $box-size;
+  margin-inline: $box-outset 0;
+  padding: $box-inset;
+}
+
+.mat-mdc-checkbox .mdc-form-field--align-end > .mdc-checkbox {
+  margin-inline: 0 $box-outset;
+}
+
+.mat-mdc-checkbox .mdc-checkbox .mdc-checkbox__background {
+  inset-block-start: $box-inset;
+  inset-inline-start: $box-inset;
+  inline-size: $box-size;
+  block-size: $box-size;
+}
+
+.mat-pseudo-checkbox.mat-pseudo-checkbox-full {
+  inline-size: $box-size;
+  block-size: $box-size;
+}
+
+.mat-mdc-checkbox .mdc-checkbox .mdc-checkbox__background,
+.mat-pseudo-checkbox.mat-pseudo-checkbox-full {
+  border-width: 1px;
+  border-radius: var(--mat-sys-corner-extra-small);
+}
+
+.mat-mdc-checkbox .mdc-checkbox__checkmark,
+.mat-mdc-checkbox .mdc-checkbox__mixedmark,
+.mat-pseudo-checkbox.mat-pseudo-checkbox-full::after {
+  scale: $mark-scale;
+}

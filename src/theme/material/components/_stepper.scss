@@ -1,0 +1,12 @@
+@use '@angular/material' as mat;
+
+:root {
+  @include mat.stepper-overrides(
+    (
+      header-icon-background-color: var(--mat-sys-surface-container-highest),
+      header-icon-foreground-color: var(--mat-sys-on-surface-variant),
+      header-label-text-color: var(--mat-sys-on-surface-variant),
+      line-color: var(--mat-sys-outline-variant),
+    )
+  );
+}

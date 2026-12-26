@@ -1,10 +1,13 @@
-@theme {
+@theme inline {
   --ease-*: initial;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
-  --ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
-  --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
-  --default-transition-duration: 200ms;
-  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard: var(--oem-sys-easing-standard);
+  --ease-standard-decelerate: var(--oem-sys-easing-standard-decelerate);
+  --ease-standard-accelerate: var(--oem-sys-easing-standard-accelerate);
+  --ease-emphasized: var(--oem-sys-easing-emphasized);
+  --ease-emphasized-decelerate: var(--oem-sys-easing-emphasized-decelerate);
+  --ease-emphasized-accelerate: var(--oem-sys-easing-emphasized-accelerate);
+  --ease-linear: var(--oem-sys-easing-linear);
+
+  --default-transition-duration: var(--oem-sys-duration-short4);
+  --default-transition-timing-function: var(--oem-sys-easing-standard);
 }

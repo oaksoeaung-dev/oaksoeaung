@@ -1,0 +1,25 @@
+<form class="contents" novalidate (submit)="save($event)">
+  <h2 mat-dialog-title>Clone {{ data.form.name }}</h2>
+  <mat-dialog-content class="flex flex-col gap-1">
+    <app-labeled-field label="Form name">
+      <mat-form-field>
+        <input matInput autocomplete="off" [formField]="fields.name" />
+        @if (fields.name().errors()[0]; as error) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      </mat-form-field>
+    </app-labeled-field>
+    <app-labeled-field label="Form code">
+      <mat-form-field>
+        <input matInput autocomplete="off" [formField]="fields.formCode" />
+        @if (fields.formCode().errors()[0]; as error) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      </mat-form-field>
+    </app-labeled-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancel</button>
+    <button matButton="filled" type="submit">Clone form</button>
+  </mat-dialog-actions>
+</form>

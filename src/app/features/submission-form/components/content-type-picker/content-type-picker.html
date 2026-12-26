@@ -1,0 +1,29 @@
+<section
+  class="flex max-w-[60ch] flex-col gap-4 rounded-md border border-outline-variant p-4"
+  aria-labelledby="content-type-heading"
+>
+  <h2 id="content-type-heading" class="rounded-xs text-title-md" tabindex="-1">What kind of form is this?</h2>
+  <mat-radio-group
+    class="flex flex-col gap-1"
+    aria-labelledby="content-type-heading"
+    [value]="selected()"
+    (change)="selected.set($event.value)"
+  >
+    @for (choice of choices(); track choice.value) {
+      <mat-radio-button [value]="choice.value">
+        <span class="flex flex-col py-1">
+          <span>{{ choice.label }}</span>
+          <span class="text-body-sm text-on-surface-variant">{{ choice.description }}</span>
+        </span>
+      </mat-radio-button>
+    }
+  </mat-radio-group>
+  <div class="flex gap-2">
+    @if (cancelLink(); as link) {
+      <a matButton [routerLink]="link">Cancel</a>
+    }
+    <button matButton="filled" type="button" [disabled]="!selected()" (click)="confirm()">
+      Continue
+    </button>
+  </div>
+</section>

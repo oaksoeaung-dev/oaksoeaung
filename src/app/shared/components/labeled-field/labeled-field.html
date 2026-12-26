@@ -1,0 +1,14 @@
+<label
+  class="text-label-lg text-on-surface"
+  [id]="labelId"
+  [class.is-disabled]="state()?.disabled"
+  [class.is-error]="state()?.error"
+  [attr.for]="inputId() ?? state()?.id"
+  (click)="onLabelClick($event)"
+>
+  {{ label() }}
+  @if (state()?.required) {
+    <span class="required" aria-hidden="true">*</span>
+  }
+</label>
+<ng-content />

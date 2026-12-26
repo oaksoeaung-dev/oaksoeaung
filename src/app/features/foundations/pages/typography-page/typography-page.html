@@ -1,0 +1,306 @@
+<header class="flex flex-col gap-1">
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Typography</h1>
+  <p class="max-w-[60ch] text-body-md text-on-surface-variant">
+    Every piece of text takes one style from the type scale. A style sets the family, weight, size,
+    line height, and tracking together, so none of them is chosen alone.
+  </p>
+</header>
+
+<div class="flex flex-col gap-6">
+  <section class="flex flex-col gap-3">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-title-md">Type scale</h2>
+      <p class="max-w-[60ch] text-body-md text-on-surface-variant">
+        Fifteen styles in five roles. The sizes are read from the running theme. Nine styles are
+        smaller than Material 3, which makes body medium, the default text, 12px.
+      </p>
+    </div>
+
+    @for (role of roles; track role.name) {
+      <div class="flex flex-col">
+        <div class="flex flex-col gap-1 border-b border-outline-variant pb-2">
+          <h3 class="text-title-sm">{{ role.name }}</h3>
+          <p class="text-body-md text-on-surface-variant">{{ role.purpose }}</p>
+        </div>
+        <ul class="flex flex-col">
+          @for (style of role.styles; track style.token; let last = $last) {
+            <li [class.border-b]="!last" [class.border-outline-variant]="!last">
+              <app-type-specimen [style]="style" [metrics]="metrics[style.token]" />
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-title-md">Font families</h2>
+      <p class="max-w-[60ch] text-body-md text-on-surface-variant">
+        Brand and plain are both Roboto today. They are separate so that a brand typeface can later
+        replace the larger styles without touching body text.
+      </p>
+    </div>
+    <ul class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2 large:grid-cols-3">
+      @for (family of families; track family.token) {
+        <li class="flex flex-col gap-3 rounded-md border border-outline-variant p-4">
+          <div class="flex flex-col gap-1" [class]="family.utility">
+            <p class="text-headline-md" aria-hidden="true">Aa Bb Cc</p>
+            <p class="text-body-lg break-all" aria-hidden="true">
+              ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789
+            </p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="text-title-sm">{{ family.name }}</h3>
+            <p class="text-body-md text-on-surface-variant">{{ family.usage }}</p>
+          </div>
+          <dl class="mt-auto grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-body-sm">
+            <dt class="text-on-surface-variant">Utility</dt>
+            <dd class="font-mono break-all">{{ family.utility }}</dd>
+            <dt class="text-on-surface-variant">Token</dt>
+            <dd class="font-mono break-all">{{ family.token }}</dd>
+            <dt class="text-on-surface-variant">Value</dt>
+            <dd>{{ family.value }}</dd>
+          </dl>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-title-md">Weights</h2>
+      <p class="max-w-[60ch] text-body-md text-on-surface-variant">
+        Three weights are loaded and no others. A weight comes from the style, from its emphasized
+        form, or from strong text inside a passage.
+      </p>
+    </div>
+    <ul class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-3">
+      @for (weight of weights; track weight.token) {
+        <li class="flex flex-col gap-3 rounded-md border border-outline-variant p-4">
+          <p class="text-headline-sm" [class]="weight.utility" aria-hidden="true">Stock on hand</p>
+          <div class="flex flex-col gap-1">
+            <h3 class="text-title-sm">{{ weight.name }} {{ weight.value }}</h3>
+            <p class="text-body-md text-on-surface-variant">{{ weight.usage }}</p>
+          </div>
+          <dl class="mt-auto grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-body-sm">
+            <dt class="text-on-surface-variant">Utility</dt>
+            <dd class="font-mono break-all">{{ weight.utility }}</dd>
+            <dt class="text-on-surface-variant">Token</dt>
+            <dd class="font-mono break-all">{{ weight.token }}</dd>
+          </dl>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-title-md">Emphasis</h2>
+      <p class="max-w-[60ch] text-body-md text-on-surface-variant">
+        An emphasized style is the same style at a heavier weight. It marks a selection, a key
+        action, or a key number, and works only against the baseline around it.
+      </p>
+    </div>
+    <div class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2">
+      <div class="flex flex-col gap-3 rounded-md border border-outline-variant p-4">
+        <h3 class="text-title-sm">A key number</h3>
+        <dl class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1">
+            <dt class="text-body-sm text-on-surface-variant">Baseline</dt>
+            <dd class="font-brand text-headline-sm tabular-nums">1,284</dd>
+          </div>
+          <div class="flex flex-col gap-1">
+            <dt class="text-body-sm text-on-surface-variant">Emphasized</dt>
+            <dd class="font-brand text-headline-sm font-medium tabular-nums">1,284</dd>
+          </div>
+        </dl>
+        <p class="font-mono text-body-sm text-on-surface-variant">text-headline-sm font-medium</p>
+      </div>
+      <div class="flex flex-col gap-3 rounded-md border border-outline-variant p-4">
+        <h3 class="text-title-sm">A selected label</h3>
+        <dl class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1">
+            <dt class="text-body-sm text-on-surface-variant">Baseline</dt>
+            <dd class="text-label-lg">Open orders</dd>
+          </div>
+          <div class="flex flex-col gap-1">
+            <dt class="text-body-sm text-on-surface-variant">Emphasized</dt>
+            <dd class="text-label-lg font-bold">Open orders</dd>
+          </div>
+        </dl>
+        <p class="font-mono text-body-sm text-on-surface-variant">text-label-lg font-bold</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-title-md">Text color</h2>
+      <p class="max-w-[60ch] text-body-md text-on-surface-variant">
+        Five styles share 12px, so default text and supporting text are told apart by color, and a
+        label from a value by weight.
+      </p>
+    </div>
+    <ul class="flex max-w-[60ch] flex-col rounded-md border border-outline-variant">
+      <li class="flex flex-col gap-1 px-4 py-3">
+        <p class="text-body-md">Default text is on-surface.</p>
+        <p class="font-mono text-body-sm text-on-surface-variant">text-on-surface</p>
+      </li>
+      <li class="flex flex-col gap-1 border-t border-outline-variant px-4 py-3">
+        <p class="text-body-md text-on-surface-variant">Supporting text is on-surface-variant.</p>
+        <p class="font-mono text-body-sm text-on-surface-variant">text-on-surface-variant</p>
+      </li>
+      <li class="flex flex-col gap-1 border-t border-outline-variant px-4 py-3">
+        <p class="text-body-md">
+          A link is primary and underlined, as in
+          <a class="rounded-xs text-primary underline" routerLink="/foundations/color">
+            the color roles</a
+          >.
+        </p>
+        <p class="font-mono text-body-sm text-on-surface-variant">text-primary underline</p>
+      </li>
+      <li class="flex flex-col gap-1 border-t border-outline-variant px-4 py-3">
+        <p class="text-body-md text-error">An error message is error.</p>
+        <p class="font-mono text-body-sm text-on-surface-variant">text-error</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-title-md">In a passage</h2>
+      <p class="max-w-[60ch] text-body-md text-on-surface-variant">
+        The styles working together in running text. Lines stay within 60 characters and text aligns
+        to the start.
+      </p>
+    </div>
+    <article class="flex max-w-[60ch] flex-col gap-4 rounded-md border border-outline-variant p-4">
+      <div class="flex flex-col gap-1">
+        <p class="text-label-md text-on-surface-variant">Release notes</p>
+        <h3 class="font-brand text-headline-sm">Inventory sync is twice as fast</h3>
+        <p class="text-body-sm text-on-surface-variant">
+          Published <time datetime="2026-12-25">25 December 2026</time>, 3 minute read
+        </p>
+      </div>
+      <p class="text-body-lg">
+        Stock levels now reach every warehouse screen within five seconds of a scan. Nothing changes
+        in how you work: the numbers are simply current sooner.
+      </p>
+      <div class="flex flex-col gap-2">
+        <h4 class="text-title-md">What changed</h4>
+        <p class="text-body-md">
+          A scan used to wait for the next batch. It is now sent <strong>as it happens</strong>, and
+          a transfer between warehouses is counted once, at the receiving end. The setting that
+          controls this is <code class="font-mono">sync.mode</code>.
+        </p>
+        <ul class="flex list-disc flex-col gap-1 ps-5 text-body-md">
+          <li>Scans appear on other screens in under five seconds.</li>
+          <li>Transfers no longer show twice while in transit.</li>
+          <li>Counts that disagree are flagged for review.</li>
+        </ul>
+      </div>
+      <blockquote class="flex flex-col gap-1 border-s border-outline-variant ps-4">
+        <p class="text-body-lg">We stopped phoning the other site to ask what was on the shelf.</p>
+        <footer class="text-body-sm text-on-surface-variant">
+          Warehouse lead, in <cite>The Stockroom Quarterly</cite>
+        </footer>
+      </blockquote>
+    </article>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-title-md">Numbers</h2>
+      <p class="max-w-[60ch] text-body-md text-on-surface-variant">
+        Tabular figures give every digit the same width, so a column lines up and a changing value
+        does not shift. Numeric columns align to the end.
+      </p>
+    </div>
+    <div class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2">
+      <div class="flex flex-col gap-3 rounded-md border border-outline-variant p-4">
+        <div class="flex flex-col gap-1">
+          <h3 class="text-title-sm">Tabular</h3>
+          <p class="font-mono text-body-sm text-on-surface-variant">tabular-nums</p>
+        </div>
+        <ul class="flex flex-col gap-1 text-body-md">
+          @for (line of stock; track line.item) {
+            <li class="flex justify-between gap-4">
+              <span class="min-w-0">{{ line.item }}</span>
+              <span class="flex gap-6 tabular-nums">
+                <span class="w-12 text-end">{{ line.quantity }}</span>
+                <span class="w-20 text-end">{{ line.value }}</span>
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+      <div class="flex flex-col gap-3 rounded-md border border-outline-variant p-4">
+        <div class="flex flex-col gap-1">
+          <h3 class="text-title-sm">Proportional</h3>
+          <p class="text-body-sm text-on-surface-variant">
+            The default, for numbers in a sentence.
+          </p>
+        </div>
+        <ul class="flex flex-col gap-1 text-body-md">
+          @for (line of stock; track line.item) {
+            <li class="flex justify-between gap-4">
+              <span class="min-w-0">{{ line.item }}</span>
+              <span class="flex gap-6">
+                <span class="w-12 text-end">{{ line.quantity }}</span>
+                <span class="w-20 text-end">{{ line.value }}</span>
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-title-md">Wrapping and truncation</h2>
+      <p class="max-w-[60ch] text-body-md text-on-surface-variant">
+        Text wraps by default. It is cut short only where the full text can still be reached.
+      </p>
+    </div>
+    <ul class="grid gap-(--oem-sys-layout-gutter) medium:grid-cols-2 extra-large:grid-cols-4">
+      <li class="flex min-w-0 flex-col gap-3 rounded-md border border-outline-variant p-4">
+        <div class="flex flex-col gap-1">
+          <h3 class="text-title-sm">Wrap</h3>
+          <p class="text-body-md text-on-surface-variant">
+            Body text, descriptions, labels, and error messages.
+          </p>
+        </div>
+        <p class="text-body-md">{{ longTitle }}</p>
+      </li>
+      <li class="flex min-w-0 flex-col gap-3 rounded-md border border-outline-variant p-4">
+        <div class="flex flex-col gap-1">
+          <h3 class="text-title-sm">Two lines, then cut</h3>
+          <p class="text-body-md text-on-surface-variant">
+            Titles in cards and list items. The detail view shows the rest.
+          </p>
+        </div>
+        <p class="line-clamp-2 text-body-md">{{ longTitle }}</p>
+      </li>
+      <li class="flex min-w-0 flex-col gap-3 rounded-md border border-outline-variant p-4">
+        <div class="flex flex-col gap-1">
+          <h3 class="text-title-sm">One line, with a tooltip</h3>
+          <p class="text-body-md text-on-surface-variant">
+            Table cells, navigation labels, tabs, and chips.
+          </p>
+        </div>
+        <p class="truncate rounded-xs text-body-md" tabindex="0" [matTooltip]="longTitle">
+          {{ longTitle }}
+        </p>
+      </li>
+      <li class="flex min-w-0 flex-col gap-3 rounded-md border border-outline-variant p-4">
+        <div class="flex flex-col gap-1">
+          <h3 class="text-title-sm">Break anywhere</h3>
+          <p class="text-body-md text-on-surface-variant">Identifiers, emails, and addresses.</p>
+        </div>
+        <p class="font-mono text-body-md wrap-anywhere">{{ address }}</p>
+      </li>
+    </ul>
+  </section>
+</div>

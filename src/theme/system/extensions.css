@@ -1,0 +1,121 @@
+html {
+  --oem-sys-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --oem-sys-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --oem-sys-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --oem-sys-easing-emphasized: var(--oem-sys-easing-standard);
+  --oem-sys-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --oem-sys-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --oem-sys-easing-linear: cubic-bezier(0, 0, 1, 1);
+
+  --oem-sys-duration-short1: 50ms;
+  --oem-sys-duration-short2: 100ms;
+  --oem-sys-duration-short3: 150ms;
+  --oem-sys-duration-short4: 200ms;
+  --oem-sys-duration-medium1: 250ms;
+  --oem-sys-duration-medium2: 300ms;
+  --oem-sys-duration-medium3: 350ms;
+  --oem-sys-duration-medium4: 400ms;
+  --oem-sys-duration-long1: 450ms;
+  --oem-sys-duration-long2: 500ms;
+  --oem-sys-duration-long3: 550ms;
+  --oem-sys-duration-long4: 600ms;
+  --oem-sys-duration-extra-long1: 700ms;
+  --oem-sys-duration-extra-long2: 800ms;
+  --oem-sys-duration-extra-long3: 900ms;
+  --oem-sys-duration-extra-long4: 1000ms;
+
+  --oem-sys-space0: 0;
+  --oem-sys-space25: 0.125rem;
+  --oem-sys-space50: 0.25rem;
+  --oem-sys-space75: 0.375rem;
+  --oem-sys-space100: 0.5rem;
+  --oem-sys-space125: 0.625rem;
+  --oem-sys-space150: 0.75rem;
+  --oem-sys-space175: 0.875rem;
+  --oem-sys-space200: 1rem;
+  --oem-sys-space250: 1.25rem;
+  --oem-sys-space300: 1.5rem;
+  --oem-sys-space350: 1.75rem;
+  --oem-sys-space400: 2rem;
+  --oem-sys-space450: 2.25rem;
+  --oem-sys-space500: 2.5rem;
+  --oem-sys-space600: 3rem;
+  --oem-sys-space700: 3.5rem;
+  --oem-sys-space800: 4rem;
+  --oem-sys-space900: 4.5rem;
+
+  --oem-sys-focus-indicator-thickness: 3px;
+  --oem-sys-focus-indicator-outer-offset: 2px;
+  --oem-sys-focus-indicator-inner-offset: -3px;
+  --oem-sys-focus-indicator-color: var(--mat-sys-secondary);
+
+  --oem-sys-disabled-content-opacity: 0.38;
+  --oem-sys-disabled-container-opacity: 0.12;
+
+  --oem-sys-layout-margin: var(--oem-sys-space200);
+  --oem-sys-layout-gutter: var(--oem-sys-space200);
+  --oem-sys-layout-pane-spacer: var(--oem-sys-space300);
+  --oem-sys-layout-pane-fixed-width: 360px;
+
+  --oem-sys-touch-field-text-size: 1rem;
+
+  --oem-sys-typeface-mono: ui-monospace, 'Roboto Mono', monospace;
+
+  --oem-sys-success: light-dark(#15803d, #86efac);
+  --oem-sys-on-success: light-dark(#f0fdf4, #052e16);
+  --oem-sys-success-container: light-dark(#f0fdf4, #052e16);
+  --oem-sys-on-success-container: light-dark(#15803d, #86efac);
+
+  --oem-sys-warning: light-dark(#b45309, #fcd34d);
+  --oem-sys-on-warning: light-dark(#fffbeb, #451a03);
+  --oem-sys-warning-container: light-dark(#fffbeb, #451a03);
+  --oem-sys-on-warning-container: light-dark(#b45309, #fcd34d);
+
+  --oem-sys-info: light-dark(#1d4ed8, #93c5fd);
+  --oem-sys-on-info: light-dark(#eff6ff, #172554);
+  --oem-sys-info-container: light-dark(#eff6ff, #172554);
+  --oem-sys-on-info-container: light-dark(#1d4ed8, #93c5fd);
+
+  --oem-sys-selected-container: light-dark(
+    color-mix(in srgb, var(--mat-sys-secondary-container) 25%, transparent),
+    color-mix(in srgb, var(--mat-sys-secondary-container) 40%, transparent)
+  );
+  --oem-sys-on-selected-container: var(--mat-sys-on-secondary-container);
+
+  --oem-sys-option-hover-color: light-dark(
+    color-mix(in srgb, var(--mat-sys-on-surface) 6%, transparent),
+    color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent)
+  );
+  --oem-sys-option-focus-color: light-dark(
+    color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent),
+    color-mix(in srgb, var(--mat-sys-on-surface) 14%, transparent)
+  );
+}
+
+@media (prefers-contrast: more) {
+  html {
+    --oem-sys-selected-container: var(--mat-sys-secondary-container);
+
+    --oem-sys-success: light-dark(#14532d, #dcfce7);
+    --oem-sys-on-success-container: light-dark(#14532d, #dcfce7);
+
+    --oem-sys-warning: light-dark(#78350f, #fef3c7);
+    --oem-sys-on-warning-container: light-dark(#78350f, #fef3c7);
+
+    --oem-sys-info: light-dark(#1e3a8a, #dbeafe);
+    --oem-sys-on-info-container: light-dark(#1e3a8a, #dbeafe);
+  }
+}
+
+@media (min-width: 37.5rem) {
+  html {
+    --oem-sys-layout-margin: var(--oem-sys-space300);
+    --oem-sys-layout-gutter: var(--oem-sys-space300);
+  }
+}
+
+@media (min-width: 75rem) {
+  html {
+    --oem-sys-layout-pane-fixed-width: 412px;
+  }
+}

@@ -1,45 +1,42 @@
 @layer base {
-  :root {
-    --scrollbar-thumb: var(--mat-sys-surface-container-highest);
-    --scrollbar-track: transparent;
-  }
-
-  @media (prefers-contrast: more) {
-    :root {
-      --scrollbar-thumb: var(--mat-sys-on-surface);
-    }
-  }
-
   @supports not selector(::-webkit-scrollbar) {
-    * {
-      scrollbar-width: thin;
-      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    html {
+      scrollbar-color: color-mix(in srgb, var(--mat-sys-on-surface) 20%, transparent) transparent;
     }
   }
 
   ::-webkit-scrollbar {
-    width: calc(var(--spacing) * 3);
-    height: calc(var(--spacing) * 3);
+    width: var(--oem-sys-space150);
+    height: var(--oem-sys-space150);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--scrollbar-thumb);
-    background-clip: padding-box;
-    border: calc(var(--spacing) * 1) solid transparent;
+    border: var(--oem-sys-space50) solid transparent;
     border-radius: var(--mat-sys-corner-full);
+    background-color: color-mix(in srgb, var(--mat-sys-on-surface) 20%, transparent);
+    background-clip: padding-box;
   }
 
   ::-webkit-scrollbar-thumb:hover,
   ::-webkit-scrollbar-thumb:active {
-    border-width: calc(var(--spacing) * 0.5);
+    border-width: var(--oem-sys-space25);
+    background-color: var(--mat-sys-outline);
   }
 
   ::-webkit-scrollbar-track,
   ::-webkit-scrollbar-corner {
-    background: var(--scrollbar-track);
+    background-color: transparent;
   }
 
   ::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  .scrollbar-hidden {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
     display: none;
   }
 }

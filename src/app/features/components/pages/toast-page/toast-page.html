@@ -1,0 +1,61 @@
+<header>
+  <h1 class="font-brand text-title-lg expanded:text-headline-sm">Toast</h1>
+</header>
+
+<div class="flex flex-col gap-6">
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Types</h2>
+    <div class="flex flex-wrap items-center gap-2">
+      @for (example of examples; track example.kind) {
+        <button matButton="outlined" type="button" (click)="open(example)">
+          {{ example.label }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Title only</h2>
+    <div class="flex flex-wrap items-center gap-2">
+      @for (example of examples; track example.kind) {
+        <button matButton="outlined" type="button" (click)="openCompact(example)">
+          {{ example.label }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Loading to result</h2>
+    <div class="flex flex-wrap items-center gap-2">
+      <button matButton="outlined" type="button" (click)="save(false)">Save</button>
+      <button matButton="outlined" type="button" (click)="save(true)">Save and fail</button>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">With an action</h2>
+    <div class="flex flex-wrap items-center gap-2">
+      <button matButton="outlined" type="button" (click)="openWithAction()">Archive order</button>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Stays until closed</h2>
+    <div class="flex flex-wrap items-center gap-2">
+      <button matButton="outlined" type="button" (click)="openPersistent()">Show message</button>
+      <button matButton type="button" (click)="closeAll()">Close all</button>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-title-md">Position</h2>
+    <div class="flex flex-wrap items-center gap-2">
+      @for (example of positions; track example.position) {
+        <button matButton="outlined" type="button" (click)="openAt(example)">
+          {{ example.label }}
+        </button>
+      }
+    </div>
+  </section>
+</div>

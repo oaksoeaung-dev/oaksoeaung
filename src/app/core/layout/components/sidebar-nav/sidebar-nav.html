@@ -1,0 +1,58 @@
+<mat-tree
+  #tree="matTree"
+  class="tree"
+  [dataSource]="items()"
+  [childrenAccessor]="childrenAccessor"
+  [attr.aria-label]="label()"
+>
+  <mat-nested-tree-node
+    *matTreeNodeDef="let item"
+    class="node"
+    [attr.aria-current]="isActive(item) ? 'page' : null"
+    [cdkTreeNodeTypeaheadLabel]="item.label"
+    [matTooltip]="item.label"
+    matTooltipPosition="after"
+    [matTooltipDisabled]="!collapsed()"
+    (click)="activated.emit(item)"
+    (activation)="activated.emit(item)"
+  >
+    <div class="row" matRipple>
+      @if (item.icon) {
+        <hugeicons-icon class="block size-3.5" [icon]="item.icon" aria-hidden="true" />
+      }
+      <span class="label">{{ item.label }}</span>
+      @if (item.badge) {
+        <span class="badge">{{ item.badge }}</span>
+      }
+    </div>
+  </mat-nested-tree-node>
+
+  <mat-nested-tree-node
+    *matTreeNodeDef="let item; when: hasChildren"
+    class="node"
+    [class.has-current]="hasActive(item)"
+    [isExpandable]="true"
+    [cdkTreeNodeTypeaheadLabel]="item.label"
+    [matTooltip]="item.label"
+    matTooltipPosition="after"
+    [matTooltipDisabled]="!collapsed()"
+    (activation)="onParentActivate(item)"
+  >
+    <div class="row" matRipple (click)="onParentActivate(item)">
+      @if (item.icon) {
+        <hugeicons-icon class="block size-3.5" [icon]="item.icon" aria-hidden="true" />
+      }
+      <span class="label">{{ item.label }}</span>
+      <span class="chevron" [class.chevron--open]="tree.isExpanded(item)">
+        <hugeicons-icon class="block size-3.5" [icon]="chevronIcon" aria-hidden="true" />
+      </span>
+    </div>
+    <div class="children" role="group" [class.children--open]="tree.isExpanded(item) && !collapsed()">
+      <div class="children-clip">
+        <div class="children-list">
+          <ng-container matTreeNodeOutlet />
+        </div>
+      </div>
+    </div>
+  </mat-nested-tree-node>
+</mat-tree>

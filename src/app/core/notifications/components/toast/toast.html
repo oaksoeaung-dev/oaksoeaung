@@ -1,0 +1,49 @@
+<div class="frame">
+  <svg
+    class="shape"
+    aria-hidden="true"
+    focusable="false"
+    [attr.width]="shapeWidth()"
+    [attr.height]="shapeHeight()"
+  >
+    <defs>
+      <linearGradient x1="0" y1="0" x2="0" y2="1" [attr.id]="gradientId">
+        <stop class="sheen-start" offset="0" />
+        <stop class="sheen-end" offset="1" />
+      </linearGradient>
+    </defs>
+    <path class="blob" [attr.d]="path()" [attr.fill]="gradientFill" />
+  </svg>
+
+  <div #header class="header">
+    @if (content().type === 'loading') {
+      <span class="spinner" aria-hidden="true"></span>
+    } @else if (icon(); as glyph) {
+      <hugeicons-icon class="icon" [icon]="glyph" aria-hidden="true" />
+    }
+    <span class="title">{{ content().title }}</span>
+    @if (persistent) {
+      <button class="close" type="button" aria-label="Close" (click)="dismiss()">
+        <hugeicons-icon class="close-icon" [icon]="closeIcon" aria-hidden="true" />
+      </button>
+    }
+  </div>
+
+  @if (hasBody()) {
+    <div #body class="body">
+      @if (content().description; as description) {
+        <p class="description">{{ description }}</p>
+      }
+      @if (content().action; as action) {
+        <button class="action" type="button" (click)="runAction(action)">
+          {{ action.label }}
+        </button>
+      }
+      @if (timed()) {
+        <span class="progress" aria-hidden="true">
+          <span #bar class="progress-bar"></span>
+        </span>
+      }
+    </div>
+  }
+</div>

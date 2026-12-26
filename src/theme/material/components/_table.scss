@@ -1,0 +1,105 @@
+@use '@angular/material' as mat;
+
+$sort-arrow-size: 0.875rem;
+
+:root {
+  @include mat.table-overrides(
+    (
+      footer-container-height: var(--oem-sys-space450),
+      header-container-height: var(--oem-sys-space450),
+      row-item-container-height: var(--oem-sys-space450),
+      header-headline-color: var(--mat-sys-on-surface-variant),
+      header-headline-font: var(--mat-sys-label-medium-font),
+      header-headline-line-height: var(--mat-sys-label-medium-line-height),
+      header-headline-size: var(--mat-sys-label-medium-size),
+      header-headline-tracking: var(--mat-sys-label-medium-tracking),
+      header-headline-weight: var(--mat-sys-label-medium-weight),
+      row-item-outline-color: var(--mat-sys-outline-variant),
+    )
+  );
+
+  @include mat.sort-overrides(
+    (
+      arrow-color: var(--mat-sys-on-surface-variant),
+    )
+  );
+}
+
+.mat-mdc-table .mat-mdc-header-row {
+  background-color: var(--mat-sys-surface-container-low);
+}
+
+.mat-mdc-table .mat-mdc-header-cell[aria-sort='ascending'],
+.mat-mdc-table .mat-mdc-header-cell[aria-sort='descending'] {
+  color: var(--mat-sys-on-surface);
+}
+
+.mat-mdc-table .mat-mdc-header-cell,
+.mat-mdc-table .mat-mdc-cell,
+.mat-mdc-table .mat-mdc-footer-cell {
+  padding-inline: var(--oem-sys-space150);
+}
+
+.mat-mdc-table .mat-mdc-header-cell,
+.mat-mdc-table .mat-mdc-cell:not(.mat-no-data-cell) {
+  white-space: nowrap;
+}
+
+.mat-mdc-table .mat-mdc-table-sticky-border-elem-left::after,
+.mat-mdc-table .mat-mdc-table-sticky-border-elem-right::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inline-size: 1px;
+  background-color: var(--mat-sys-outline);
+  opacity: 0;
+  pointer-events: none;
+  animation: oem-table-pinned-edge linear both;
+  animation-timeline: scroll(nearest inline);
+}
+
+.mat-mdc-table .mat-mdc-table-sticky-border-elem-left::after {
+  inset-inline-end: 0;
+  animation-range: 0 var(--oem-sys-space100);
+}
+
+.mat-mdc-table .mat-mdc-table-sticky-border-elem-right::after {
+  inset-inline-start: 0;
+  animation-direction: reverse;
+  animation-range: calc(100% - var(--oem-sys-space100)) 100%;
+}
+
+@keyframes oem-table-pinned-edge {
+  to {
+    opacity: 1;
+  }
+}
+
+.mat-mdc-table .mat-sort-header-arrow {
+  display: grid;
+  place-items: center;
+  inline-size: $sort-arrow-size;
+  block-size: $sort-arrow-size;
+}
+
+.mat-mdc-table .mat-sort-header-arrow svg {
+  position: static;
+  inline-size: $sort-arrow-size;
+  block-size: $sort-arrow-size;
+  margin: 0;
+}
+
+.mat-mdc-table .numeric {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .mat-mdc-table .mat-mdc-row:not(.mat-mdc-no-data-row):hover {
+    background-color: color-mix(
+      in srgb,
+      var(--mat-sys-surface-container-low) 50%,
+      var(--mat-sys-surface)
+    );
+  }
+}

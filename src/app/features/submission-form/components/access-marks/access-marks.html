@@ -1,0 +1,11 @@
+@for (mark of access().marks; track mark.letter) {
+  <span
+    class="mark"
+    aria-hidden="true"
+    data-skeleton="block"
+    [class.granted]="mark.granted"
+    [matTooltip]="mark.hint"
+    >{{ mark.letter }}</span
+  >
+}
+<span class="sr-only">{{ access().permissions }}</span>

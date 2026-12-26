@@ -1,0 +1,59 @@
+:host {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--oem-sys-space50);
+  box-sizing: border-box;
+  min-block-size: var(--oem-sys-space200);
+  padding: 0 var(--oem-sys-space75);
+  border: 1px solid var(--oem-badge-outline-color, transparent);
+  border-radius: var(--oem-badge-container-shape, var(--mat-sys-corner-full));
+  background-color: var(--oem-badge-container-color, var(--mat-sys-primary));
+  color: var(--oem-badge-label-text-color, var(--mat-sys-on-primary));
+  font: var(--mat-sys-label-small);
+  letter-spacing: var(--mat-sys-label-small-tracking);
+  white-space: nowrap;
+}
+
+:host([data-variant='secondary']) {
+  background-color: var(--oem-badge-container-color, var(--mat-sys-surface-container));
+  color: var(--oem-badge-label-text-color, var(--mat-sys-on-surface));
+}
+
+:host([data-variant='destructive']) {
+  background-color: var(
+    --oem-badge-container-color,
+    light-dark(
+      color-mix(in srgb, var(--mat-sys-error) 10%, transparent),
+      color-mix(in srgb, var(--mat-sys-error) 20%, transparent)
+    )
+  );
+  color: var(--oem-badge-label-text-color, var(--mat-sys-error));
+}
+
+:host([data-variant='outline']) {
+  border-color: var(--oem-badge-outline-color, var(--mat-sys-outline-variant));
+  background-color: var(--oem-badge-container-color, transparent);
+  color: var(--oem-badge-label-text-color, var(--mat-sys-on-surface));
+}
+
+:host([data-variant='ghost']) {
+  background-color: var(--oem-badge-container-color, transparent);
+  color: var(--oem-badge-label-text-color, var(--mat-sys-on-surface));
+}
+
+:host([data-variant='success']) {
+  background-color: var(--oem-badge-container-color, var(--oem-sys-success-container));
+  color: var(--oem-badge-label-text-color, var(--oem-sys-on-success-container));
+}
+
+:host([data-variant='warning']) {
+  background-color: var(--oem-badge-container-color, var(--oem-sys-warning-container));
+  color: var(--oem-badge-label-text-color, var(--oem-sys-on-warning-container));
+}
+
+:host([data-variant='info']) {
+  background-color: var(--oem-badge-container-color, var(--oem-sys-info-container));
+  color: var(--oem-badge-label-text-color, var(--oem-sys-on-info-container));
+}

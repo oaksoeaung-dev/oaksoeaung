@@ -1,0 +1,10 @@
+@if (visible()) {
+  <div
+    class="bar"
+    role="progressbar"
+    [attr.aria-label]="label()"
+    (transitionend)="onTransitionEnd($event)"
+  >
+    <span class="fill"></span>
+  </div>
+}
