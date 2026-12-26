@@ -1733,30 +1733,6 @@ Styles the browser draws for every page. They are defined once, in `src/theme/ba
 
 ---
 
-## Reference pages
-
-**[Project]** The Typography and Color pages under Foundations in the sidebar document the foundations inside the product. Two components exist only for them, in `src/app/features/foundations/components/`. They are not for product screens.
-
-**[Project]** The pages under Components in the sidebar show each component with headings only: the page title, and a title for each example. They carry no describing text, under the title or under an example. What a component is for and how it behaves is written in this file. Text that an example needs in order to work, such as the body of a card or the result of a dialog, is part of the example and stays. The product owner asked for this on 2026-12-26. Typography and Color keep their descriptions.
-
-### Type specimen
-
-`app-type-specimen` shows one type style: a sample set in the style, then its name, its use, its utility class and token, and its size, line height, weight, and tracking. The four measurements are read from the running theme by the page and passed in, so the page cannot disagree with the theme. A style this project made smaller than Material 3 carries a secondary badge that says so. The style name is an `h4`, under the role (`h3`) and the section (`h2`).
-
-### Color swatch
-
-`app-color-swatch` shows one color role, or a fill with the content color that belongs on it. The tile is painted with the role and, where there is a pair, holds sample text in the content color, so the pairing is seen and not only described. Below it: the role name (`h3`), what it is for, the places that use it as outline badges, and for each role its value in the running theme, its token, and its utility class. An outline role is shown as a 1px bordered box on `surface`.
-
-| Token | Sets | Fallback |
-| --- | --- | --- |
-| `--osa-color-swatch-container-color` | The fill of the tile | `surface` |
-| `--osa-color-swatch-label-text-color` | The sample text on the tile | `on-surface` |
-| `--osa-color-swatch-outline-color` | The border of the sample box | `outline-variant` |
-
-The component sets the three tokens on itself from the role it is given, as [implementation-guidelines.md](./implementation-guidelines.md#73-angular-specifics) requires for a value that comes from script. The values shown are measured: the page resolves each token on a hidden element and prints the result, again whenever the theme, the system color scheme, or the contrast setting changes. A hex value on this page is for reading, never for copying into code.
-
----
-
 ## 4. Components added by M3 Expressive
 
 Recorded so they are known. None is available in Angular Material 22, and M3 lists their web implementations as unavailable.

@@ -177,7 +177,7 @@ Nine styles are smaller than Material 3's. Weight, tracking, and family are unch
 Rules:
 
 - Body medium is the default and is set on `body`. An element needs a type style only when it differs from that.
-- One screen normally needs five or six styles. If two neighboring sizes barely differ, use one of them. The exception is the Typography page under Foundations in the sidebar (`src/app/features/foundations/pages/typography-page/`), a specimen that shows all fifteen styles with their utility, token, and the size, line height, weight, and tracking read from the running theme. Its list of styles and uses is `src/app/features/foundations/type-scale.ts`: update it when section 3.3 or this table changes.
+- One screen normally needs five or six styles. If two neighboring sizes barely differ, use one of them.
 - Similar content uses the same style everywhere. A card title is the same style on every card.
 - Do not use display or headline styles for text that wraps over more than two or three lines.
 - Label small (11px) is the smallest text in the system. Use it sparingly and never for anything a user must read to complete a task.

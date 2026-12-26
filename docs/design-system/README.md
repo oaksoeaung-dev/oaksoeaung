@@ -172,7 +172,7 @@ These need an owner's decision. Until then the files state the default they assu
 
 ## Implementation status
 
-The foundations are wired under `src/theme/`: `mat.theme` uses the generated brand palettes and their high-contrast overrides, the `--osa-sys-*` extension tokens are declared, and Tailwind's theme is replaced by aliases of the tokens. The page follows the system's light or dark setting. The sidebar is the first project component. Strong focus indicators are on. The account menu switches between light, dark, and the system setting. Two reference pages under Foundations in the sidebar, Typography and Color, show the type scale and the color roles as the running theme renders them. The setup tasks are listed in [implementation-guidelines.md](./implementation-guidelines.md#12-what-exists-today).
+The foundations are wired under `src/theme/`: `mat.theme` uses the generated brand palettes and their high-contrast overrides, the `--osa-sys-*` extension tokens are declared, and Tailwind's theme is replaced by aliases of the tokens. The page follows the system's light or dark setting. The sidebar is the first project component. Strong focus indicators are on. The account menu switches between light, dark, and the system setting. The setup tasks are listed in [implementation-guidelines.md](./implementation-guidelines.md#12-what-exists-today).
 
 ## Known gaps
 

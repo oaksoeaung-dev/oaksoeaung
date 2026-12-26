@@ -190,7 +190,6 @@ Do not use fixed colors where contrast is necessary. They are likely to cause co
 - Container roles are fills. Never use a container color for text, icons, or borders.
 - Do not use the add-on roles, the legacy roles, or the internal tones unless a decision recorded in this file says so.
 - `inverse-primary` is used once outside its role: as the pale end of the gradient of the loading bar. See [Progress indicators](./component-guidelines.md#progress-indicators).
-- **The color reference page.** The Color page under Foundations in the sidebar (`src/app/features/foundations/pages/color-page/`) shows every role the utilities expose, with what it is for, where the product uses it, its token, its utility class, and its value in the running theme. It is the one place that paints the add-on roles (the fixed roles, `surface-dim`, `surface-bright`), under a heading that says they are reserved. Showing them there is not a decision to use them. When a role is added, removed, or first used by a component, update `src/app/features/foundations/color-roles.ts` in the same change.
 - Do not create meaning with an accent hue. "Blue means information" is a semantic color (section 9), not a use of `tertiary`.
 - Color is never the only carrier of information. Pair it with text, an icon, or a shape. See [accessibility.md](./accessibility.md#4-color-and-contrast).
 
